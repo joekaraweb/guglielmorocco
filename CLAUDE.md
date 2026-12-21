@@ -1,0 +1,15 @@
+# Sito portfolio di Guglielmo Rocco
+
+Sito statico su GitHub Pages. `content.json` è l'unica fonte dei contenuti: le pagine HTML sono generate.
+
+- Contenuti (testi, progetti, ordine, foto): modifica `content.json`, poi `node scripts/build.mjs`. Non modificare a mano gli HTML.
+- Il pannello in `gestione/` modifica lo stesso file: fai sempre `git pull` prima di iniziare e non forzare mai un push.
+- `gestione/render.js` genera le pagine, sia nel pannello sia in Node. `gestione/model.js` unisce modifiche contemporanee.
+- Grafica in `theme/`: `site.css`, `site.js`, e `wall.js` che compone la parete (usato anche da `render.js`). Se li cambi, aumenta `v` in `render.js`.
+- Foto e video in `media/`. I `loop-*.mp4` sono spezzoni muti per la home. Non eliminare i file vecchi: servono alle versioni precedenti.
+- Prove: `node --test scripts/test.mjs`. Prova locale del pannello: `node scripts/prova.mjs`, chiave `prova`.
+- Mai chiavi o password nei file.
+
+Ogni testo visibile deve potersi cambiare dal pannello.
+
+Da rispettare: grafica approvata da Guglielmo il 21 dicembre 2026 (nero, lavori subito in home, bordi smussati, menu Work / About / Contact), indirizzi esistenti, copyright a piè pagina, credito «ph by Maša Stanić» sotto il ritratto. Non riscrivere la bio e non attribuire crediti di progetto senza conferma di Guglielmo. Dominio e DNS si toccano solo su sua richiesta esplicita.

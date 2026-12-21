@@ -1,0 +1,214 @@
+// node --test scripts/test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {renderSite,renderPage} from '../gestione/render.js';
+import {rows} from '../theme/wall.js';
+import {slugify,merge3,changes,problems} from '../gestione/model.js';
+import {connect} from '../gestione/github.js';
+import {fakeGitHub} from './finto-github.mjs';
+
+const root=new URL('../',import.meta.url);
+const original=JSON.parse(readFileSync(new URL('content.json',root),'utf8'));
+const fresh=()=>structuredClone(original);
+const project=(c,slug)=>c.projects.find(p=>p.slug===slug);
+const site=c=>({'content.json':JSON.stringify(c,null,1)+'\n',...Object.fromEntries(renderSite(c))});
+const open=(gh,token='prova')=>connect({api:'https://api.test',owner:'o',repo:'r',branch:'main',token,fetch:gh.fetch});
+
+test('le pagine salvate corrispondono a content.json',()=>{
+ for(const [name,html] of renderSite(original))assert.equal(readFileSync(new URL(name,root),'utf8'),html,name);
+});
+test('ogni immagine e video citato esiste',()=>{
+ for(const [,src] of JSON.stringify(original).matchAll(/"(media\/[^"]+)"/g))assert.ok(existsSync(new URL(src,root)),src);
+});
+test('i testi non possono iniettare HTML',()=>{
+ const c=fresh(),x='<script>x</script>"';
+ c.home.description=x;c.home.words[0].text='<b>';c.site.labels={name:x,next:x};c.site.radius='"><script>x';
+ Object.assign(c.projects[0],{title:x,role:x,description:x});c.projects[0].blocks.push({type:'text',text:x});
+ for(const id of ['home','about',c.projects[0].slug]){const html=renderPage(c,id);assert.ok(!html.includes('<script>x'),id);assert.ok(html.includes('&lt;script&gt;'),id);}
+});
+test('ogni collegamento e file citato nelle pagine esiste',()=>{
+ const pages=renderSite(original);
+ for(const [name,html] of pages){
+  assert.ok(!/undefined|NaN|\[object/.test(html),name);
+  for(const [,u] of html.matchAll(/(?:href|src|poster)="([^"#]+)"/g)){if(u==='./')continue;const f=u.split('?')[0];assert.ok(pages.has(f+'.html')||existsSync(new URL(f,root)),name+' -> '+u);}
+ }
+ assert.equal(pages.size,4+original.projects.length);
+});
+test('la home ha ogni progetto una volta, nell’ordine scelto, e le righe non perdono nulla',()=>{
+ const slugs=[...renderPage(original,'home').matchAll(/class="tile" href="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(slugs,original.projects.map(p=>p.slug));
+ const r=rows([{ar:.6},{ar:1.78,big:true},{ar:.6}],2.5);
+ assert.equal(r.flat().length,3);assert.ok(r.some(x=>x.length===1&&x[0].big));
+});
+test('ogni foto, filmato e testo del progetto compare nella sua pagina',()=>{
+ const c=fresh(),p=project(c,'tnf');
+ Object.assign(p,{role:'Set design',description:'Riga uno\nRiga due'});p.blocks.splice(2,0,{type:'text',text:'Titoletto',heading:true},{type:'text',text:'Racconto'});
+ for(const q of c.projects){const h=renderPage(c,q.slug);for(const b of q.blocks)if(b.src)assert.ok(h.includes(b.src),q.slug);}
+ const h=renderPage(c,'tnf');
+ for(const t of ['Set design','Riga uno<br>Riga due','>Titoletto</h2>','>Racconto</p>'])assert.ok(h.includes(t),t);
+});
+test('ruolo e testo vuoti non lasciano spazi; l’anno compare solo se richiesto',()=>{
+ const h=renderPage(original,'tnf');assert.ok(!h.includes('class="facts"'));assert.ok(!h.includes('>2026<'));
+ const c=fresh();project(c,'tnf').showYear=true;assert.ok(renderPage(c,'tnf').includes('>2026<'));
+});
+test('le parole della frase diventano collegamenti solo se compaiono nella frase',()=>{
+ const c=fresh();c.home.description='Set & luci per architecture';c.home.words=[{id:'a',text:'architecture'},{id:'b',text:'Set & luci'},{id:'c',text:'assente'},{id:'d',text:''}];
+ const h=renderPage(c,'home');
+ assert.ok(h.includes('<a href="#a" data-filter="a">architecture</a>'));assert.ok(h.includes('data-filter="b">Set &amp; luci</a>'));
+ assert.ok(!h.includes('data-filter="c"'));assert.ok(!h.includes('data-filter="d"'));
+});
+test('About usa la frase della home finché non ha un testo suo',()=>{
+ const c=fresh();c.home.description='Frase nuova';
+ assert.ok(renderPage(c,'about').includes('Frase nuova'));
+ c.about.description='Testo suo';c.about.blocks.push({type:'text',text:'Altro paragrafo'});
+ const h=renderPage(c,'about');assert.ok(h.includes('Testo suo'));assert.ok(!/<main[^]*Frase nuova[^]*<\/main>/.test(h));assert.ok(h.includes('Altro paragrafo'));
+ assert.match(renderPage(original,'about'),/ph by Maša Stanić/);
+});
+test('menu, piccole scritte e bordi si cambiano',()=>{
+ const c=fresh();c.site.labels={work:'Lavori',next:'Avanti'};c.site.radius=30;
+ const h=renderPage(c,'tnf');assert.ok(h.includes('>Lavori</a>'));assert.ok(h.includes('Avanti'));assert.ok(h.includes('--r0:30px'));
+ assert.match(renderPage(original,'home'),/--r0:16px/);assert.match(renderPage(original,'home'),/All content is protected by copyright/);
+});
+const contact=form=>{const c=fresh();if(form)c.contact.form=form;else delete c.contact.form;return renderPage(c,'contact');};
+test('dal modulo contatti si toglie una parte alla volta, o tutto',()=>{
+ for(const t of ['temporarily unavailable','Your Name...','Your Email Address...','Your Message...'])assert.ok(contact().includes(t),t);
+ const h=contact({submit:{off:true},name:{text:'Nome <b>'}});
+ assert.ok(!h.includes('<button'));assert.ok(h.includes('placeholder="Nome &lt;b&gt;"'));assert.ok(h.includes('Your Message...'));
+ assert.ok(!contact({off:true}).includes('<form'));
+ assert.ok(!contact({note:{off:true},name:{off:true},email:{off:true},message:{off:true},submit:{off:true}}).includes('<form'));
+});
+test('la didascalia si sposta attorno o sopra la foto',()=>{
+ const page=extra=>{const c=fresh();c.about.blocks=[{type:'image',src:'media/x.webp',w:900,h:900,caption:'ph by X',...extra}];return renderPage(c,'about');};
+ assert.match(page({}),/<figcaption>ph by X/);
+ assert.match(page({captionAt:'above',captionAlign:'left'}),/<figcaption class="above left">/);
+ assert.match(page({captionAt:'"><script>',captionAlign:'x'}),/<figcaption>ph by X/);
+ assert.ok(!page({caption:'',captionAt:'above'}).includes('figcaption'));
+});
+test('un progetto nascosto sparisce da griglia, “prossimo progetto” e pagine',()=>{
+ const c=fresh();project(c,'villa').hidden=true;
+ const files=renderSite(c);
+ assert.ok(!files.has('villa.html'));
+ for(const [n,h] of files)assert.ok(!h.includes('href="villa"'),n);
+});
+test('il sito regge anche con un solo progetto, vuoto o senza immagine',()=>{
+ const c=fresh();c.projects=[{slug:'n',title:'N',role:'',year:'',description:'',cover:null,tags:[],blocks:[]}];
+ for(const [n,h] of renderSite(c))assert.ok(!/undefined|NaN/.test(h),n);
+ assert.ok(!renderPage(c,'n').includes('class="next"'));
+ c.projects=[];assert.ok(renderPage(c,'home'));
+});
+test('i suggerimenti per i testi vuoti compaiono solo nel pannello',()=>{
+ assert.ok(!renderPage(original,'tnf').includes('data-hint'));
+ assert.match(renderPage(original,'tnf',{hints:{role:'Ruolo qui',description:'Testo qui'}}),/data-hint[^>]*>Ruolo qui/);
+});
+test('gli indirizzi nuovi sono puliti, unici e non riservati',()=>{
+ assert.equal(slugify('Città & Luce, 2026!',[]),'citta-luce-2026');
+ assert.equal(slugify('Villa',['villa']),'villa-2');
+ assert.equal(slugify('Work',[]),'work-2');
+ assert.equal(slugify('!!!',[]),'progetto');
+});
+test('modifiche a progetti diversi si uniscono da sole',()=>{
+ const mine=fresh(),theirs=fresh();
+ project(mine,'villa').title='Villa mia';project(theirs,'bmw').description='dalla chat';theirs.home.description='bio nuova';
+ const r=merge3(original,mine,theirs);
+ assert.deepEqual(r.conflicts,[]);
+ assert.equal(project(r.content,'villa').title,'Villa mia');
+ assert.equal(project(r.content,'bmw').description,'dalla chat');
+ assert.equal(r.content.home.description,'bio nuova');
+});
+test('ordine, aggiunte ed eliminazioni si uniscono',()=>{
+ const mine=fresh(),theirs=fresh();
+ mine.projects.reverse();
+ theirs.projects=theirs.projects.filter(p=>p.slug!=='lv');theirs.projects.push({slug:'x',title:'X',year:'',cover:null,description:'',blocks:[]});
+ const slugs=merge3(original,mine,theirs).content.projects.map(p=>p.slug);
+ assert.equal(slugs[0],original.projects.at(-1).slug);assert.ok(!slugs.includes('lv'));assert.ok(slugs.includes('x'));assert.equal(slugs.length,original.projects.length);
+});
+test('la stessa voce cambiata da entrambi è un conflitto',()=>{
+ const mine=fresh(),theirs=fresh();
+ project(mine,'villa').title='A';project(theirs,'villa').title='B';
+ assert.deepEqual(merge3(original,mine,theirs).conflicts,[project(original,'villa').title]);
+});
+test('in un conflitto si può tenere la versione online senza perdere il resto',()=>{
+ const mine=fresh(),theirs=fresh();
+ project(mine,'villa').title='A';project(theirs,'villa').title='B';project(mine,'bmw').year='2020';
+ const r=merge3(original,mine,theirs,'theirs');
+ assert.deepEqual(r.conflicts,[]);assert.equal(project(r.content,'villa').title,'B');assert.equal(project(r.content,'bmw').year,'2020');
+});
+test('eliminare un progetto che l’altro ha modificato è un conflitto',()=>{
+ const mine=fresh(),theirs=fresh();
+ mine.projects=mine.projects.filter(p=>p.slug!=='villa');project(theirs,'villa').title='B';
+ assert.deepEqual(merge3(original,mine,theirs).conflicts,[project(original,'villa').title]);
+});
+test('il riepilogo elenca cosa è cambiato',()=>{
+ const c=fresh();project(c,'villa').title='V';c.home.description='x';c.projects.reverse();
+ assert.deepEqual(changes(original,c),['Home','V','Ordine dei progetti']);
+ assert.deepEqual(changes(original,fresh()),[]);
+});
+test('non si pubblica un progetto senza titolo o copertina, se visibile',()=>{
+ const c=fresh();c.projects.push({slug:'n',title:' ',year:'',cover:null,description:'',blocks:[]});
+ assert.equal(problems(c).length,2);
+ c.projects.at(-1).hidden=true;assert.deepEqual(problems(c),[]);
+});
+
+test('pubblica: testi, foto nuova, pagina nuova ed eliminata in un solo salvataggio',async()=>{
+ const gh=fakeGitHub(site(original)),hub=open(gh);
+ const {content:base}=await hub.load();
+ const c=structuredClone(base);
+ project(c,'villa').title='Villa nuova';c.projects=c.projects.filter(p=>p.slug!=='lv');
+ c.projects.unshift({slug:'luce',title:'Luce',year:'2026',cover:{type:'image',src:'media/luce.webp',w:10,h:10},tags:[],description:'',blocks:[{type:'image',src:'media/luce.webp',w:10,h:10}]});
+ const start=gh.head;
+ const r=await hub.publish({base,content:c,files:new Map([['media/luce.webp',new Blob([Uint8Array.of(1,2,250)])],['media/mai-usata.webp',new Blob(['x'])]])});
+ assert.equal(r.status,'ok');
+ assert.deepEqual([...gh.read('media/luce.webp')],[1,2,250]);
+ assert.equal(gh.read('media/mai-usata.webp'),undefined);
+ assert.equal(gh.read('lv.html'),undefined);
+ assert.match(gh.read('luce.html').toString(),/<h1[^>]*>Luce</);
+ assert.match(gh.read('villa.html').toString(),/Villa nuova/);
+ assert.equal(JSON.parse(gh.read('versione.json')).id,r.version);
+ assert.equal(gh.log.filter(l=>l.startsWith('PATCH')).length,1);
+ assert.notEqual(gh.head,start);
+ for(const [n,h] of renderSite(c))assert.equal(gh.read(n).toString(),h,n);
+});
+test('pubblica unisce le modifiche arrivate nel frattempo dalla chat',async()=>{
+ const gh=fakeGitHub(site(original)),hub=open(gh),{content:base}=await hub.load();
+ const chat=fresh();chat.home.description='bio dalla chat';gh.commit(site(chat));
+ const mine=structuredClone(base);project(mine,'bmw').year='2025';
+ const r=await hub.publish({base,content:mine,files:new Map()});
+ assert.equal(r.status,'ok');
+ const live=JSON.parse(gh.read('content.json'));
+ assert.equal(live.home.description,'bio dalla chat');assert.equal(project(live,'bmw').year,'2025');
+ assert.match(gh.read('about.html').toString(),/bio dalla chat/);
+});
+test('in caso di conflitto non pubblica nulla, e si può forzare la propria versione',async()=>{
+ const gh=fakeGitHub(site(original)),hub=open(gh),{content:base}=await hub.load();
+ const chat=fresh();chat.home.description='chat';const before=gh.commit(site(chat));
+ const mine=structuredClone(base);mine.home.description='mia';
+ const r=await hub.publish({base,content:mine,files:new Map()});
+ assert.equal(r.status,'conflict');assert.deepEqual(r.conflicts,['Home']);assert.equal(gh.head,before);
+ const forced=await hub.publish({base,content:mine,files:new Map(),prefer:'mine'});
+ assert.equal(forced.status,'ok');assert.equal(JSON.parse(gh.read('content.json')).home.description,'mia');
+});
+test('se qualcuno salva durante la pubblicazione, riprova e non perde nulla',async()=>{
+ const gh=fakeGitHub(site(original)),hub=open(gh),{content:base}=await hub.load();
+ const chat=fresh();chat.contact.description='chat';gh.beforeRefUpdate=()=>gh.commit(site(chat));
+ const mine=structuredClone(base);mine.home.description='mia';
+ assert.equal((await hub.publish({base,content:mine,files:new Map()})).status,'ok');
+ const live=JSON.parse(gh.read('content.json'));
+ assert.equal(live.contact.description,'chat');assert.equal(live.home.description,'mia');
+});
+test('senza differenze non crea una pubblicazione vuota',async()=>{
+ const gh=fakeGitHub(site(original)),hub=open(gh),{content:base}=await hub.load(),before=gh.head;
+ assert.equal((await hub.publish({base,content:structuredClone(base),files:new Map()})).status,'same');
+ assert.equal(gh.head,before);
+});
+test('una chiave sbagliata dà un errore riconoscibile',async()=>{
+ const gh=fakeGitHub(site(original));
+ await assert.rejects(open(gh,'no').check(),e=>e.code==='auth');
+});
+test('la cronologia permette di riaprire una versione precedente',async()=>{
+ const gh=fakeGitHub(site(original)),hub=open(gh),{content:base}=await hub.load();
+ const c=structuredClone(base);c.home.description='due';await hub.publish({base,content:c,files:new Map()});
+ const list=await hub.history();
+ assert.equal(list.length,2);
+ assert.equal((await hub.load(list[1].sha)).content.home.description,original.home.description);
+});

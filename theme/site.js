@@ -1,0 +1,70 @@
+import {widths,sizes} from './wall.js';
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Il vecchio indirizzo dell'editor porta al pannello.
+if(new URLSearchParams(location.search).get('edit')==='1')location.replace('gestione/');
+
+// I filmati della parete partono solo quando si vedono.
+const seen=new IntersectionObserver(list=>{for(const {target:v,isIntersecting} of list){
+ if(isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}else if(v.src)v.pause();
+}},{rootMargin:'15% 0px'});
+const watch=()=>{if(calm)return;seen.disconnect();$$('video[data-src]').forEach(v=>seen.observe(v));};
+watch();
+// Il pannello avvisa quando cambia l'anteprima: i filmati nuovi vanno seguiti anche loro.
+document.addEventListener('site:update',watch);
+if(calm)$$('video[autoplay]').forEach(v=>{v.autoplay=false;v.pause();});
+
+// La barra si nasconde scendendo e torna risalendo.
+let last=0;const top=$('.top');
+addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-last)<8)return;top.classList.toggle('away',y>last&&y>120);last=y;},{passive:true});
+
+// Filtri: le parole della frase in home.
+const wall=$('.home .wall');
+if(wall){
+ if(!sessionStorage.lights&&!location.hash)document.body.classList.add('lights');
+ sessionStorage.lights=1;
+ const tiles=$$('.tile',wall), words=$$('[data-filter]'), count=$('.count');
+ function lay(key){
+  const shown=tiles.filter(t=>{const on=!key||t.dataset.tags.split(' ').includes(key);t.hidden=!on;return on;});
+  for(const [k,[target,max]] of Object.entries(sizes))widths(shown.map(t=>({ar:+t.dataset.ar,big:'big' in t.dataset})),target,max).forEach((w,i)=>{shown[i].style.setProperty('--'+k,w.share.toFixed(5));shown[i].style.setProperty('--'+k+'n',w.n);});
+  words.forEach(b=>b.dataset.filter===key?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  document.body.classList.toggle('filtered',!!key);
+  count.hidden=!key;$('span',count).textContent=`${shown.length} ${shown.length===1?count.dataset.one:count.dataset.many}`;
+ }
+ const current=()=>words.find(b=>'#'+b.dataset.filter===location.hash)?.dataset.filter??null;
+ let now=null;
+ function show(key,animate=true){
+  if(key===now)return;now=key;
+  if(!animate||calm||!document.startViewTransition)return lay(key);
+  // Si spostano solo le immagini vicine allo schermo.
+  const near=()=>tiles.filter(t=>{const r=t.getBoundingClientRect();return !t.hidden&&r.bottom>-200&&r.top<innerHeight+200;});
+  const name=list=>list.forEach(t=>t.style.viewTransitionName='t-'+t.id);
+  const clear=()=>tiles.forEach(t=>t.style.viewTransitionName='');
+  name(near());
+  const vt=document.startViewTransition(()=>{clear();lay(key);name(near());});
+  vt.finished.finally(clear);
+ }
+ const go=key=>{history.pushState(null,'',key?'#'+key:location.pathname);show(key);};
+ words.forEach(b=>b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();go(b.dataset.filter===now?null:b.dataset.filter);}));
+ $('[data-all]').addEventListener('click',()=>{go(null);words[0]?.focus({preventScroll:true});});
+ addEventListener('popstate',()=>show(current()));
+ show(current(),false);
+}
+
+// La foto su cui si clicca si trasforma nella prima foto del progetto, e viceversa tornando indietro.
+document.addEventListener('click',e=>{
+ const a=e.target.closest('.home .tile,.next');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+ $$('.media').forEach(m=>m.style.viewTransitionName='');
+ $('.media',a).style.viewTransitionName='lead';
+});
+const project=document.body.classList.contains('project');
+addEventListener('pagereveal',e=>{
+ if(!e.viewTransition)return;
+ const from=globalThis.navigation?.activation?.from?.url, slug=from&&decodeURIComponent(new URL(from).pathname.split('/').pop().replace(/\.html$/,''));
+ const m=project?$('.wall .media'):slug&&document.getElementById('p-'+slug)?.querySelector('.media');
+ if(!m)return;m.style.viewTransitionName='lead';e.viewTransition.finished.finally(()=>m.style.viewTransitionName='');
+});
+addEventListener('pageswap',e=>{
+ if(!e.viewTransition||!project||$$('.media').some(m=>m.style.viewTransitionName))return;
+ const m=$('.wall .media');if(m&&m.getBoundingClientRect().bottom>0)m.style.viewTransitionName='lead';
+});

@@ -1,0 +1,1516 @@
+{
+ "version": 2,
+ "site": {
+  "name": "Guglielmo Rocco Portfolio",
+  "footer": "© 2026 Guglielmo Rocco. All content is protected by copyright. Any unauthorized reproduction, replication, distribution or disclosure is strictly prohibited.",
+  "radius": 16
+ },
+ "home": {
+  "description": "3d artist and motion designer with 10+ years of experience creating high-end visual worlds across architecture, branded environments and live experiences.",
+  "words": [
+   {
+    "id": "motion-designer",
+    "text": "motion designer"
+   },
+   {
+    "id": "architecture",
+    "text": "architecture"
+   },
+   {
+    "id": "branded-environments",
+    "text": "branded environments"
+   },
+   {
+    "id": "live-experiences",
+    "text": "live experiences"
+   }
+  ]
+ },
+ "about": {
+  "title": "",
+  "description": null,
+  "blocks": [
+   {
+    "type": "image",
+    "src": "media/3fc7757e-7df2-4a0c-b317-1933da845f66.webp",
+    "w": 970,
+    "caption": "ph by Maša Stanić",
+    "h": 1228
+   }
+  ]
+ },
+ "contact": {
+  "title": "Contact",
+  "description": "",
+  "blocks": [
+   {
+    "type": "image",
+    "src": "media/f2f77361-28bf-4c73-9341-b0889fadaafc.webp",
+    "w": 733,
+    "h": 498
+   }
+  ],
+  "form": {
+   "submit": {
+    "text": "Submit"
+   },
+   "note": {}
+  }
+ },
+ "projects": [
+  {
+   "slug": "unum-but-not-today",
+   "title": "UNUM - but not today -",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "video",
+    "src": "media/loop-unum-but-not-today.mp4",
+    "poster": "media/loop-unum-but-not-today.jpg",
+    "w": 576,
+    "h": 864
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "video",
+     "src": "media/unum-but-not-today-FfJk4KyHaad.mp4",
+     "w": 576,
+     "h": 864
+    },
+    {
+     "type": "image",
+     "src": "media/2340961d-36c8-4a98-bcf8-777dbb1541c3.webp",
+     "w": 1295,
+     "h": 1256
+    },
+    {
+     "type": "image",
+     "src": "media/1bce170f-0948-48ee-9899-75d940463a7b.webp",
+     "w": 1024,
+     "h": 1536
+    },
+    {
+     "type": "image",
+     "src": "media/7c6e3db0-e690-4aa5-aa1e-ce355410d4c8.webp",
+     "w": 1024,
+     "h": 1536
+    },
+    {
+     "type": "image",
+     "src": "media/fa450d16-94b7-4904-bf71-f4ae921cf0f6.webp",
+     "w": 1024,
+     "h": 1536
+    },
+    {
+     "type": "image",
+     "src": "media/0924df5a-57a0-4e95-81de-6531801abc6b.webp",
+     "w": 1122,
+     "h": 1402
+    },
+    {
+     "type": "image",
+     "src": "media/83c38f92-db55-4537-9eeb-e543926d11a2.webp",
+     "w": 1024,
+     "h": 1536
+    },
+    {
+     "type": "image",
+     "src": "media/728fb31f-2d16-434c-beb2-4851e24f42b3.webp",
+     "w": 941,
+     "h": 1672
+    },
+    {
+     "type": "image",
+     "src": "media/93847fb7-a168-4199-9430-84df2951fa05.webp",
+     "w": 941,
+     "h": 1672
+    },
+    {
+     "type": "image",
+     "src": "media/2328d6aa-12bd-4ff7-bff0-89ac2d6196e2.webp",
+     "w": 1024,
+     "h": 1536
+    }
+   ]
+  },
+  {
+   "slug": "uy",
+   "title": "Audemars Piguet",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "video",
+    "src": "media/loop-uy.mp4",
+    "poster": "media/loop-uy.jpg",
+    "w": 1024,
+    "h": 576
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "video",
+     "src": "media/uy-9k-ZiMytGnU.mp4",
+     "w": 1920,
+     "h": 1080,
+     "wide": true
+    },
+    {
+     "type": "image",
+     "src": "media/4acb7a28-e4f4-450a-850c-8ab1f3c9acf4.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "type": "image",
+     "src": "media/5d38533a-8be6-4718-9b76-0e6461bb8f6b.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "type": "image",
+     "src": "media/67f8b8d0-ffe2-46aa-b695-838246dab6ad.webp",
+     "w": 1800,
+     "h": 1013
+    }
+   ]
+  },
+  {
+   "slug": "tnf",
+   "title": "TNF",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/b1bdb4fa-6956-4a31-b7fe-382224573bb6.webp",
+    "w": 1800,
+    "h": 1013
+   },
+   "tags": [
+    "branded-environments"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/64bb85fb-a41c-4bf7-bb4b-d874642e3ee5.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "type": "image",
+     "src": "media/c67d9dd8-1c3e-49e9-a7e0-5c0cc50577e4.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "type": "image",
+     "src": "media/0c1f5f0a-bdcd-4dc4-9eb0-a8e96fe4774c.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "type": "image",
+     "src": "media/f0746664-a12d-4157-8941-4d8d0044307d.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "type": "image",
+     "src": "media/85fa2762-fde2-4749-94b3-8e1de22c86e5.webp",
+     "w": 1406,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/5c4cec6d-0a75-48cd-8f27-2069ee469a76.webp",
+     "w": 1406,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/fa8bc673-06ef-4bfe-8417-af6e8ccd75d6.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/b1bdb4fa-6956-4a31-b7fe-382224573bb6.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "type": "image",
+     "src": "media/c6d0b781-4e50-4f02-b8de-daf5174e39b6.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "type": "image",
+     "src": "media/4e0b08ab-b484-453c-9ef4-ceeb712ff448.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "type": "image",
+     "src": "media/05ff9741-adb4-452f-813b-b78cbf89d040.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "type": "image",
+     "src": "media/875d209e-9e41-4643-b1c2-35e9c3a6f787.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "type": "image",
+     "src": "media/d8bc3623-55af-4920-8c40-1926e860202d.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "type": "image",
+     "src": "media/2bcc68e8-8a72-49aa-bf02-54209cfe6203.webp",
+     "w": 1600,
+     "h": 900
+    },
+    {
+     "type": "image",
+     "src": "media/72ec97e3-39d2-49ea-b538-c1f2329a7110.webp",
+     "w": 1377,
+     "h": 768
+    }
+   ]
+  },
+  {
+   "slug": "evernote",
+   "title": "Evernote",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "video",
+    "src": "media/loop-evernote.mp4",
+    "poster": "media/loop-evernote.jpg",
+    "w": 1024,
+    "h": 576
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "video",
+     "src": "media/evernote-K6AWPx2SwB_.mp4",
+     "w": 1920,
+     "h": 1080,
+     "wide": true
+    },
+    {
+     "type": "image",
+     "src": "media/7a5b7ee8-0e53-458a-bfbc-46a14c96a47d.webp",
+     "w": 1055,
+     "h": 1491
+    },
+    {
+     "type": "image",
+     "src": "media/2812e735-7c15-42ec-9364-00971ad578dc.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "type": "image",
+     "src": "media/bfc9a655-1b27-44f6-88e6-524379492938.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "type": "image",
+     "src": "media/accc12b3-c22f-43a3-abe5-4fdd0fb0ad84.webp",
+     "w": 1800,
+     "h": 1013
+    },
+    {
+     "type": "image",
+     "src": "media/97ff2e95-dbb9-45eb-8e3d-a2b5dfa495b4.webp",
+     "w": 1800,
+     "h": 1013
+    }
+   ]
+  },
+  {
+   "slug": "villa",
+   "title": "Villa Nuda",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "video",
+    "src": "media/loop-villa.mp4",
+    "poster": "media/loop-villa.jpg",
+    "w": 864,
+    "h": 476
+   },
+   "wide": true,
+   "tags": [
+    "architecture"
+   ],
+   "blocks": [
+    {
+     "type": "video",
+     "src": "media/villa-3YSHbWU7_H9.mp4",
+     "w": 864,
+     "h": 476,
+     "wide": true
+    },
+    {
+     "type": "image",
+     "src": "media/d473ce03-cda7-4c99-9f2c-ee717385e8a4.webp",
+     "w": 1536,
+     "h": 1024
+    },
+    {
+     "type": "image",
+     "src": "media/41c341d9-e36b-4cf2-a9a3-82276956e354.webp",
+     "w": 1536,
+     "h": 1024
+    },
+    {
+     "type": "image",
+     "src": "media/a33cec0a-0bca-41f5-963d-be8c32a1ac57.webp",
+     "w": 1536,
+     "h": 1024
+    },
+    {
+     "type": "image",
+     "src": "media/e80dcb9d-2e29-41d1-85f1-b9e61ba8f4e9.webp",
+     "w": 1536,
+     "h": 1024
+    },
+    {
+     "type": "image",
+     "src": "media/2e13be1b-4fe5-4965-a3f6-3e28246ad3a2.webp",
+     "w": 1536,
+     "h": 1024
+    },
+    {
+     "type": "image",
+     "src": "media/0a235392-05ec-4415-97f1-af8f7af7df6e.webp",
+     "w": 1536,
+     "h": 1024
+    },
+    {
+     "type": "image",
+     "src": "media/956c9059-c91c-4251-bee6-755983bff08d.webp",
+     "w": 1537,
+     "h": 1023
+    },
+    {
+     "type": "image",
+     "src": "media/7ca99933-53d4-44fe-ae43-26ca6c4119be.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/866f758e-7bdd-41f7-896f-63d971882387.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/cbe70df1-59ce-4948-894a-2c9fee88b9d0.webp",
+     "w": 1536,
+     "h": 1024
+    },
+    {
+     "type": "image",
+     "src": "media/d4dc5afa-26b5-40b2-b198-48007514a9c6.webp",
+     "w": 1536,
+     "h": 1024
+    },
+    {
+     "type": "image",
+     "src": "media/a364fc80-ebf6-41ff-87a7-7829f7f44cd3.webp",
+     "w": 1537,
+     "h": 1023
+    },
+    {
+     "type": "image",
+     "src": "media/3c0e80da-912a-42d3-b844-73e69444fd4f.webp",
+     "w": 1672,
+     "h": 941
+    }
+   ]
+  },
+  {
+   "slug": "dazed-magazin",
+   "title": "Dazed Magazine - Bjork 3D scan",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/9203c54d-f2f3-4659-a310-6d99f37af1f8.webp",
+    "w": 1272,
+    "h": 1800
+   },
+   "tags": [],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/c65c37c9-26a4-4718-9435-d2c458073623.webp",
+     "w": 1272,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/9203c54d-f2f3-4659-a310-6d99f37af1f8.webp",
+     "w": 1272,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/c878506c-64c0-425e-8fa9-700f701a91a0.webp",
+     "w": 1272,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/797a30c5-cd3f-44eb-b194-d08c23ab010c.webp",
+     "w": 1272,
+     "h": 1800
+    }
+   ]
+  },
+  {
+   "slug": "ai-fashion-shootings",
+   "title": "AI Fashion Shootings",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/19ceec0a-bb62-4d03-9fdd-6ba12293787c.webp",
+    "w": 1122,
+    "h": 1402
+   },
+   "tags": [],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/ce92a4cc-342d-48b6-bfbb-a750a69b52f6.webp",
+     "w": 1122,
+     "h": 1402
+    },
+    {
+     "type": "image",
+     "src": "media/d504d28b-8401-4ce6-863c-8807abf1947d.webp",
+     "w": 1122,
+     "h": 1402
+    },
+    {
+     "type": "image",
+     "src": "media/9fa3a193-e0d1-4968-8dbc-9032b2a62bcc.webp",
+     "w": 1122,
+     "h": 1402
+    },
+    {
+     "type": "image",
+     "src": "media/19ceec0a-bb62-4d03-9fdd-6ba12293787c.webp",
+     "w": 1122,
+     "h": 1402
+    },
+    {
+     "type": "image",
+     "src": "media/72dde263-563f-4abf-aa92-dd25bc448c7c.webp",
+     "w": 1122,
+     "h": 1402
+    },
+    {
+     "type": "image",
+     "src": "media/d5a20268-6bcc-47da-ae5e-c32a4acdfa68.webp",
+     "w": 1122,
+     "h": 1402
+    },
+    {
+     "type": "image",
+     "src": "media/59d1ccb3-c8c4-401b-95e0-01f498b02260.webp",
+     "w": 1122,
+     "h": 1402
+    },
+    {
+     "type": "image",
+     "src": "media/917fa439-b89f-4eb9-b06f-72db64cde6c6.webp",
+     "w": 388,
+     "h": 513
+    }
+   ]
+  },
+  {
+   "slug": "perfume-01",
+   "title": "Perfume_01",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "video",
+    "src": "media/loop-perfume-01.mp4",
+    "poster": "media/loop-perfume-01.jpg",
+    "w": 576,
+    "h": 1024
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/98ef3466-64e9-4923-8373-1026575d5f01.webp",
+     "w": 1012,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/c686de8e-02e2-49b8-b5bc-f107138b12d3.webp",
+     "w": 1012,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/66a4b520-3d7c-49a3-a6c9-bc3d98074636.webp",
+     "w": 1012,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/d84cfa69-e4e9-4159-88e1-2790e3057fae.webp",
+     "w": 1012,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/c69b0d5f-8920-435c-b3df-f1c66c891795.webp",
+     "w": 1012,
+     "h": 1800
+    },
+    {
+     "type": "video",
+     "src": "media/perfume-01-QEiLx3eZM7J.mp4",
+     "w": 1080,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "slug": "msgm",
+   "title": "MSGM - Attack!",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/029487a0-8f38-4437-853c-26ede7d2e4b9.webp",
+    "w": 941,
+    "h": 1672
+   },
+   "tags": [
+    "branded-environments"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/029487a0-8f38-4437-853c-26ede7d2e4b9.webp",
+     "w": 941,
+     "h": 1672
+    },
+    {
+     "type": "image",
+     "src": "media/b1758dff-29e5-4be2-a23b-a4c983aadf6c.webp",
+     "w": 941,
+     "h": 1672
+    },
+    {
+     "type": "image",
+     "src": "media/e964f07d-25a1-4a17-8a1d-56d4415f2f78.webp",
+     "w": 941,
+     "h": 1672
+    },
+    {
+     "type": "image",
+     "src": "media/94556399-4a94-49b9-bde2-2c32c70ee0ed.webp",
+     "w": 941,
+     "h": 1672
+    },
+    {
+     "type": "image",
+     "src": "media/9e9a1ef5-fb5b-4fb5-893e-3f279d256693.webp",
+     "w": 941,
+     "h": 1672
+    },
+    {
+     "type": "image",
+     "src": "media/f441d8fd-af75-472c-bf77-ed5434c095f8.webp",
+     "w": 941,
+     "h": 1672
+    }
+   ]
+  },
+  {
+   "slug": "living-alberione",
+   "title": "LIVING ALBERIONE",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/2d2fac23-d351-47f8-b791-43b7edeaa4b4.webp",
+    "w": 1800,
+    "h": 1012
+   },
+   "tags": [
+    "architecture"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/2d2fac23-d351-47f8-b791-43b7edeaa4b4.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/7b71e309-e5a5-48b8-a4fd-6d103a49c8de.webp",
+     "w": 1350,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/469625b2-5fe3-4c75-9342-80eb40c42a65.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/eae9d503-7450-476b-b2b9-cc63060422b5.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/dac56305-8780-44da-b190-751f38704f3e.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/ff2e6194-dd0d-4ea9-be49-e3d5dd5ebaf5.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/a25e149a-92c2-4745-bccb-098d0b47dd67.webp",
+     "w": 1800,
+     "h": 900
+    },
+    {
+     "type": "image",
+     "src": "media/9ab68bef-ee6b-4938-becb-08abe53c71aa.webp",
+     "w": 1800,
+     "h": 908
+    },
+    {
+     "type": "image",
+     "src": "media/d2632dad-335a-4cda-ad24-1c3af04c9e13.webp",
+     "w": 1800,
+     "h": 900
+    },
+    {
+     "type": "image",
+     "src": "media/883d95d0-296c-4b83-969c-198ba0dbd45d.webp",
+     "w": 1800,
+     "h": 900
+    },
+    {
+     "type": "image",
+     "src": "media/9e564d35-a03a-4241-8c54-40e3a8dc9277.webp",
+     "w": 1152,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/f37e97db-f87c-4149-bbdd-4454941b51e0.webp",
+     "w": 1800,
+     "h": 900
+    },
+    {
+     "type": "image",
+     "src": "media/600314e2-b4ba-43ba-9618-571a41b02079.webp",
+     "w": 1800,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "slug": "oi-mini-design",
+   "title": "Oi Mini Design",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/9dee1d8e-66a5-41fc-ac8a-e2067f1fa642.webp",
+    "w": 1800,
+    "h": 1036
+   },
+   "tags": [
+    "architecture"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/9dee1d8e-66a5-41fc-ac8a-e2067f1fa642.webp",
+     "w": 1800,
+     "h": 1036
+    },
+    {
+     "type": "image",
+     "src": "media/06e4a2c4-ccca-461d-ac33-91ad2ee726f3.webp",
+     "w": 1080,
+     "h": 1080
+    },
+    {
+     "type": "image",
+     "src": "media/c8e8628d-d0c7-4d39-ab60-8fcffbecd606.webp",
+     "w": 1600,
+     "h": 910
+    },
+    {
+     "type": "image",
+     "src": "media/a341e920-39f9-42dc-af01-b1ddc99c155f.webp",
+     "w": 1482,
+     "h": 1224
+    },
+    {
+     "type": "image",
+     "src": "media/03ebe646-3f58-4dfa-8b1f-55c348c32296.webp",
+     "w": 1600,
+     "h": 899
+    },
+    {
+     "type": "image",
+     "src": "media/44267b49-e5b8-4f18-83d0-791c39f09fdf.webp",
+     "w": 1145,
+     "h": 1600
+    }
+   ]
+  },
+  {
+   "slug": "1",
+   "title": "Hublot",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "video",
+    "src": "media/loop-1.mp4",
+    "poster": "media/loop-1.jpg",
+    "w": 1024,
+    "h": 466
+   },
+   "wide": true,
+   "tags": [
+    "motion-designer",
+    "branded-environments"
+   ],
+   "blocks": [
+    {
+     "type": "video",
+     "src": "media/1-TcZFsLPrLc6.mp4",
+     "w": 1024,
+     "h": 466,
+     "wide": true
+    }
+   ]
+  },
+  {
+   "slug": "k-2",
+   "title": "QWERTY Modular Seats",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/fbc0e56d-8fc4-4860-a592-7010914d2cdd.webp",
+    "w": 1800,
+    "h": 1125
+   },
+   "tags": [],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/fbc0e56d-8fc4-4860-a592-7010914d2cdd.webp",
+     "w": 1800,
+     "h": 1125
+    },
+    {
+     "type": "image",
+     "src": "media/930d61ec-3203-413a-b8f2-8957f6daedbb.webp",
+     "w": 1800,
+     "h": 1125
+    },
+    {
+     "type": "image",
+     "src": "media/0f83783f-fd07-4d5e-99b9-dc934b0c4772.webp",
+     "w": 1800,
+     "h": 1125
+    }
+   ]
+  },
+  {
+   "slug": "m",
+   "title": "A2G",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/741cf1ed-1a34-4d0e-911f-279755c58198.webp",
+    "w": 1440,
+    "h": 1800
+   },
+   "tags": [],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/b55450e6-7230-431f-a5bb-90f99569d2e0.webp",
+     "w": 795,
+     "h": 993
+    },
+    {
+     "type": "image",
+     "src": "media/20b9c919-d22e-4aa5-b907-9ab369f87670.webp",
+     "w": 1440,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/4a31a5e9-3b5e-4607-ab86-fa3c32d14cb4.webp",
+     "w": 1440,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/741cf1ed-1a34-4d0e-911f-279755c58198.webp",
+     "w": 1440,
+     "h": 1800
+    }
+   ]
+  },
+  {
+   "slug": "iveco",
+   "title": "Iveco",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/f044ab94-20e8-4d4d-ac63-fded07afa2f6.webp",
+    "w": 1672,
+    "h": 941
+   },
+   "wide": true,
+   "tags": [
+    "live-experiences"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/214dbf6f-19cf-4352-9b54-5cb8ec91043b.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/447de6b2-d700-4900-b2bb-61cc690359cd.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/0e463c26-4f2d-4f20-958e-67ebd62a5f6d.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/2bc240be-b8c4-453b-afcf-f423586abb33.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/7e50ec42-1976-4b05-a1ad-7abb9dbe5bbe.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/f044ab94-20e8-4d4d-ac63-fded07afa2f6.webp",
+     "w": 1672,
+     "h": 941
+    }
+   ]
+  },
+  {
+   "slug": "blugirl",
+   "title": "BLUGIRL",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "video",
+    "src": "media/loop-blugirl.mp4",
+    "poster": "media/loop-blugirl.jpg",
+    "w": 576,
+    "h": 576
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/0a8ab517-230c-4d57-9522-c5ba1e29275d.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/9115aa72-cd9b-429d-9967-09efe11472c8.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/b8eca27b-8cb8-40c6-85e7-f6a53eb1da40.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "type": "video",
+     "src": "media/blugirl-E4dBAIpSJDV.mp4",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "slug": "h-1",
+   "title": "Save before closing",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/e733db25-9261-4dff-9734-8b66ae20a9e0.webp",
+    "w": 1800,
+    "h": 1800
+   },
+   "tags": [],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/e733db25-9261-4dff-9734-8b66ae20a9e0.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/d86c59fd-57fb-423e-84f1-1cc80f0d4735.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/c4d9efbf-3fd3-4082-b39b-0103ea120435.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/f057e6d2-d585-4b79-9700-e2f4ae4dc03f.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/e352a6e1-95af-4020-9837-1e81d8a14f6b.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/77b2684e-130a-4c80-8933-5fde80b51168.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/42c8cc89-15dc-4e20-9d56-c221c6544cc5.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/0992754c-5130-4c25-9ac6-b0617fee35e4.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/ebbfc02b-4b6a-4978-87e2-0d5505a76482.webp",
+     "w": 1800,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/fe26160d-ec12-4325-8ad3-effb4864df8f.webp",
+     "w": 1800,
+     "h": 1800
+    }
+   ]
+  },
+  {
+   "slug": "oimj",
+   "title": "Ferrari Red Dream",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/55154449-c5f6-46ed-8d41-dc10ff6a48f1.webp",
+    "w": 1800,
+    "h": 825
+   },
+   "wide": true,
+   "tags": [
+    "branded-environments",
+    "live-experiences"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/51a886f7-ef6d-4005-bac3-9924c7dd0a97.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/55154449-c5f6-46ed-8d41-dc10ff6a48f1.webp",
+     "w": 1800,
+     "h": 825
+    },
+    {
+     "type": "image",
+     "src": "media/70937a1a-a0d9-4717-a966-1d4af4e382b9.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/33b2aef8-7c33-4619-885c-8e2e84a53e9d.webp",
+     "w": 1672,
+     "h": 941
+    }
+   ]
+  },
+  {
+   "slug": "h",
+   "title": "Cartier",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/c696ebe2-10bd-4c0b-a5f2-18b27cb3990b.webp",
+    "w": 1672,
+    "h": 941
+   },
+   "tags": [
+    "branded-environments",
+    "live-experiences"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/c696ebe2-10bd-4c0b-a5f2-18b27cb3990b.webp",
+     "w": 1672,
+     "h": 941
+    }
+   ]
+  },
+  {
+   "slug": "16a4b914fc9e3c",
+   "title": "Giorgia Andreazza MFW 23",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "video",
+    "src": "media/loop-16a4b914fc9e3c.mp4",
+    "poster": "media/loop-16a4b914fc9e3c.jpg",
+    "w": 576,
+    "h": 720
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "video",
+     "src": "media/16a4b914fc9e3c-U8tqmk9KAu4.mp4",
+     "w": 1080,
+     "h": 1350
+    }
+   ]
+  },
+  {
+   "slug": "bmw",
+   "title": "BMW",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/4eee7356-c495-4ed1-a71d-ded9fe4c22fe.webp",
+    "w": 1672,
+    "h": 941
+   },
+   "tags": [
+    "branded-environments",
+    "live-experiences"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/4eee7356-c495-4ed1-a71d-ded9fe4c22fe.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/6b568753-3b98-4f29-8e9e-2ef42793bc80.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/1a9eeac5-06c0-43eb-8330-867138713d05.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/7cc51545-9d1b-4545-8c7c-0e9d12d21f72.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/ea608322-6a2e-4bed-a6ff-cb4e86000c6f.webp",
+     "w": 1672,
+     "h": 941
+    }
+   ]
+  },
+  {
+   "slug": "lv",
+   "title": "LV",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/a1681a6f-7459-4bdb-8eea-cb0e4f862f1d.webp",
+    "w": 1672,
+    "h": 941
+   },
+   "tags": [
+    "live-experiences",
+    "branded-environments"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/a32c4562-ba62-4c75-8ff7-d31ad5958b98.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/a1681a6f-7459-4bdb-8eea-cb0e4f862f1d.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/daf4eebf-27b9-4508-8006-22a16eec39b3.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/ea15cd6b-cde5-4fae-a3b1-d3a96759130d.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/74ed2848-e5c9-4e46-ab64-5fea2f5d8063.webp",
+     "w": 1672,
+     "h": 941
+    }
+   ]
+  },
+  {
+   "slug": "k",
+   "title": "Lebonski Park",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/d7188944-2c90-40b0-a47d-b01b5bd17bf7.webp",
+    "w": 1672,
+    "h": 941
+   },
+   "tags": [
+    "live-experiences"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/d7188944-2c90-40b0-a47d-b01b5bd17bf7.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/40a67cbc-38f3-46c1-89f5-5aedd3657a34.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/c4399228-1384-4c85-bc3c-91024e28dc42.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/047fc4f0-be4a-407a-b346-23b27e6269d9.webp",
+     "w": 1672,
+     "h": 941
+    },
+    {
+     "type": "image",
+     "src": "media/d5a1dcef-80cc-4f96-9340-fe2b46064c9b.webp",
+     "w": 1672,
+     "h": 941
+    }
+   ]
+  },
+  {
+   "slug": "po",
+   "title": "Nimbus",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "video",
+    "src": "media/loop-po.mp4",
+    "poster": "media/loop-po.jpg",
+    "w": 576,
+    "h": 1024
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "video",
+     "src": "media/po-Ud8K2Rg25hL.mp4",
+     "w": 1080,
+     "h": 1920
+    }
+   ]
+  },
+  {
+   "slug": "k-1",
+   "title": "The Kiss Machine NFT",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "video",
+    "src": "media/loop-k-1.mp4",
+    "poster": "media/loop-k-1.jpg",
+    "w": 576,
+    "h": 768
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "video",
+     "src": "media/k-1-Hqmg28DYyd6.mp4",
+     "w": 1080,
+     "h": 1440
+    }
+   ]
+  },
+  {
+   "slug": "inferno",
+   "title": "Inferno",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "video",
+    "src": "media/loop-inferno.mp4",
+    "poster": "media/loop-inferno.jpg",
+    "w": 1022,
+    "h": 422
+   },
+   "wide": true,
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "video",
+     "src": "media/inferno-8Fw3RI_Dyth.mp4",
+     "w": 1022,
+     "h": 422,
+     "wide": true
+    }
+   ]
+  },
+  {
+   "slug": "eni-commercials",
+   "title": "Eni commercials",
+   "role": "",
+   "year": "2026",
+   "description": "",
+   "cover": {
+    "type": "image",
+    "src": "media/339511d0-a2bd-4fe1-b00d-fdd1b20c7a8f.webp",
+    "w": 1254,
+    "h": 1254
+   },
+   "tags": [
+    "motion-designer",
+    "branded-environments"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/339511d0-a2bd-4fe1-b00d-fdd1b20c7a8f.webp",
+     "w": 1254,
+     "h": 1254
+    },
+    {
+     "type": "image",
+     "src": "media/55a122dc-df37-432d-b727-34289f430e98.webp",
+     "w": 1254,
+     "h": 1254
+    },
+    {
+     "type": "image",
+     "src": "media/7431337e-b1f5-497f-b8eb-f7099327aad5.webp",
+     "w": 500,
+     "h": 667
+    },
+    {
+     "type": "image",
+     "src": "media/b1e3bf34-8b31-4604-b537-554ca6bc8f47.webp",
+     "w": 1200,
+     "h": 630
+    },
+    {
+     "type": "image",
+     "src": "media/136e9ff0-320c-4c41-9af8-32f0fcb9eab1.webp",
+     "w": 768,
+     "h": 1024
+    },
+    {
+     "type": "image",
+     "src": "media/2a9f1e8c-d413-43c5-be35-e9877663ebf8.webp",
+     "w": 853,
+     "h": 820
+    },
+    {
+     "type": "image",
+     "src": "media/3e28a5a4-bec1-4f98-9394-8a2e29de4e77.webp",
+     "w": 829,
+     "h": 768
+    },
+    {
+     "type": "image",
+     "src": "media/40f6d867-6d4b-4031-9861-18b96e299690.webp",
+     "w": 838,
+     "h": 649
+    },
+    {
+     "type": "video",
+     "src": "media/eni-commercials-KoyucergL77.mp4",
+     "w": 1080,
+     "h": 1080
+    }
+   ]
+  },
+  {
+   "slug": "v",
+   "title": "Cookies & Cream",
+   "role": "",
+   "year": "2023",
+   "description": "",
+   "cover": {
+    "type": "video",
+    "src": "media/loop-v.mp4",
+    "poster": "media/loop-v.jpg",
+    "w": 1024,
+    "h": 576
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "video",
+     "src": "media/v-HYzgx-f4vUF.mp4",
+     "w": 1920,
+     "h": 1080,
+     "wide": true
+    },
+    {
+     "type": "video",
+     "src": "media/v-UdC3TA55A34.mp4",
+     "w": 1920,
+     "h": 1080,
+     "wide": true
+    }
+   ]
+  }
+ ]
+}

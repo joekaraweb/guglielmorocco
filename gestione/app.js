@@ -1,0 +1,581 @@
+import config from './config.js';
+import {connect} from './github.js';
+import {renderPage,visible,formPart,captionAt,captionAlign,labels,statement,aboutText} from './render.js';
+import {slugify,merge3,changes,problems,same} from './model.js';
+import {prepare,still} from './media.js';
+import * as draft from './draft.js';
+
+const root=new URL('../',location.href), KEY='gr-chiave';
+const app=document.querySelector('#app'), toasts=document.querySelector('#toasts');
+const S={hub:null,base:null,content:null,files:new Map(),view:{kind:'projects'},undo:[],lastEdit:null,publishing:false,phone:false,preview:false};
+const urls=new Map();
+
+/* Piccoli aiuti */
+function h(tag,props={},...kids){
+ const el=document.createElement(tag);
+ for(const [k,v] of Object.entries(props??{})){
+  if(v==null||v===false)continue;
+  if(k.startsWith('on'))el.addEventListener(k.slice(2),v);
+  else if(k==='class')el.className=v;
+  else if(k in el&&k!=='list'&&!k.includes('-'))el[k]=v;
+  else el.setAttribute(k,v===true?'':v);
+ }
+ el.append(...kids.flat(3).filter(k=>k!=null&&k!==false));
+ return el;
+}
+const button=(text,onclick,cls='',more={})=>h('button',{type:'button',class:cls,onclick,...more},text);
+function toast(text,{kind='',action,time=6000}={}){
+ const el=h('div',{class:'toast '+kind+(action?.[1]===undo?' undo':'')},h('span',{},text),action&&button(action[0],()=>{el.remove();action[1]();}),button('×',()=>el.remove(),'close',{'aria-label':'Chiudi avviso'}));
+ toasts.append(el);
+ if(time)setTimeout(()=>el.remove(),time);
+ return el;
+}
+// Finestra di domanda: restituisce il valore del pulsante scelto, o null.
+function ask(title,body,actions){
+ return new Promise(done=>{
+  const d=h('dialog',{'aria-label':title},h('h2',{},title),body,h('div',{class:'actions'},actions.map(([text,value,cls])=>button(text,()=>{done(typeof value==='function'?value():value);d.close();},cls))));
+  d.addEventListener('close',()=>{done(null);d.remove();});
+  document.body.append(d);d.showModal();
+  d.querySelector('input:not([type=range]),textarea')?.focus();
+ });
+}
+const src=path=>{
+ const blob=S.files.get(path);
+ if(!blob)return path?new URL(path,root).href:'';
+ if(!urls.has(path))urls.set(path,URL.createObjectURL(blob));
+ return urls.get(path);
+};
+const project=slug=>S.content.projects.find(p=>p.slug===slug);
+
+/* Bozza e modifiche */
+let saveTimer;
+async function saveNow(){
+ clearTimeout(saveTimer);saveTimer=null;
+ try{await draft.saveState({base:S.base,content:S.content});S.saveError=false;}
+ catch{if(!S.saveError)toast('Questo browser non riesce a salvare la bozza. Pubblica prima di chiudere la pagina.',{kind:'bad',time:0});S.saveError=true;}
+ bar();
+}
+function changed(){
+ clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,250);
+ bar();showPreview();
+}
+// Ogni modifica passa da qui: così si può annullare. "field" raggruppa le lettere scritte di seguito.
+function edit(fn,field){
+ const now=Date.now(), before=JSON.stringify(S.content);
+ fn(S.content);
+ if(before===JSON.stringify(S.content))return;
+ if(!field||S.lastEdit?.field!==field||now-S.lastEdit.at>1500){S.undo.push({content:before,view:S.view});if(S.undo.length>80)S.undo.shift();}
+ S.lastEdit={field,at:now};
+ oldUndo();
+ changed();
+ if(!field)pane();
+}
+// Un avviso “Annulla” vale solo finché la sua è l'ultima modifica.
+const oldUndo=()=>toasts.querySelectorAll('.undo').forEach(t=>t.remove());
+function undo(){
+ oldUndo();
+ const last=S.undo.pop();if(!last)return;
+ S.content=JSON.parse(last.content);S.view=last.view;S.lastEdit=null;
+ changed();pane();
+}
+async function addFile(made){
+ S.files.set(made.path,made.blob);
+ try{await draft.saveFile(made.path,made.blob);}
+ catch{toast('Non c’è spazio per salvare questo file nella bozza. Pubblica prima di chiudere la pagina.',{kind:'bad',time:0});}
+}
+function pickFiles(accept,multiple){
+ return new Promise(done=>{
+  const i=h('input',{type:'file',accept,multiple,hidden:true});
+  i.addEventListener('change',()=>{done([...i.files]);i.remove();});
+  i.addEventListener('cancel',()=>{done([]);i.remove();});
+  document.body.append(i);i.click();
+ });
+}
+async function prepareAll(files,slug){
+ const out=[], wait=files.length?toast(files.length>1?`Preparo ${files.length} file…`:'Preparo il file…',{time:0}):null;
+ for(const f of files){
+  try{const m=await prepare(f,slug);await addFile(m);out.push({type:m.type,src:m.path,w:m.w,h:m.h});}
+  catch(e){toast(e.message,{kind:'bad',time:12000});}
+ }
+ wait?.remove();
+ return out;
+}
+const ACCEPT='image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm';
+
+/* Navigazione */
+const pageOf=v=>v.kind==='project'?v.slug:v.kind==='about'||v.kind==='contact'?v.kind:'home';
+function go(view){
+ S.view=view;S.lastEdit=null;pane();showPreview(true);
+ document.querySelector('.pane').scrollTop=0;
+}
+function goPage(id){
+ id=id.replace(/^\.\//,'').replace(/\.html$/,'');
+ if(id===''||id==='index'||id==='work')go({kind:'projects'});
+ else if(id==='about'||id==='contact')go({kind:id});
+ else if(project(id))go({kind:'project',slug:id});
+}
+
+/* Anteprima */
+const frame=h('iframe',{title:'Anteprima del sito'});
+let shown=null, previewTimer;
+const hints={role:'Scrivi il tuo ruolo',description:'Scrivi un testo su questo lavoro'};
+function html(id){
+ // Nell'anteprima i campi del modulo restano cliccabili, così portano al loro testo.
+ let out=renderPage(S.content,id,{hints}).replace('<head>',`<head><base href="${root.href}">`).replace(/ disabled>/g,' tabindex="-1" readonly>');
+ for(const path of S.files.keys())out=out.replaceAll(`"${path}"`,`"${src(path)}"`);
+ return out;
+}
+function showPreview(now){clearTimeout(previewTimer);previewTimer=setTimeout(drawPreview,now?0:120);}
+function drawPreview(){
+ const id=pageOf(S.view);
+ if(S.view.kind==='project'&&!project(S.view.slug))return;
+ const doc=frame.contentDocument, main=doc?.querySelector('main');
+ if(shown!==id||!main){shown=id;frame.srcdoc=html(id);return;}
+ const next=new DOMParser().parseFromString(html(id),'text/html');
+ for(const part of ['main','footer','.top .name','.top nav'])morph(doc.querySelector(part),next.querySelector(part));
+ doc.body.setAttribute('style',next.body.getAttribute('style'));
+ doc.dispatchEvent(new Event('site:update'));
+}
+// Aggiorna solo ciò che cambia, così la pagina non lampeggia e resta dov'era.
+function morph(a,b){
+ // I filmati della home ricevono l'indirizzo quando si vedono: non va tolto a ogni lettera scritta.
+ const film=a.nodeName==='VIDEO'&&a.dataset.src;
+ if(film&&film!==b.dataset.src)return a.replaceWith(a.ownerDocument.importNode(b,true));
+ for(const {name} of [...a.attributes])if(!b.hasAttribute(name)&&!(film&&name==='src'))a.removeAttribute(name);
+ for(const {name,value} of b.attributes)if(a.getAttribute(name)!==value)a.setAttribute(name,value);
+ const from=[...a.childNodes], to=[...b.childNodes];
+ to.forEach((n,i)=>{
+  const old=from[i];
+  if(!old)a.append(a.ownerDocument.importNode(n,true));
+  else if(old.nodeType!==n.nodeType||old.nodeName!==n.nodeName)old.replaceWith(a.ownerDocument.importNode(n,true));
+  else if(n.nodeType===1)morph(old,n);
+  else if(old.data!==n.data)old.data=n.data;
+ });
+ from.slice(to.length).forEach(n=>n.remove());
+}
+frame.addEventListener('load',()=>{
+ const doc=frame.contentDocument;if(!doc?.head)return;
+ // Passando sopra un testo si capisce che si può scrivere.
+ const texts='.statement,.head h1,.big,.bio,.text,.role,.year,.label,figcaption,footer,[data-part]';
+ doc.head.append(Object.assign(doc.createElement('style'),{textContent:`:is(${texts}){cursor:text}:is(${texts}):hover{outline:1px dashed #8a8a8a;outline-offset:6px;border-radius:2px}.next .big{cursor:pointer}[data-hint]{color:#7c7c7c}[data-hint]::before{content:"+ "}`}));
+ doc.addEventListener('click',e=>{
+  const t=e.target, link=t.closest('a[href]'), on=s=>t.closest(s);
+  if(!on('video[controls]'))e.preventDefault();
+  e.stopPropagation();
+  if(on('[data-filter]')){go({kind:'home'});return focusField('word-'+on('[data-filter]').dataset.filter);}
+  if(on('.statement')){go({kind:'home'});return focusField('description');}
+  if(on('footer')){go({kind:'more'});return focusField('footer');}
+  if(on('.next .label')){go({kind:'more'});return focusField('label-next');}
+  if(link)return goPage(link.getAttribute('href'));
+  if(on('[data-part]'))return focusField('form-'+on('[data-part]').dataset.part);
+  if(on('[data-b]'))return focusField('block-'+on('[data-b]').dataset.b);
+  if(on('.role'))focusField('role');
+  else if(on('.year'))focusField('year');
+  else if(on('.head h1,.big'))focusField('title');
+  else if(on('.text,.bio'))focusField('description');
+ },true);
+});
+function focusField(name){
+ const el=document.querySelector(`[data-field="${name}"]`);if(!el)return;
+ S.preview=false;app.classList.remove('show-preview');
+ el.scrollIntoView({block:'center'});
+ (el.matches('input,textarea')?el:el.querySelector('textarea,input:not([type=checkbox])')??el.querySelector('input,button'))?.focus({preventScroll:true});
+ el.classList.add('found');setTimeout(()=>el.classList.remove('found'),1200);
+}
+// Quando lavori su un testo o un blocco, l'anteprima lo porta in vista.
+const places={title:'.head h1,.big',role:'.role',description:'.statement,.bio,.head .text',footer:'footer'};
+app.addEventListener('focusin',e=>{
+ const name=e.target.closest('.block')?.dataset.field??e.target.dataset.field??'', i=/^block-(\d+)$/.exec(name)?.[1], find=i?`[data-b="${i}"]`:places[name];if(!find)return;
+ setTimeout(()=>{
+  const el=frame.contentDocument?.querySelector(find), r=el?.getBoundingClientRect(), tall=frame.clientHeight;
+  if(r&&(r.bottom<80||r.top>tall-80))frame.contentWindow.scrollTo({top:frame.contentWindow.scrollY+r.top-Math.max(80,(tall-r.height)/2)});
+ },200);
+});
+const stage=h('div',{class:'stage'},frame);
+function fit(){
+ const r=stage.getBoundingClientRect(), phone=S.phone||matchMedia('(max-width:900px)').matches, w=phone?390:1280;if(!r.width)return;
+ const k=Math.min(1,r.width/w);
+ Object.assign(frame.style,{width:(phone?w:Math.max(w,r.width))+'px',height:r.height/k+'px',transform:`scale(${k})`,left:phone?Math.max(0,(r.width-w*k)/2)+'px':'0'});
+}
+new ResizeObserver(fit).observe(stage);
+
+/* Struttura della pagina */
+function layout(){
+ app.replaceChildren(
+  h('header',{class:'top'},h('nav',{'aria-label':'Sezioni del sito'}),h('div',{class:'state'})),
+  h('main',{class:'pane'}),
+  h('section',{class:'preview','aria-label':'Anteprima'},stage));
+ pane();bar();showPreview(true);fit();
+}
+function bar(){
+ const nav=app.querySelector('.top nav'), state=app.querySelector('.state');if(!nav)return;
+ const kind=S.view.kind==='project'?'projects':S.view.kind;
+ nav.replaceChildren(...[['projects','Progetti'],['home','Home'],['about','About'],['contact','Contatti'],['more','Altro']].map(([k,l])=>button(l,()=>go({kind:k}),'',{'aria-current':kind===k?'page':null})));
+ const list=changes(S.base,S.content), n=list.length;
+ const label=S.publishing?S.step||'Pubblico…':n?`Pubblica ${n===1?'1 modifica':n+' modifiche'}`:'Tutto pubblicato';
+ state.replaceChildren(
+  h('span',{class:'note'},n?(saveTimer?'Salvo la bozza…':S.saveError?'Bozza non salvata':'Bozza salvata'):''),
+  button('Annulla',undo,'quiet',{disabled:!S.undo.length,title:'Annulla l’ultima modifica'}),
+  button(S.phone?'Vista computer':'Vista telefono',()=>{S.phone=!S.phone;fit();bar();},'quiet wide-only'),
+  button(S.preview?'Modifica':'Anteprima',()=>{S.preview=!S.preview;app.classList.toggle('show-preview',S.preview);fit();bar();},'quiet narrow-only'),
+  button(label,publish,'publish',{disabled:S.publishing||!n,title:list.join(', ')}));
+}
+function pane(){
+ const el=app.querySelector('.pane');if(!el)return;
+ if(S.view.kind==='project'&&!project(S.view.slug))S.view={kind:'projects'};
+ const top=el.scrollTop;
+ el.replaceChildren(...{projects:projectsPane,project:projectPane,home:homePane,about:aboutPane,contact:contactPane,more:morePane}[S.view.kind]().flat(3).filter(Boolean));
+ el.querySelectorAll('textarea').forEach(grow);
+ el.scrollTop=top;bar();
+}
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px';};
+function field(label,value,set,{name,area,hint,...more}={}){
+ const input=h(area?'textarea':'input',{value:value??'',rows:area?2:null,'data-field':name,oninput:e=>{if(area)grow(e.target);edit(()=>set(e.target.value),name);},...more});
+ return h('label',{class:'field'},h('span',{},label),input,hint&&h('small',{},hint));
+}
+const check=(label,on,set)=>h('label',{class:'check'},h('input',{type:'checkbox',checked:on,onchange:e=>edit(()=>set(e.target.checked))}),h('span',{},label));
+
+// Trascinamento per riordinare: griglia dei progetti e blocchi di una pagina.
+let dragged=null;
+function sortable(el,group,index,move){
+ el.draggable=true;
+ el.addEventListener('dragstart',e=>{
+  if(e.target!==el||el.contains(document.activeElement)&&document.activeElement.matches('input,textarea')){e.preventDefault();return;}
+  dragged={group,index};e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','');setTimeout(()=>el.classList.add('moving'));
+ });
+ el.addEventListener('dragend',()=>{dragged=null;el.classList.remove('moving');});
+ el.addEventListener('dragover',e=>{if(dragged?.group===group){e.preventDefault();el.classList.toggle('drop',dragged.index!==index);}});
+ el.addEventListener('dragleave',()=>el.classList.remove('drop'));
+ el.addEventListener('drop',e=>{el.classList.remove('drop');if(dragged?.group===group){e.preventDefault();e.stopPropagation();const from=dragged.index;dragged=null;if(from!==index)move(from,index);}});
+ return el;
+}
+const reorder=(list,from,to)=>list.splice(to,0,...list.splice(from,1));
+
+/* Progetti */
+function projectsPane(){
+ const all=S.content.projects;
+ return [
+  h('div',{class:'head'},h('h1',{},'Progetti'),button('Nuovo progetto',newProject,'main')),
+  h('p',{class:'help'},'Tocca un progetto per modificarlo. Trascina le immagini per cambiare l’ordine. Nell’anteprima puoi cliccare qualsiasi testo per riscriverlo.'),
+  h('ul',{class:'covers'},all.map((p,i)=>sortable(h('li',{class:p.hidden?'off':''},
+   h('button',{type:'button',onclick:()=>go({kind:'project',slug:p.slug})},
+    p.cover?h('img',{src:src(p.cover.poster??p.cover.src),alt:'',loading:'lazy',draggable:false}):h('span',{class:'empty'},'Manca l’immagine'),
+    h('span',{class:'name'},p.title||'Senza titolo',p.hidden?h('em',{},'nascosto'):null))),
+   'covers',i,(a,b)=>edit(c=>reorder(c.projects,a,b))))),
+ ];
+}
+async function newProject(){
+ const input=h('input',{'aria-label':'Titolo del progetto',maxLength:120});
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();input.closest('dialog').querySelector('.main').click();}});
+ const title=await ask('Come si chiama il progetto?',h('div',{},input,h('p',{class:'help'},'Da qui nasce anche il suo indirizzo. Il titolo potrai cambiarlo, l’indirizzo resta.')),[['Annulla',null],['Crea progetto',()=>input.value.trim(),'main']]);
+ if(title===null)return;
+ if(!title){toast('Scrivi un titolo per creare il progetto.');return;}
+ // Anche gli indirizzi già online contano: un progetto eliminato in bozza non va sovrascritto.
+ const slug=slugify(title,[...S.content.projects,...S.base.projects].map(p=>p.slug));
+ edit(c=>c.projects.unshift({slug,title,role:'',year:String(new Date().getFullYear()),description:'',cover:null,tags:[],blocks:[]}));
+ go({kind:'project',slug});
+}
+function projectPane(){
+ const {slug}=S.view, p=project(slug), i=S.content.projects.indexOf(p), last=S.content.projects.length;
+ const set=k=>v=>{project(slug)[k]=v;};
+ const flag=(k,on)=>{if(on)project(slug)[k]=true;else delete project(slug)[k];};
+ const words=S.content.home.words;
+ return [
+  h('div',{class:'head'},button('Tutti i progetti',()=>go({kind:'projects'}),'back')),
+  field('Titolo',p.title,set('title'),{name:'title'}),
+  field('Testo',p.description,set('description'),{name:'description',area:true,placeholder:'Racconta il lavoro in una o due righe',hint:'Compare sotto il titolo. Se è vuoto non si vede.'}),
+  field('Ruolo',p.role,set('role'),{name:'role',area:true,placeholder:'Per esempio: 3D artist, motion design',hint:'Compare accanto al testo. Puoi andare a capo e aggiungere cliente, luogo o collaboratori.'}),
+  h('h2',{},'Immagine in home'),
+  h('div',{class:'coverbox','data-field':'cover'},
+   p.cover?h('img',{src:src(p.cover.poster??p.cover.src),alt:'Immagine attuale in home'}):h('span',{class:'empty'},'Nessuna immagine'),
+   h('div',{},button(p.cover?'Cambia':'Scegli foto o filmato',async()=>{const [m]=await prepareAll((await pickFiles(ACCEPT)).slice(0,1),slug);if(m)useAsCover(slug,m);},p.cover?'':'main'),h('small',{},p.cover?.type==='video'?'È un filmato: in home gira da solo, senza audio.':'Si vede intera, senza tagli.'))),
+  check('A tutta larghezza in home',!!p.wide,v=>flag('wide',v)),
+  h('h2',{},'Foto, video e testi della pagina'),
+  blocks(()=>project(slug),slug),
+  h('h2',{},'Impostazioni del progetto'),
+  check('Visibile sul sito',!p.hidden,v=>flag('hidden',!v)),
+  check('Mostra l’anno nella pagina',!!p.showYear,v=>flag('showYear',v)),
+  p.showYear&&field('Anno',p.year,set('year'),{name:'year',inputMode:'numeric',class:'short'}),
+  words.length>0&&h('div',{class:'field'},h('span',{},'In home compare cliccando su'),words.map(w=>check(w.text||'Parola vuota',!!p.tags?.includes(w.id),v=>tag(slug,w.id,v)))),
+  h('label',{class:'field short'},h('span',{},'Posizione in home'),h('select',{onchange:e=>edit(c=>reorder(c.projects,i,+e.target.value))},Array.from({length:last},(_,n)=>h('option',{value:String(n),selected:n===i},`${n+1} di ${last}`)))),
+  h('p',{class:'help'},`Indirizzo: ${root.host}${root.pathname}${slug}`),
+  button('Elimina progetto',()=>{const t=p.title;edit(c=>{c.projects=c.projects.filter(x=>x.slug!==slug);});go({kind:'projects'});toast(`${t||'Progetto'} eliminato dalla bozza.`,{action:['Annulla',undo],time:10000});},'danger'),
+ ];
+}
+const tag=(slug,id,on)=>{const p=project(slug);p.tags=(p.tags??[]).filter(t=>t!==id);if(on)p.tags.push(id);};
+// Un filmato in home ha bisogno anche di un fermo immagine, da mostrare finché non parte.
+async function useAsCover(slug,{type,src:path,w,h:tall}){
+ const made={type,src:path,w,h:tall};
+ if(type==='video'){
+  const wait=toast('Preparo il filmato…',{time:0});
+  try{
+   const blob=S.files.get(path)??await fetch(src(path)).then(r=>r.ok?r.blob():Promise.reject(Error('Non riesco a leggere questo filmato. Controlla la connessione.')));
+   const shot=await still(blob,slug);await addFile(shot);made.poster=shot.path;
+  }catch(e){toast(e.message,{kind:'bad',time:12000});return;}
+  finally{wait.remove();}
+ }
+ edit(()=>{const p=project(slug);if(p)p.cover=made;});
+}
+
+/* Blocchi: foto, video, testi */
+function blocks(owner,slug){
+ const list=owner().blocks, change=(fn,name)=>edit(()=>fn(owner().blocks),name);
+ const inProject=S.view.kind==='project';
+ const add=async files=>{
+  const made=await prepareAll(files,slug);if(!made.length)return;
+  for(const m of made)if(m.type==='video'&&m.w/m.h>1.2)m.wide=true;
+  change(b=>{
+   b.push(...made);
+   // La prima foto di un progetto nuovo diventa la sua immagine in home, finché non ne scegli un'altra.
+   const p=inProject&&project(slug), first=made.find(m=>m.type==='image');
+   if(p&&!p.cover&&first)p.cover={type:'image',src:first.src,w:first.w,h:first.h};
+  });
+ };
+ const box=h('div',{class:'blocks'},
+  list.map((b,i)=>sortable(blockRow(b,i,list.length,change,slug),'blocks',i,(x,y)=>change(l=>reorder(l,x,y)))),
+  !list.length&&h('p',{class:'empty'},'La pagina è vuota. Aggiungi foto, video o testo, oppure trascina qui i file.'),
+  h('div',{class:'row'},
+   button('Aggiungi foto o video',async()=>add(await pickFiles(ACCEPT,true)),'main'),
+   button('Aggiungi testo',()=>{change(l=>l.push({type:'text',text:''}));focusField('block-'+(list.length-1));})));
+ box.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();box.classList.add('drop');}});
+ box.addEventListener('dragleave',e=>{if(!box.contains(e.relatedTarget))box.classList.remove('drop');});
+ box.addEventListener('drop',e=>{box.classList.remove('drop');if(e.dataTransfer.files.length){e.preventDefault();add([...e.dataTransfer.files]);}});
+ return box;
+}
+const thumb=b=>b.type==='video'?h('video',{src:src(b.src),preload:'metadata',muted:true}):h('img',{src:src(b.src),alt:'',loading:'lazy',draggable:false});
+const kept=['caption','captionAt','captionAlign','size','wide'];
+function blockRow(b,i,count,change,slug){
+ const names={image:'Foto',video:'Video',text:'Testo'}, inProject=S.view.kind==='project', portrait=!inProject&&!i&&b.type==='image';
+ const put=(k,v,name)=>change(l=>{if(v)l[i][k]=v;else delete l[i][k];},name);
+ const replace=async()=>{const [m]=await prepareAll(await pickFiles(ACCEPT),slug);if(m)change(l=>{const t=l[i], old=Object.fromEntries(kept.filter(k=>t[k]).map(k=>[k,t[k]]));for(const k of Object.keys(t))delete t[k];Object.assign(t,m,old);});};
+ const place=(k,label,normal,options)=>h('select',{'aria-label':label,onchange:e=>put(k,e.target.value,k+i)},[['',normal],...Object.entries(options)].map(([v,t])=>h('option',{value:v,selected:(b[k]??'')===v},t)));
+ // Accanto al ritratto la didascalia parte dal centro, nelle altre foto da sinistra.
+ const {[portrait?'center':'left']:normal,...sides}=captionAlign, size=b.size??100;
+ return h('div',{class:'block '+b.type,'data-field':'block-'+i},
+  b.type!=='text'&&thumb(b),
+  h('div',{class:'body'},
+   b.type==='text'?[
+    h('textarea',{value:b.text,rows:2,'aria-label':'Testo',placeholder:'Scrivi qui',oninput:e=>{grow(e.target);change(l=>{l[i].text=e.target.value;},'text-'+i);}}),
+    check('Titoletto',!!b.heading,v=>{const l=(inProject?project(slug):S.content[S.view.kind]).blocks;if(v)l[i].heading=true;else delete l[i].heading;})]
+   :[
+    h('input',{value:b.caption??'','aria-label':'Didascalia',placeholder:'Didascalia (facoltativa)',oninput:e=>{e.target.nextSibling.hidden=!e.target.value;put('caption',e.target.value,'caption-'+i);}}),
+    h('div',{class:'place',hidden:!b.caption},place('captionAt','Posizione della didascalia',b.type==='video'?'Sotto il video':'Sotto la foto',captionAt),place('captionAlign','Allineamento della didascalia',normal,sides)),
+    portrait?h('label',{class:'range'},h('span',{},'Larghezza'),h('input',{type:'range',min:'10',max:'100',step:'1',value:String(size),oninput:e=>{e.target.nextSibling.textContent=e.target.value+'%';put('size',+e.target.value<100&&+e.target.value,'size-'+i);}}),h('output',{},size+'%'))
+     :h('label',{class:'check'},h('input',{type:'checkbox',checked:!!b.wide,onchange:e=>put('wide',e.target.checked)}),h('span',{},'Da sola sulla riga'))],
+   h('div',{class:'row tools'},
+    button('↑',()=>{change(l=>reorder(l,i,i-1));focusField('block-'+(i-1));},'',{disabled:!i,'aria-label':`Sposta su: ${names[b.type]} ${i+1}`}),
+    button('↓',()=>{change(l=>reorder(l,i,i+1));focusField('block-'+(i+1));},'',{disabled:i===count-1,'aria-label':`Sposta giù: ${names[b.type]} ${i+1}`}),
+    button('Testo sotto',()=>{change(l=>l.splice(i+1,0,{type:'text',text:''}));focusField('block-'+(i+1));},'',{title:'Aggiungi un testo subito dopo'}),
+    b.type!=='text'&&button('Sostituisci',replace),
+    b.type!=='text'&&inProject&&button('Usa in home',()=>useAsCover(slug,b)),
+    button('Elimina',()=>{change(l=>l.splice(i,1));toast(names[b.type]+': eliminato dalla bozza.',{action:['Annulla',undo]});},'danger'))));
+}
+
+/* Altre pagine */
+const top=(title,help)=>[h('div',{class:'head'},h('h1',{},title)),help&&h('p',{class:'help'},help)];
+const pageField=(kind,k,label,more)=>field(label,S.content[kind][k],v=>{S.content[kind][k]=v;},{name:k,...more});
+function homePane(){
+ const words=()=>S.content.home.words, count=w=>S.content.projects.filter(p=>p.tags?.includes(w.id)).length;
+ const state=w=>w.text&&statement(S.content).includes(w)?'':'Non è nella frase qui sopra, quindi non si vede.';
+ const list=h('div',{class:'parts'}), refresh=()=>list.querySelectorAll('[data-state]').forEach((el,i)=>{el.textContent=state(words()[i]);});
+ list.append(...words().map((w,i)=>{
+  const total=h('summary',{},`Lavori collegati: ${count(w)}`);
+  return h('div',{class:'part'},
+   h('div',{class:'row'},
+    h('input',{value:w.text,'data-field':'word-'+w.id,'aria-label':'Parola cliccabile',oninput:e=>{edit(()=>{words()[i].text=e.target.value;},'word-'+w.id);refresh();}}),
+    button('Togli',()=>edit(c=>{c.home.words.splice(i,1);for(const p of c.projects)p.tags=(p.tags??[]).filter(t=>t!==w.id);}),'danger',{'aria-label':'Togli la parola '+w.text})),
+   h('small',{class:'warn','data-state':''},state(w)),
+   h('details',{},total,S.content.projects.map(p=>h('label',{class:'check'},h('input',{type:'checkbox',checked:!!p.tags?.includes(w.id),onchange:e=>{edit(()=>tag(p.slug,w.id,e.target.checked),'tag-'+w.id+p.slug);total.textContent=`Lavori collegati: ${count(w)}`;}}),h('span',{},p.title||'Senza titolo')))));
+ }));
+ const phrase=pageField('home','description','Frase di apertura',{area:true});
+ phrase.addEventListener('input',refresh);
+ return [
+  ...top('Home','Qui scrivi la frase che apre il sito. I lavori sotto si gestiscono in Progetti.'),
+  phrase,
+  h('h2',{},'Parole cliccabili'),
+  h('p',{class:'help'},'Cliccando una di queste parole nella frase, in home restano solo i lavori collegati.'),
+  list,
+  button('Aggiungi parola',async()=>{
+   const input=h('input',{'aria-label':'Parola o espressione',maxLength:80});
+   const text=await ask('Quale parola vuoi rendere cliccabile?',h('div',{},input,h('p',{class:'help'},'Scrivila come compare nella frase di apertura.')),[['Annulla',null],['Aggiungi',()=>input.value.trim(),'main']]);
+   if(text)edit(c=>c.home.words.push({id:slugify(text,c.home.words.map(w=>w.id)),text}));
+  }),
+ ];
+}
+function aboutPane(){
+ const own=S.content.about.description!=null;
+ return [
+  ...top('About'),
+  pageField('about','title','Titolo',{hint:'Se è vuoto non compare.'}),
+  field('Testo',aboutText(S.content),v=>{S.content.about.description=v;},{name:'description',area:true,hint:own?null:'Ora è la frase della home. Se la cambi qui, la home resta com’è.'}),
+  own&&button('Usa la frase della home',()=>edit(c=>{c.about.description=null;})),
+  h('h2',{},'Ritratto e altri contenuti'),
+  h('p',{class:'help'},'La prima foto sta accanto al testo. I testi che la seguono continuano lì, il resto va sotto.'),
+  blocks(()=>S.content.about,'about'),
+ ];
+}
+const contactPane=()=>[
+ ...top('Contatti'),
+ pageField('contact','title','Titolo',{hint:'Se è vuoto non compare.'}),
+ pageField('contact','description','Testo',{area:true,hint:'Se è vuoto non compare.'}),
+ h('h2',{},'Foto e altri contenuti'),
+ blocks(()=>S.content.contact,'contatti'),
+ h('h2',{},'Modulo contatti'),...formFields(),
+];
+function formFields(){
+ const form=()=>S.content.contact.form??={}, now=S.content.contact.form;
+ const part=(k,label)=>{
+  const p=formPart(now,k), set=(key,v)=>{const f=form();f[k]={...f[k],[key]:v};if(!v&&key==='off')delete f[k].off;};
+  return h('div',{class:'part'+(p.off?' off':''),'data-field':'form-'+k},check(label,!p.off,v=>set('off',!v)),
+   !p.off&&h('input',{value:p.text,'aria-label':'Testo: '+label,oninput:e=>edit(()=>set('text',e.target.value),'form-'+k)}));
+ };
+ return [
+  h('p',{class:'help'},'Il modulo non riceve ancora messaggi: chi scrive qui non ti raggiunge. Togli la spunta a ciò che non vuoi mostrare.'),
+  check('Mostra il modulo',!now?.off,v=>{const f=form();if(v)delete f.off;else f.off=true;}),
+  !now?.off&&h('div',{class:'parts'},part('note','Avviso sopra il modulo'),part('name','Campo nome'),part('email','Campo email'),part('message','Campo messaggio'),part('submit','Pulsante di invio')),
+ ];
+}
+function morePane(){
+ const history=h('div',{},button('Mostra le versioni pubblicate',showHistory)), n=changes(S.base,S.content).length;
+ async function showHistory(){
+  history.replaceChildren(h('p',{class:'help'},'Carico…'));
+  try{
+   const list=await S.hub.history();
+   history.replaceChildren(h('ul',{class:'history'},list.map((v,i)=>h('li',{},
+    h('span',{},h('b',{},new Date(v.date).toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'})),v.message.replace(/^Pannello: /,'')),
+    i?button('Riapri',async()=>{try{const {content}=await S.hub.load(v.sha);edit(c=>{for(const k of Object.keys(c))delete c[k];Object.assign(c,content);});toast('Versione riaperta nella bozza. Il sito cambia solo quando pubblichi.',{action:['Annulla',undo],time:10000});}catch(e){problem(e);}}):h('small',{},'Online')))));
+  }catch(e){history.replaceChildren(h('p',{class:'help'},e.message));}
+ }
+ return [
+  h('div',{class:'head'},h('h1',{},'Altro')),
+  field('Testo a piè di pagina',S.content.site.footer,v=>{S.content.site.footer=v;},{name:'footer',area:true}),
+  field('Nome del sito',S.content.site.name,v=>{S.content.site.name=v;},{name:'name',hint:'Compare nella scheda del browser e quando condividi un link.'}),
+  h('h2',{},'Bordi delle immagini'),
+  h('label',{class:'range'},h('span',{},'Smussatura'),h('input',{type:'range',min:'0',max:'60',step:'1',value:String(S.content.site.radius??0),oninput:e=>{e.target.nextSibling.textContent=e.target.value+' px';edit(c=>{c.site.radius=+e.target.value;},'radius');}}),h('output',{},(S.content.site.radius??0)+' px')),
+  h('h2',{},'Menu e piccole scritte'),
+  Object.entries({name:'Il tuo nome, in alto a sinistra',work:'Menu: lavori',about:'Menu: about',contact:'Menu: contatti',next:'In fondo a ogni progetto',all:'Pulsante per rivedere tutti i lavori',one:'Conteggio, un solo lavoro',many:'Conteggio, più lavori'}).map(([k,title])=>
+   field(title,S.content.site.labels?.[k]??labels[k],v=>{const l=S.content.site.labels??={};if(v.trim())l[k]=v;else delete l[k];},{name:'label-'+k,placeholder:labels[k]})),
+  h('h2',{},'Versioni precedenti'),history,
+  h('h2',{},'Bozza'),
+  h('p',{class:'help'},n?'Da pubblicare: '+changes(S.base,S.content).join(', ')+'.':'Non ci sono modifiche da pubblicare.'),
+  n>0&&button('Scarta la bozza',async()=>{if(await ask('Scartare tutte le modifiche non pubblicate?',h('p',{},'La bozza torna uguale al sito online.'),[['Tieni la bozza',null],['Scarta',true,'danger']])){edit(c=>{const b=structuredClone(S.base);for(const k of Object.keys(c))delete c[k];Object.assign(c,b);});}},'danger'),
+  h('h2',{},'Accesso'),
+  h('p',{class:'help'},'Su questo dispositivo sei già collegato. Se è di qualcun altro, scollegalo.'),
+  button('Scollega questo dispositivo',async()=>{if(saveTimer)await saveNow();localStorage.removeItem(KEY);welcome();}),
+ ];
+}
+
+/* Pubblicazione */
+function problem(e){
+ if(e.code==='auth')toast(e.message,{kind:'bad',time:0,action:['Ricollega',async()=>{await saveNow();welcome();}]});
+ else toast(e.code?e.message:'Qualcosa è andato storto. La bozza è al sicuro: riprova.',{kind:'bad',time:12000});
+ if(!e.code)console.error(e);
+}
+async function publish(){
+ if(S.publishing)return;
+ const wrong=problems(S.content);
+ if(wrong.length){toast(wrong.join(' '),{kind:'bad',time:12000});return;}
+ S.publishing=true;S.step='Pubblico…';bar();
+ let next=null;
+ try{
+  await saveNow();
+  for(let prefer;;){
+   const sent=structuredClone(S.content);
+   const r=await S.hub.publish({base:S.base,content:sent,files:S.files,prefer,onStep:t=>{S.step=t;bar();}});
+   if(r.status==='conflict'){
+    const pick=await ask('Il sito online è cambiato nel frattempo',h('p',{},`Queste parti sono state modificate anche altrove: ${r.conflicts.join(', ')}. Quale versione tieni?`),[['Decido dopo',null],['Tieni quella online','theirs'],['Pubblica la mia','mine','main']]);
+    if(!pick)break;
+    if(pick==='theirs'){S.content=merge3(S.base,S.content,r.online,'theirs').content;S.base=r.online;await saveNow();}
+    prefer='mine';continue;
+   }
+   // Quello che hai scritto mentre pubblicava resta in bozza.
+   S.content=merge3(sent,S.content,r.content,'mine').content;S.base=r.content;
+   await saveNow();next=r;break;
+  }
+ }catch(e){problem(e);}
+ S.publishing=false;S.step='';pane();showPreview();
+ if(next?.status==='ok')online(next.version);
+ else if(next)toast('Il sito online era già aggiornato.');
+}
+async function online(version){
+ const t=toast('Pubblicato. Sarà online tra circa un minuto.',{kind:'good',time:0});
+ for(let i=0;i<72;i++){
+  await new Promise(r=>setTimeout(r,i<3?1500:5000));
+  if(!t.isConnected&&i>70)return;
+  const now=await fetch(new URL('versione.json?'+Date.now(),root),{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
+  if(now?.id===version){
+   t.remove();
+   const page=pageOf(S.view), path=['about','contact'].includes(page)||visible(S.content).some(p=>p.slug===page)?page:'';
+   toast('Le modifiche sono online.',{kind:'good',time:0,action:['Apri il sito',()=>window.open(new URL(`${path}?v=${version.slice(0,8)}`,root),'_blank','noopener')]});
+   await clean();
+   return;
+  }
+ }
+ t.remove();toast('La pubblicazione è salvata, ma il sito ci sta mettendo più del solito ad aggiornarsi. Ricontrolla tra qualche minuto.',{time:0});
+}
+// I file già online non servono più nella bozza salvata; restano in memoria finché la pagina è aperta.
+async function clean(){
+ const live=JSON.stringify(S.base);
+ try{await draft.dropFiles([...S.files.keys()].filter(p=>live.includes(JSON.stringify(p))));}catch{}
+}
+
+/* Avvio */
+function welcome(message){
+ const make=new URL('https://github.com/settings/personal-access-tokens/new');
+ for(const [k,v] of Object.entries({name:'Sito Guglielmo Rocco',description:'Pannello di gestione del sito',target_name:config.owner,expires_in:'366',contents:'write'}))make.searchParams.set(k,v);
+ const input=h('input',{type:'password',autocomplete:'off',spellcheck:false,required:true,'data-field':'key'}), note=h('p',{class:'error',role:'alert'},message??''), send=h('button',{type:'submit',class:'main'},'Entra');
+ app.replaceChildren(h('main',{class:'welcome'},
+  h('h1',{},'Gestisci il tuo sito'),
+  h('p',{},'Per pubblicare serve la tua chiave personale. La crei una volta sola e resta salvata in questo browser.'),
+  h('ol',{},
+   h('li',{},h('a',{href:make.href,target:'_blank',rel:'noopener'},'Apri la pagina della chiave su GitHub'),'.'),
+   h('li',{},'In “Repository access” scegli “Only select repositories” e seleziona ',h('b',{},config.repo),'.'),
+   h('li',{},'In “Permissions” controlla che “Contents” sia su “Read and write”.'),
+   h('li',{},'Premi “Generate token”, copia la chiave e incollala qui.')),
+  h('form',{onsubmit:async e=>{
+   e.preventDefault();const token=input.value.trim();if(!token)return;
+   send.disabled=true;note.textContent='';
+   try{await start(token);localStorage.setItem(KEY,token);}
+   catch(err){note.textContent=err.code?err.message:'Il pannello non si è aperto. Riprova.';if(!err.code)console.error(err);send.disabled=false;}
+  }},h('label',{class:'field'},h('span',{},'La tua chiave'),input),note,send)));
+}
+async function start(token){
+ const hub=connect({...config,token});
+ await hub.check();
+ const {content:live}=await hub.load();
+ let saved={files:new Map()};
+ try{saved=await draft.read();}catch{}
+ // Una bozza nata con la vecchia grafica non si può unire a questa.
+ if(saved.state&&saved.state.base.version!==live.version)saved.state=null;
+ Object.assign(S,{hub,files:saved.files,undo:[],base:live,content:structuredClone(live)});
+ if(saved.state&&!same(saved.state.base,saved.state.content)){
+  const m=merge3(saved.state.base,saved.state.content,live);
+  // In caso di conflitto la bozza resta com'è: la scelta arriva quando pubblichi.
+  if(m.conflicts.length)Object.assign(S,saved.state);else S.content=m.content;
+ }
+ layout();
+ if(saved.state&&changes(S.base,S.content).length)toast('Ho ritrovato la tua bozza.');
+ else await clean();
+}
+addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key==='z'&&!e.target.matches('input,textarea')){e.preventDefault();undo();}
+});
+addEventListener('beforeunload',e=>{if(S.publishing||S.saveError)e.preventDefault();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveTimer)saveNow();});
+
+async function open(){
+ const token=localStorage.getItem(KEY);
+ if(!token)return welcome();
+ try{await start(token);}
+ catch(e){
+  if(e.code==='auth')return welcome(e.message);
+  if(!e.code)console.error(e);
+  app.replaceChildren(h('main',{class:'welcome'},h('h1',{},'Il pannello non si è aperto'),h('p',{},e.code?e.message:'Riprova tra poco. La bozza è al sicuro.'),button('Riprova',()=>location.reload(),'main')));
+ }
+}
+// Una sola scheda alla volta, altrimenti due bozze si sovrascriverebbero.
+if(navigator.locks)navigator.locks.request('gr-gestione',{ifAvailable:true},lock=>{
+ if(lock){open();return new Promise(()=>{});}
+ app.replaceChildren(h('main',{class:'welcome'},h('h1',{},'Il pannello è già aperto'),h('p',{},'Lo stai usando in un’altra scheda. Continua lì, oppure chiudila e riprova.'),button('Riprova',()=>location.reload(),'main')));
+});
+else open();
