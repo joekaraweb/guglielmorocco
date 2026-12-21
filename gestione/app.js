@@ -431,10 +431,10 @@ function formFields(){
  };
  const answer=(k,label)=>field(label,formPart(now,k).text,v=>{form()[k]={text:v};},{name:'form-'+k});
  const keyField=()=>{
-  const says=()=>{const v=form().key;return !v?'Senza codice il modulo non riceve messaggi.':formKey(v)?'Codice valido. Dopo la pubblicazione i messaggi arrivano all’email collegata al codice.':'Questo codice non è completo: copialo di nuovo dall’email di Web3Forms.';};
+  const says=()=>{const v=form().key;return !v?'Senza codice il modulo non riceve messaggi.':formKey(v)?'Codice valido. Dopo la pubblicazione i messaggi arrivano all’email collegata al codice.':'Questo codice non è completo: copialo di nuovo da Web3Forms.';};
   const note=h('small',{role:'status'},says());
   return h('div',{},h('label',{class:'field'},h('span',{},'Codice per ricevere i messaggi'),h('input',{value:now?.key??'',spellcheck:false,autocomplete:'off','data-field':'form-key',oninput:e=>{edit(()=>{const f=form(),v=e.target.value.trim();if(v)f.key=formKey(v)||v;else delete f.key;},'form-key');note.textContent=says();const n=document.querySelector('[data-field=form-note] input:not([type=checkbox])');if(n)n.value=formPart(form(),'note').text;}})),
-   note,h('p',{class:'help'},'Lo ricevi per email da ',h('a',{href:'https://web3forms.com/#start',target:'_blank',rel:'noopener'},'Web3Forms'),'. Non è una password.'));
+   note,h('p',{class:'help'},'Lo trovi su ',h('a',{href:'https://web3forms.com/#start',target:'_blank',rel:'noopener'},'Web3Forms'),'. Non è una password.'));
  };
  return [
   keyField(),
