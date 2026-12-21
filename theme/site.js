@@ -1,4 +1,5 @@
 import {widths,sizes} from './wall.js';
+import {start} from './contact.js';
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Il vecchio indirizzo dell'editor porta al pannello.
@@ -17,6 +18,8 @@ if(calm)$$('video[autoplay]').forEach(v=>{v.autoplay=false;v.pause();});
 // La barra si nasconde scendendo e torna risalendo.
 let last=0;const top=$('.top');
 addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-last)<8)return;top.classList.toggle('away',y>last&&y>120);last=y;},{passive:true});
+
+const contactForm=$('form[action]');if(contactForm)start(contactForm);
 
 // Filtri: le parole della frase in home.
 const wall=$('.home .wall');

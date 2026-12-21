@@ -1,6 +1,6 @@
 import config from './config.js';
 import {connect} from './github.js';
-import {renderPage,visible,formPart,captionAt,captionAlign,labels,statement,aboutText} from './render.js';
+import {renderPage,visible,formPart,formKey,captionAt,captionAlign,labels,statement,aboutText} from './render.js';
 import {slugify,merge3,changes,problems,same} from './model.js';
 import {prepare,still} from './media.js';
 import * as draft from './draft.js';
@@ -429,10 +429,19 @@ function formFields(){
   return h('div',{class:'part'+(p.off?' off':''),'data-field':'form-'+k},check(label,!p.off,v=>set('off',!v)),
    !p.off&&h('input',{value:p.text,'aria-label':'Testo: '+label,oninput:e=>edit(()=>set('text',e.target.value),'form-'+k)}));
  };
+ const answer=(k,label)=>field(label,formPart(now,k).text,v=>{form()[k]={text:v};},{name:'form-'+k});
+ const keyField=()=>{
+  const says=()=>{const v=form().key;return !v?'Senza codice il modulo non riceve messaggi.':formKey(v)?'Codice valido. Dopo la pubblicazione i messaggi arrivano all’email collegata al codice.':'Questo codice non è completo: copialo di nuovo dall’email di Web3Forms.';};
+  const note=h('small',{role:'status'},says());
+  return h('div',{},h('label',{class:'field'},h('span',{},'Codice per ricevere i messaggi'),h('input',{value:now?.key??'',spellcheck:false,autocomplete:'off','data-field':'form-key',oninput:e=>{edit(()=>{const f=form(),v=e.target.value.trim();if(v)f.key=formKey(v)||v;else delete f.key;},'form-key');note.textContent=says();const n=document.querySelector('[data-field=form-note] input:not([type=checkbox])');if(n)n.value=formPart(form(),'note').text;}})),
+   note,h('p',{class:'help'},'Lo ricevi per email da ',h('a',{href:'https://web3forms.com/#start',target:'_blank',rel:'noopener'},'Web3Forms'),'. Non è una password.'));
+ };
  return [
-  h('p',{class:'help'},'Il modulo non riceve ancora messaggi: chi scrive qui non ti raggiunge. Togli la spunta a ciò che non vuoi mostrare.'),
+  keyField(),
+  h('p',{class:'help'},'Togli la spunta a ciò che non vuoi mostrare.'),
   check('Mostra il modulo',!now?.off,v=>{const f=form();if(v)delete f.off;else f.off=true;}),
   !now?.off&&h('div',{class:'parts'},part('note','Avviso sopra il modulo'),part('name','Campo nome'),part('email','Campo email'),part('message','Campo messaggio'),part('submit','Pulsante di invio')),
+  !now?.off&&answer('sent','Risposta quando il messaggio parte'),!now?.off&&answer('error','Risposta se l’invio non riesce'),
  ];
 }
 function morePane(){

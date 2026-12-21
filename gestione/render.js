@@ -3,13 +3,15 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='12';
+const v='13';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
 export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects'};
 export const label=(content,k)=>content.site.labels?.[k]??labels[k];
-export const formParts={note:'The contact form is temporarily unavailable.',name:'Your Name...',email:'Your Email Address...',message:'Your Message...',submit:'Submit'};
-export const formPart=(form,k)=>({off:!!form?.[k]?.off,text:form?.[k]?.text??formParts[k]});
+export const formParts={note:'The contact form is temporarily unavailable.',name:'Your Name...',email:'Your Email Address...',message:'Your Message...',submit:'Submit',sent:'Thank you. Your message has been sent.',error:'Your message was not sent. Please try again.'};
+// Codice pubblico di Web3Forms: dice solo a chi recapitare i messaggi, non è una password.
+export const formKey=s=>String(s??'').match(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/i)?.[0]??'';
+export const formPart=(form,k)=>({off:!!form?.[k]?.off,text:form?.[k]?.text??(k==='note'&&formKey(form?.key)?'':formParts[k])});
 // Posizioni della didascalia diverse da quella normale (sotto, a sinistra nei progetti e al centro nel ritratto).
 export const captionAt={above:'Sopra la foto','in-bottom':'Sulla foto, in basso','in-top':'Sulla foto, in alto'};
 export const captionAlign={left:'A sinistra',center:'Al centro',right:'A destra'};
@@ -128,22 +130,25 @@ function about(content){
  return shell(content,{title:`${label(content,'about')} | ${label(content,'name')}`,description:text,active:'about',cls:'about',main:split(list,label(content,'name'),'words',more=>
   (title?`<h1 class="big">${esc(title)}</h1>`:'')+(text?`<${title?'p':'h1'} class="bio">${lines(text)}</${title?'p':'h1'}>`:'')+more)});
 }
-function contact(content){
+function contact(content,{hints}={}){
  const c=content.contact, on=(k,html)=>{const p=formPart(c.form,k);return p.off?'':html(esc(p.text))+'\n';};
- const parts=c.form?.off?'':on('note',t=>`<p data-part="note">${t}</p>`)
-  +on('name',t=>`<input type="text" data-part="name" aria-label="${t}" placeholder="${t}" disabled>`)
-  +on('email',t=>`<input type="email" data-part="email" aria-label="${t}" placeholder="${t}" disabled>`)
-  +on('message',t=>`<textarea rows="4" data-part="message" aria-label="${t}" placeholder="${t}" disabled></textarea>`)
-  +on('submit',t=>`<button type="button" data-part="submit" disabled>${t}</button>`);
+ const key=!formPart(c.form,'submit').off&&formKey(c.form?.key), live=key&&!hints, off=live?' required':' disabled';
+ const parts=c.form?.off?'':on('note',t=>t&&`<p data-part="note">${t}</p>`)
+  +on('name',t=>`<input type="text" name="name" autocomplete="name" data-part="name" aria-label="${t}" placeholder="${t}"${off}>`)
+  +on('email',t=>`<input type="email" name="email" autocomplete="email" data-part="email" aria-label="${t}" placeholder="${t}"${off}>`)
+  +on('message',t=>`<textarea rows="4" name="message" data-part="message" aria-label="${t}" placeholder="${t}"${off}></textarea>`)
+  +on('submit',t=>live?`<button type="submit" data-part="submit">${t}</button>`:`<button type="button" data-part="submit" disabled>${t}</button>`);
+ const open=live?`<form aria-label="Contact" action="https://api.web3forms.com/submit" method="post">\n<input type="hidden" name="access_key" value="${key}">\n<input type="hidden" name="subject" value="Nuovo messaggio dal portfolio">\n<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>\n`:'<form aria-label="Contact">\n';
+ const result=live?`<p class="result" role="status" data-sent="${esc(formPart(c.form,'sent').text)}" data-error="${esc(formPart(c.form,'error').text)}"></p>\n`:'';
  return shell(content,{title:`${label(content,'contact')} | ${label(content,'name')}`,description:c.description,active:'contact',cls:'contact',main:split(c.blocks,label(content,'name'),'words',more=>
-  (c.title?`<h1 class="big">${esc(c.title)}</h1>`:'')+(c.description?`<p class="text">${lines(c.description)}</p>`:'')+more+(parts?`<form aria-label="Contact">\n${parts}</form>`:''))});
+  (c.title?`<h1 class="big">${esc(c.title)}</h1>`:'')+(c.description?`<p class="text">${lines(c.description)}</p>`:'')+more+(parts?`${open}${parts}${result}</form>`:''))});
 }
 
 // "hints": suggerimenti al posto dei testi vuoti, usati solo dall'anteprima del pannello.
 export function renderPage(content,id,options){
  if(id==='home')return home(content);
  if(id==='about')return about(content);
- if(id==='contact')return contact(content);
+ if(id==='contact')return contact(content,options);
  return projectPage(content,content.projects.find(p=>p.slug===id),options);
 }
 export function renderSite(content){

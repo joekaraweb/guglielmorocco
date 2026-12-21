@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {renderSite,renderPage} from '../gestione/render.js';
 import {rows} from '../theme/wall.js';
+import {send} from '../theme/contact.js';
 import {slugify,merge3,changes,problems} from '../gestione/model.js';
 import {connect} from '../gestione/github.js';
 import {fakeGitHub} from './finto-github.mjs';
@@ -77,6 +78,31 @@ test('dal modulo contatti si toglie una parte alla volta, o tutto',()=>{
  assert.ok(!h.includes('<button'));assert.ok(h.includes('placeholder="Nome &lt;b&gt;"'));assert.ok(h.includes('Your Message...'));
  assert.ok(!contact({off:true}).includes('<form'));
  assert.ok(!contact({note:{off:true},name:{off:true},email:{off:true},message:{off:true},submit:{off:true}}).includes('<form'));
+});
+const key='12345678-90ab-4cde-8f01-234567890abc';
+test('con il codice il modulo si accende e invia, senza si vede spento',()=>{
+ const on=contact({key});
+ assert.match(on,/<form [^>]*action="https:\/\/api\.web3forms\.com\/submit" method="post"/);
+ assert.ok(on.includes(`name="access_key" value="${key}"`));
+ for(const n of ['name','email','message'])assert.match(on,new RegExp(`name="${n}"[^>]* required>`),n);
+ assert.match(on,/<button type="submit"/);assert.ok(!on.includes(' disabled'));assert.ok(!on.includes('temporarily unavailable'));
+ assert.ok(contact({key,note:{text:'Ciao'}}).includes('Ciao'));
+ for(const form of [undefined,{key:''},{key:'"><script>x'},{key,submit:{off:true}}]){const h=contact(form);assert.ok(!h.includes('web3forms'));assert.ok(!h.includes('<script>x'));assert.ok(h.includes(' disabled'));}
+});
+test('le risposte del modulo si riscrivono e l’anteprima non invia',()=>{
+ const h=contact({key,sent:{text:'Grazie <b>'},error:{text:'Riprova'}});
+ assert.ok(h.includes('data-sent="Grazie &lt;b&gt;"'));assert.ok(h.includes('data-error="Riprova"'));
+ const c=fresh();c.contact.form={key};const p=renderPage(c,'contact',{hints:{}});
+ assert.ok(!p.includes('web3forms'));assert.ok(p.includes(' disabled'));assert.ok(!p.includes('temporarily unavailable'));
+});
+test('un messaggio risulta inviato solo se il servizio lo conferma',async()=>{
+ const reply=(status,body)=>async(url,o)=>{assert.equal(url,'https://x.test');assert.equal(o.method,'POST');assert.equal(JSON.parse(o.body).name,'Ada');return new Response(body,{status});};
+ const go=f=>send('https://x.test',{name:'Ada'},f);
+ assert.equal(await go(reply(200,'{"success":true}')),true);
+ assert.equal(await go(reply(200,'{"success":false}')),false);
+ assert.equal(await go(reply(429,'{"success":false}')),false);
+ assert.equal(await go(reply(500,'errore')),false);
+ assert.equal(await go(async()=>{throw new TypeError('rete');}),false);
 });
 test('la didascalia si sposta attorno o sopra la foto',()=>{
  const page=extra=>{const c=fresh();c.about.blocks=[{type:'image',src:'media/x.webp',w:900,h:900,caption:'ph by X',...extra}];return renderPage(c,'about');};

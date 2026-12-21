@@ -97,6 +97,10 @@ form{display:grid;gap:18px;max-width:560px}
 form p{color:var(--dim)}
 form input,form textarea{width:100%;background:none;border:0;border-bottom:1px solid #6a6a6a;border-radius:0;padding:12px 0;font-size:18px;resize:vertical}
 form ::placeholder{color:#a5a5a5;opacity:1}
+form button[type=submit]{color:var(--ink);cursor:pointer}
+form button[type=submit]:hover{border-color:var(--ink)}
+form button[aria-disabled]{opacity:.5}
+.result:empty{margin-top:-18px}
 form button{justify-self:start;background:none;border:1px solid #6a6a6a;border-radius:min(var(--r),24px);padding:13px 26px;color:#a5a5a5}
 
 footer{padding:clamp(60px,8vw,120px) var(--edge) 24px;color:var(--dim);font-size:12px;line-height:1.5;max-width:70em}

@@ -8,7 +8,8 @@ Sito statico su GitHub Pages. `content.json` è l'unica fonte dei contenuti: le 
 - Grafica in `theme/`: `site.css`, `site.js`, e `wall.js` che compone la parete (usato anche da `render.js`). Se li cambi, aumenta `v` in `render.js`.
 - Foto e video in `media/`. I `loop-*.mp4` sono spezzoni muti per la home. Non eliminare i file vecchi: servono alle versioni precedenti.
 - Prove: `node --test scripts/test.mjs`. Prova locale del pannello: `node scripts/prova.mjs`, chiave `prova`.
-- Mai chiavi o password nei file.
+- Modulo contatti: usa Web3Forms, si accende quando `contact.form.key` contiene il codice. Il codice è pubblico per natura.
+- Mai altre chiavi o password nei file.
 
 Ogni testo visibile deve potersi cambiare dal pannello.
 
