@@ -58,6 +58,17 @@
    },
    {
     "type": "cv",
+    "title": "Exhibitions",
+    "rows": [
+     {
+      "year": "2022",
+      "text": "“SUI GENESIS: Digital Shaping”, Reasoned Art @ Gluck50, Milano",
+      "link": "https://notiziarte.com/2022/01/25/sui-genesis-digital-shaping-la-mostra-di-arte-digitale-negli-spazi-di-gluck50-a-milano/"
+     }
+    ]
+   },
+   {
+    "type": "cv",
     "title": "Featured in",
     "rows": [
      {
