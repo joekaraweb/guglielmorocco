@@ -963,6 +963,34 @@
      "src": "media/0f83783f-fd07-4d5e-99b9-dc934b0c4772.webp",
      "w": 1800,
      "h": 1125
+    },
+    {
+     "type": "image",
+     "src": "media/qwerty-tavola-01-moduli.webp",
+     "w": 2400,
+     "h": 1500,
+     "wide": true
+    },
+    {
+     "type": "image",
+     "src": "media/qwerty-tavola-02-esploso.webp",
+     "w": 2400,
+     "h": 1500,
+     "wide": true
+    },
+    {
+     "type": "image",
+     "src": "media/qwerty-tavola-03-composizioni.webp",
+     "w": 2400,
+     "h": 1500,
+     "wide": true
+    },
+    {
+     "type": "image",
+     "src": "media/qwerty-tavola-04-aggancio.webp",
+     "w": 2400,
+     "h": 1500,
+     "wide": true
     }
    ]
   },
