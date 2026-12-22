@@ -46,6 +46,7 @@ input.short,.field.short{max-width:170px}
 .check input{width:17px;height:17px;margin:0;accent-color:var(--ink)}
 .place{display:grid;grid-template-columns:1.3fr 1fr;gap:6px}
 .place[hidden]{display:none}
+.place input{grid-column:1/-1}
 .parts{margin-top:8px}
 .part{padding:8px 0 12px;border-top:1px solid var(--line)}
 .part.off{color:var(--soft);padding-bottom:8px}

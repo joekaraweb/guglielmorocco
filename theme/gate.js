@@ -22,7 +22,7 @@ export function startGate(form){
   go.setAttribute('aria-busy','true');
   const ok=await hashPassword(input.value,form.dataset.salt)===form.dataset.hash;
   go.removeAttribute('aria-busy');
-  if(!ok){result.textContent=form.dataset.error;input.select();return;}
+  if(!ok){result.textContent=form.dataset.error;input.value='';input.focus();return;}
   try{localStorage.gate=form.dataset.hash;}catch{}
   input.value='';
   root.classList.remove('locked');

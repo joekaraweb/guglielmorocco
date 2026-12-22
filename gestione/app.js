@@ -345,7 +345,7 @@ function blocks(owner,slug){
  return box;
 }
 const thumb=b=>b.type==='video'?h('video',{src:src(b.src),preload:'metadata',muted:true}):h('img',{src:src(b.src),alt:'',loading:'lazy',draggable:false});
-const kept=['caption','captionAt','captionAlign','size','wide'];
+const kept=['caption','captionLink','captionAt','captionAlign','size','wide'];
 // Elenco del CV: un titolo e righe con anno, voce e link facoltativo.
 function cvRows(b,i,change){
  const row=(r,j)=>{
@@ -377,7 +377,8 @@ function blockRow(b,i,count,change,slug){
     check('Titoletto',!!b.heading,v=>{const l=(inProject?project(slug):S.content[S.view.kind]).blocks;if(v)l[i].heading=true;else delete l[i].heading;})]
    :[
     h('input',{value:b.caption??'','aria-label':'Didascalia',placeholder:'Didascalia (facoltativa)',oninput:e=>{e.target.nextSibling.hidden=!e.target.value;put('caption',e.target.value,'caption-'+i);}}),
-    h('div',{class:'place',hidden:!b.caption},place('captionAt','Posizione della didascalia',b.type==='video'?'Sotto il video':'Sotto la foto',captionAt),place('captionAlign','Allineamento della didascalia',normal,sides)),
+    h('div',{class:'place',hidden:!b.caption},place('captionAt','Posizione della didascalia',b.type==='video'?'Sotto il video':'Sotto la foto',captionAt),place('captionAlign','Allineamento della didascalia',normal,sides),
+     h('input',{value:b.captionLink??'',type:'url','aria-label':'Link della didascalia',placeholder:'Link https:// (facoltativo)',class:b.captionLink&&!safeLink(b.captionLink)?'bad':'',oninput:e=>{const v=e.target.value.trim();e.target.classList.toggle('bad',!!v&&!safeLink(v));put('captionLink',v,'caption-link-'+i);}})),
     portrait?h('label',{class:'range'},h('span',{},'Larghezza'),h('input',{type:'range',min:'10',max:'100',step:'1',value:String(size),oninput:e=>{e.target.nextSibling.textContent=e.target.value+'%';put('size',+e.target.value<100&&+e.target.value,'size-'+i);}}),h('output',{},size+'%'))
      :h('label',{class:'check'},h('input',{type:'checkbox',checked:!!b.wide,onchange:e=>put('wide',e.target.checked)}),h('span',{},'Da sola sulla riga'))],
    h('div',{class:'row tools'},
@@ -516,7 +517,7 @@ function passwordPart(){
   h('p',{class:'help'},g.off?'La password è salvata ma spenta: chiunque può aprire il sito.':'Chi apre il sito deve scrivere la password. Su ogni dispositivo la chiede una volta sola.'),
   check('Chiedi la password all’apertura',!g.off,on=>{if(on)delete S.content.site.gate.off;else S.content.site.gate.off=true;}),
   h('div',{class:'row'},button('Cambia password',choose),button('Togli la password',()=>edit(c=>{delete c.site.gate;}),'danger')),
-  !g.off&&[text('title','Titolo grande'),text('note','Frase sopra il campo'),text('field','Scritta nel campo'),text('button','Pulsante'),text('error','Se la password è sbagliata')],
+  !g.off&&[text('title','Nome in alto a sinistra'),text('tag','Scritta in alto a destra'),text('field','Scritta grande nel campo'),text('note','Frase in basso'),text('button','Pulsante'),text('error','Se la password è sbagliata')],
  ];
 }
 

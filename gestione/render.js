@@ -3,7 +3,7 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='16';
+const v='18';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
 export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects'};
@@ -16,17 +16,16 @@ export const formPart=(form,k)=>({off:!!form?.[k]?.off,text:form?.[k]?.text??(k=
 export const captionAt={above:'Sopra la foto','in-bottom':'Sulla foto, in basso','in-top':'Sulla foto, in alto'};
 export const captionAlign={left:'A sinistra',center:'Al centro',right:'A destra'};
 // Schermata con la password: si accende quando il pannello ha salvato l'impronta della password.
-export const gateParts={note:'This portfolio is private.',field:'Password',button:'Enter',error:'Wrong password. Try again.'};
+export const gateParts={tag:'3D artist & motion designer',note:'This portfolio is private. Type the password and press Enter.',field:'Password',button:'Enter',error:'Wrong password. Try again.'};
 const hex=s=>/^[0-9a-f]+$/i.test(s??'')?s:'';
 export const gateOn=content=>{const g=content.site.gate;return !!(g&&!g.off&&hex(g.hash)&&hex(g.salt));};
 export const gateText=(content,k)=>content.site.gate?.[k]??(k==='title'?label(content,'name'):gateParts[k]);
 function gate(content){
  const g=content.site.gate, t=k=>esc(gateText(content,k));
  return `<form class="gate" aria-label="${t('field')}" data-hash="${g.hash}" data-salt="${g.salt}" data-error="${t('error')}">
-<h1 class="gate-title">${t('title')}</h1>
-<div class="gate-open">${gateText(content,'note')?`<p>${lines(gateText(content,'note'))}</p>`:''}<input type="password" name="password" aria-label="${t('field')}" placeholder="${t('field')}" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
-<button type="submit">${t('button')}</button>
-<p class="result" role="alert"></p></div>
+<div class="gate-top"><h1 class="gate-title">${t('title')}</h1>${gateText(content,'tag')?`<span class="gate-tag">${t('tag')}</span>`:''}</div>
+<input class="gate-field" type="password" name="password" aria-label="${t('field')}" placeholder="${t('field')}" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+<div class="gate-foot"><p class="result" role="alert"></p>${gateText(content,'note')?`<p class="gate-note">${lines(gateText(content,'note'))}</p>`:''}<button type="submit">${t('button')}</button></div>
 </form>
 `;
 }
@@ -42,7 +41,8 @@ function wallStyle(items){
 function caption(b){
  if(!b.caption)return '';
  const cls=[captionAt[b.captionAt]&&b.captionAt,captionAlign[b.captionAlign]&&b.captionAlign].filter(Boolean).join(' ');
- return `<figcaption${cls?` class="${cls}"`:''}>${lines(b.caption)}</figcaption>`;
+ const u=safeLink(b.captionLink), text=lines(b.caption);
+ return `<figcaption${cls?` class="${cls}"`:''}>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${text}</a>`:text}</figcaption>`;
 }
 // L'immagine di un progetto in home: foto intera, oppure filmato muto che gira da solo.
 function coverMedia(c,alt,lazy){

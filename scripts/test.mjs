@@ -290,3 +290,19 @@ test('i testi della schermata password si cambiano dal pannello e non iniettano 
  c.site.gate={salt:'00',hash:'11'};
  assert.ok(renderPage(c,'home').includes('<h1 class="gate-title">Guglielmo Rocco</h1>'));
 });
+test('la didascalia può portare a un sito, solo con un link https',()=>{
+ const c=fresh();const b=c.about.blocks[0];b.captionLink='https://mashi.at/';
+ assert.match(renderPage(c,'about'),/<figcaption class="left"><a href="https:\/\/mashi\.at\/" target="_blank" rel="noopener">ph by Maša Stanić<\/a><\/figcaption>/);
+ for(const bad of ['javascript:alert(1)','http://x.it','"><script>x']){b.captionLink=bad;const h=renderPage(c,'about');assert.ok(!h.includes('<script>x'));assert.match(h,/<figcaption class="left">ph by Maša Stanić<\/figcaption>/);}
+});
+test('la schermata password: nome e scritta in alto, campo gigante, frase e pulsante in basso',()=>{
+ const c=fresh();c.site.gate={salt:'00',hash:'11'};
+ const html=renderPage(c,'home');
+ assert.match(html,/<div class="gate-top"><h1 class="gate-title">Guglielmo Rocco<\/h1><span class="gate-tag">3D artist &amp; motion designer<\/span><\/div>/);
+ assert.match(html,/<input class="gate-field" type="password" name="password"[^>]*placeholder="Password"/);
+ assert.match(html,/<div class="gate-foot"><p class="result" role="alert"><\/p><p class="gate-note">This portfolio is private\. Type the password and press Enter\.<\/p><button type="submit">Enter<\/button><\/div>/);
+ c.site.gate={salt:'00',hash:'11',tag:'<b>x',note:''};
+ const own=renderPage(c,'home');
+ assert.ok(own.includes('<span class="gate-tag">&lt;b&gt;x</span>'));assert.ok(!own.includes('gate-note'));
+ c.site.gate.tag='';assert.ok(!renderPage(c,'home').includes('gate-tag'));
+});
