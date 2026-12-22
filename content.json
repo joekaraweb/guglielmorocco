@@ -3,7 +3,11 @@
  "site": {
   "name": "Guglielmo Rocco Portfolio",
   "footer": "© 2026 Guglielmo Rocco. All content is protected by copyright. Any unauthorized reproduction, replication, distribution or disclosure is strictly prohibited.",
-  "radius": 16
+  "radius": 16,
+  "gate": {
+   "salt": "52172b056f143ed0c98680973222208c",
+   "hash": "7e0b25f9eab1769e7bdf544b65927c75acfd2933ead2f57d5e1c360967242f6b"
+  }
  },
  "home": {
   "description": "3d artist and motion designer with 10+ years of experience creating high-end visual worlds across architecture, branded environments and live experiences.",

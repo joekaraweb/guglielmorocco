@@ -87,7 +87,8 @@ test('menu, piccole scritte e bordi si cambiano',()=>{
  const h=renderPage(c,'tnf');assert.ok(h.includes('>Lavori</a>'));assert.ok(h.includes('Avanti'));assert.ok(h.includes('--r0:30px'));
  assert.match(renderPage(original,'home'),/--r0:16px/);assert.match(renderPage(original,'home'),/All content is protected by copyright/);
 });
-const contact=form=>{const c=fresh();if(form)c.contact.form=form;else delete c.contact.form;return renderPage(c,'contact');};
+// La schermata della password ha un suo pulsante: queste prove guardano solo il modulo.
+const contact=form=>{const c=fresh();delete c.site.gate;if(form)c.contact.form=form;else delete c.contact.form;return renderPage(c,'contact');};
 test('dal modulo contatti si toglie una parte alla volta, o tutto',()=>{
  for(const t of ['temporarily unavailable','your name','your email','a project, an idea'])assert.ok(contact().includes(t),t);
  const h=contact({submit:{off:true},name:{text:'Nome <b>'}});
