@@ -5,6 +5,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {renderSite,renderPage} from '../gestione/render.js';
 import {rows} from '../theme/wall.js';
 import {send} from '../theme/contact.js';
+import {hashPassword} from '../theme/gate.js';
 import {slugify,merge3,changes,problems} from '../gestione/model.js';
 import {connect} from '../gestione/github.js';
 import {fakeGitHub} from './finto-github.mjs';
@@ -259,4 +260,32 @@ test('la cronologia permette di riaprire una versione precedente',async()=>{
  const list=await hub.history();
  assert.equal(list.length,2);
  assert.equal((await hub.load(list[1].sha)).content.home.description,original.home.description);
+});
+
+test('con la password accesa ogni pagina si apre chiusa e non finisce sui motori di ricerca',()=>{
+ const c=fresh();c.site.gate={salt:'00ff',hash:'ab12'};
+ for(const [name,html] of renderSite(c)){
+  assert.ok(html.includes('<meta name="robots" content="noindex, nofollow">'),name);
+  assert.ok(/<script data-gate>[^<]*ab12[^<]*<\/script>/.test(html),name);
+  assert.ok(html.includes('<form class="gate"')&&html.includes('data-hash="ab12"')&&html.includes('data-salt="00ff"'),name);
+ }
+ for(const off of [{...c.site.gate,off:true},undefined,{salt:'00ff',hash:'"><script>x'}]){
+  c.site.gate=off;
+  for(const [name,html] of renderSite(c))assert.ok(!html.includes('class="gate"')&&!html.includes('data-gate')&&!html.includes('noindex'),name);
+ }
+});
+test('la password giusta apre, una diversa no',async()=>{
+ const salt='0123456789abcdef0123456789abcdef', right=await hashPassword('ciao mondo',salt);
+ assert.match(right,/^[0-9a-f]{64}$/);
+ assert.equal(await hashPassword('ciao mondo',salt),right);
+ assert.notEqual(await hashPassword('ciao Mondo',salt),right);
+ assert.notEqual(await hashPassword('ciao mondo','ff'+salt.slice(2)),right);
+});
+test('i testi della schermata password si cambiano dal pannello e non iniettano HTML',()=>{
+ const c=fresh();c.site.gate={salt:'00',hash:'11',title:'<script>x</script>',note:'Privato',field:'Parola',button:'Apri',error:'Sbagliata'};
+ const html=renderPage(c,'home');
+ assert.ok(!html.includes('<script>x'));
+ for(const t of ['&lt;script&gt;','Privato','placeholder="Parola"','>Apri</button>','data-error="Sbagliata"'])assert.ok(html.includes(t),t);
+ c.site.gate={salt:'00',hash:'11'};
+ assert.ok(renderPage(c,'home').includes('<h1 class="gate-title">Guglielmo Rocco</h1>'));
 });

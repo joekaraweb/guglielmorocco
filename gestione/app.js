@@ -1,6 +1,7 @@
 import config from './config.js';
 import {connect} from './github.js';
-import {renderPage,visible,formPart,formKey,captionAt,captionAlign,labels,statement,aboutText,safeLink} from './render.js';
+import {renderPage,visible,formPart,formKey,captionAt,captionAlign,labels,statement,aboutText,safeLink,gateParts,gateText} from './render.js';
+import {hashPassword,newSalt} from '../theme/gate.js';
 import {slugify,merge3,changes,problems,same} from './model.js';
 import {prepare,still} from './media.js';
 import * as draft from './draft.js';
@@ -121,7 +122,7 @@ let shown=null, previewTimer;
 const hints={role:'Scrivi il tuo ruolo',description:'Scrivi un testo su questo lavoro'};
 function html(id){
  // Nell'anteprima i campi del modulo restano cliccabili, così portano al loro testo.
- let out=renderPage(S.content,id,{hints}).replace('<head>',`<head><base href="${root.href}">`).replace(/ disabled>/g,' tabindex="-1" readonly>');
+ let out=renderPage(S.content,id,{hints}).replace(/<script data-gate>.*?<\/script>\n/,'').replace('<head>',`<head><base href="${root.href}">`).replace(/ disabled>/g,' tabindex="-1" readonly>');
  for(const path of S.files.keys())out=out.replaceAll(`"${path}"`,`"${src(path)}"`);
  return out;
 }
@@ -481,6 +482,7 @@ function morePane(){
   h('h2',{},'Menu e piccole scritte'),
   Object.entries({name:'Il tuo nome, in alto a sinistra',work:'Menu: lavori',about:'Menu: about',contact:'Menu: contatti',next:'In fondo a ogni progetto',all:'Pulsante per rivedere tutti i lavori',one:'Conteggio, un solo lavoro',many:'Conteggio, più lavori'}).map(([k,title])=>
    field(title,S.content.site.labels?.[k]??labels[k],v=>{const l=S.content.site.labels??={};if(v.trim())l[k]=v;else delete l[k];},{name:'label-'+k,placeholder:labels[k]})),
+  ...passwordPart(),
   h('h2',{},'Versioni precedenti'),history,
   h('h2',{},'Bozza'),
   h('p',{class:'help'},n?'Da pubblicare: '+changes(S.base,S.content).join(', ')+'.':'Non ci sono modifiche da pubblicare.'),
@@ -488,6 +490,33 @@ function morePane(){
   h('h2',{},'Accesso'),
   h('p',{class:'help'},'Su questo dispositivo sei già collegato. Se è di qualcun altro, scollegalo.'),
   button('Scollega questo dispositivo',async()=>{if(saveTimer)await saveNow();localStorage.removeItem(KEY);welcome();}),
+ ];
+}
+
+// Password del sito: il pannello salva solo l'impronta, mai la password.
+function passwordPart(){
+ const g=S.content.site.gate;
+ async function choose(){
+  const one=h('input',{type:'password',autocomplete:'new-password',minlength:'4'}), two=h('input',{type:'password',autocomplete:'new-password'});
+  const pw=await ask(g?'Nuova password del sito':'Password del sito',h('div',{},
+   h('label',{class:'field'},h('span',{},'Password'),one),h('label',{class:'field'},h('span',{},'Ripetila'),two),
+   h('p',{class:'help'},'Scegline una da dare solo a chi deve vedere il portfolio. Non la salvo da nessuna parte: se la dimentichi, ne metti una nuova.')),
+   [['Annulla',null],['Salva',()=>one.value,'main']]);
+  if(pw==null)return;
+  if(pw.length<4){toast('La password deve avere almeno 4 caratteri.',{kind:'bad'});return;}
+  if(pw!==two.value){toast('Le due password non sono uguali. Riprova.',{kind:'bad'});return;}
+  const salt=newSalt(), hash=await hashPassword(pw,salt);
+  edit(c=>{const was=c.site.gate??{};delete was.off;c.site.gate={...was,salt,hash};});
+  toast('Password pronta. Il sito la chiederà quando pubblichi.');
+ }
+ if(!g?.hash)return [h('h2',{},'Password del sito'),h('p',{class:'help'},'Ora chiunque può aprire il sito.'),button('Metti una password',choose)];
+ const text=(k,title)=>field(title,g[k]??(k==='title'?gateText(S.content,'title'):gateParts[k]),v=>{S.content.site.gate[k]=v;},{name:'gate-'+k});
+ return [
+  h('h2',{},'Password del sito'),
+  h('p',{class:'help'},g.off?'La password è salvata ma spenta: chiunque può aprire il sito.':'Chi apre il sito deve scrivere la password. Su ogni dispositivo la chiede una volta sola.'),
+  check('Chiedi la password all’apertura',!g.off,on=>{if(on)delete S.content.site.gate.off;else S.content.site.gate.off=true;}),
+  h('div',{class:'row'},button('Cambia password',choose),button('Togli la password',()=>edit(c=>{delete c.site.gate;}),'danger')),
+  !g.off&&[text('title','Titolo grande'),text('note','Frase sopra il campo'),text('field','Scritta nel campo'),text('button','Pulsante'),text('error','Se la password è sbagliata')],
  ];
 }
 

@@ -3,7 +3,7 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='15';
+const v='16';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
 export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects'};
@@ -15,6 +15,21 @@ export const formPart=(form,k)=>({off:!!form?.[k]?.off,text:form?.[k]?.text??(k=
 // Posizioni della didascalia diverse da quella normale (sotto, a sinistra nei progetti e al centro nel ritratto).
 export const captionAt={above:'Sopra la foto','in-bottom':'Sulla foto, in basso','in-top':'Sulla foto, in alto'};
 export const captionAlign={left:'A sinistra',center:'Al centro',right:'A destra'};
+// Schermata con la password: si accende quando il pannello ha salvato l'impronta della password.
+export const gateParts={note:'This portfolio is private.',field:'Password',button:'Enter',error:'Wrong password. Try again.'};
+const hex=s=>/^[0-9a-f]+$/i.test(s??'')?s:'';
+export const gateOn=content=>{const g=content.site.gate;return !!(g&&!g.off&&hex(g.hash)&&hex(g.salt));};
+export const gateText=(content,k)=>content.site.gate?.[k]??(k==='title'?label(content,'name'):gateParts[k]);
+function gate(content){
+ const g=content.site.gate, t=k=>esc(gateText(content,k));
+ return `<form class="gate" aria-label="${t('field')}" data-hash="${g.hash}" data-salt="${g.salt}" data-error="${t('error')}">
+<h1 class="gate-title">${t('title')}</h1>
+<div class="gate-open">${gateText(content,'note')?`<p>${lines(gateText(content,'note'))}</p>`:''}<input type="password" name="password" aria-label="${t('field')}" placeholder="${t('field')}" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
+<button type="submit">${t('button')}</button>
+<p class="result" role="alert"></p></div>
+</form>
+`;
+}
 export const visible=content=>content.projects.filter(p=>!p.hidden);
 export const aboutText=content=>content.about.description??content.home.description;
 
@@ -51,10 +66,12 @@ ${description?`<meta property="og:description" content="${esc(description)}">\n`
 <link rel="preload" href="theme/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="theme/site.css?v=${v}">
 <title>${esc(title)}</title>
-<script type="module" src="theme/site.js?v=${v}"></script>
+${gateOn(content)?`<meta name="robots" content="noindex, nofollow">
+<script data-gate>try{if(localStorage.gate!=='${content.site.gate.hash}')throw 0}catch(e){document.documentElement.classList.add('locked')}</script>
+`:''}<script type="module" src="theme/site.js?v=${v}"></script>
 </head>
 <body class="${cls}" style="--r0:${radius}px">
-<a class="skip" href="#main">Skip to content</a>
+${gateOn(content)?gate(content):''}<a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="name" href="./">${esc(label(content,'name'))}</a><nav>${a('./','work')}${a('about','about')}${a('contact','contact')}</nav></header>
 <main id="main">
 ${main}

@@ -1,5 +1,6 @@
 import {widths,sizes} from './wall.js';
 import {start} from './contact.js';
+import {startGate} from './gate.js';
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Il vecchio indirizzo dell'editor porta al pannello.
@@ -19,6 +20,7 @@ if(calm)$$('video[autoplay]').forEach(v=>{v.autoplay=false;v.pause();});
 let last=0;const top=$('.top');
 addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-last)<8)return;top.classList.toggle('away',y>last&&y>120);last=y;},{passive:true});
 
+const gateForm=$('form.gate');if(gateForm)startGate(gateForm);
 const contactForm=$('form[action]');if(contactForm)start(contactForm);
 
 // Filtri: le parole della frase in home.
