@@ -233,10 +233,10 @@
    "description": "",
    "cover": {
     "type": "video",
-    "src": "media/loop-uy.mp4",
-    "poster": "media/loop-uy.jpg",
-    "w": 1024,
-    "h": 576
+    "src": "media/cover-hd-uy.mp4",
+    "poster": "media/cover-hd-uy.jpg",
+    "w": 1600,
+    "h": 900
    },
    "tags": [
     "motion-designer"
@@ -442,10 +442,10 @@
    "description": "",
    "cover": {
     "type": "video",
-    "src": "media/loop-villa.mp4",
-    "poster": "media/loop-villa.jpg",
-    "w": 864,
-    "h": 476
+    "src": "media/cover-hd-villa.mp4",
+    "poster": "media/cover-hd-villa.jpg",
+    "w": 1764,
+    "h": 972
    },
    "wide": true,
    "tags": [
@@ -651,10 +651,10 @@
    "description": "",
    "cover": {
     "type": "video",
-    "src": "media/loop-perfume-01.mp4",
-    "poster": "media/loop-perfume-01.jpg",
-    "w": 576,
-    "h": 1024
+    "src": "media/cover-hd-perfume-01.mp4",
+    "poster": "media/cover-hd-perfume-01.jpg",
+    "w": 864,
+    "h": 1536
    },
    "tags": [
     "motion-designer"
@@ -911,10 +911,10 @@
    "description": "",
    "cover": {
     "type": "video",
-    "src": "media/loop-1.mp4",
-    "poster": "media/loop-1.jpg",
-    "w": 1024,
-    "h": 466
+    "src": "media/cover-hd-1.mp4",
+    "poster": "media/cover-hd-1.jpg",
+    "w": 1920,
+    "h": 874
    },
    "wide": true,
    "tags": [
@@ -1068,10 +1068,10 @@
    "description": "",
    "cover": {
     "type": "video",
-    "src": "media/loop-blugirl.mp4",
-    "poster": "media/loop-blugirl.jpg",
-    "w": 576,
-    "h": 576
+    "src": "media/cover-hd-blugirl.mp4",
+    "poster": "media/cover-hd-blugirl.jpg",
+    "w": 1280,
+    "h": 1280
    },
    "tags": [
     "motion-designer"
@@ -1427,10 +1427,10 @@
    "description": "",
    "cover": {
     "type": "video",
-    "src": "media/loop-po.mp4",
-    "poster": "media/loop-po.jpg",
-    "w": 576,
-    "h": 1024
+    "src": "media/cover-hd-po.mp4",
+    "poster": "media/cover-hd-po.jpg",
+    "w": 864,
+    "h": 1536
    },
    "tags": [
     "motion-designer"
@@ -1477,10 +1477,10 @@
    "description": "",
    "cover": {
     "type": "video",
-    "src": "media/loop-inferno.mp4",
-    "poster": "media/loop-inferno.jpg",
-    "w": 1022,
-    "h": 422
+    "src": "media/cover-hd-inferno.mp4",
+    "poster": "media/cover-hd-inferno.jpg",
+    "w": 1908,
+    "h": 792
    },
    "wide": true,
    "tags": [
@@ -1577,10 +1577,10 @@
    "description": "",
    "cover": {
     "type": "video",
-    "src": "media/loop-v.mp4",
-    "poster": "media/loop-v.jpg",
-    "w": 1024,
-    "h": 576
+    "src": "media/cover-hd-v.mp4",
+    "poster": "media/cover-hd-v.jpg",
+    "w": 1600,
+    "h": 900
    },
    "tags": [
     "motion-designer"
