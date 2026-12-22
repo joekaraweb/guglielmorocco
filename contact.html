@@ -16,12 +16,16 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><a class="name" href="./">Guglielmo Rocco</a><nav><a href="./">Work</a><a href="about">About</a><a href="contact" aria-current="page">Contact</a></nav></header>
 <main id="main">
-<div class="split"><figure class="portrait" data-b="0"><img src="media/f2f77361-28bf-4c73-9341-b0889fadaafc.webp" alt="Guglielmo Rocco"></figure><div class="words"><h1 class="big">Contact</h1><form aria-label="Contact">
-<p data-part="note">The contact form is temporarily unavailable.</p>
-<input type="text" name="name" autocomplete="name" data-part="name" aria-label="Your Name..." placeholder="Your Name..." disabled>
-<input type="email" name="email" autocomplete="email" data-part="email" aria-label="Your Email Address..." placeholder="Your Email Address..." disabled>
-<textarea rows="4" name="message" data-part="message" aria-label="Your Message..." placeholder="Your Message..." disabled></textarea>
-<button type="button" data-part="submit" disabled>Submit</button>
+<div class="split"><figure class="portrait" data-b="0"><img src="media/f2f77361-28bf-4c73-9341-b0889fadaafc.webp" alt="Guglielmo Rocco"></figure><div class="words"><h1 class="big">Contact</h1><form aria-label="Contact" action="https://api.web3forms.com/submit" method="post">
+<input type="hidden" name="access_key" value="2abb60d1-f294-4846-8d2f-bfc2e2751c83">
+<input type="hidden" name="subject" value="Nuovo messaggio dal portfolio">
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+
+<input type="text" name="name" autocomplete="name" data-part="name" aria-label="Your Name..." placeholder="Your Name..." required>
+<input type="email" name="email" autocomplete="email" data-part="email" aria-label="Your Email Address..." placeholder="Your Email Address..." required>
+<textarea rows="4" name="message" data-part="message" aria-label="Your Message..." placeholder="Your Message..." required></textarea>
+<button type="submit" data-part="submit">Submit</button>
+<p class="result" role="status" data-sent="Thank you. Your message has been sent." data-error="Your message was not sent. Please try again."></p>
 </form></div></div>
 
 </main>
