@@ -36,6 +36,77 @@
     "w": 970,
     "caption": "ph by Maša Stanić",
     "h": 1228
+   },
+   {
+    "type": "cv",
+    "title": "Experience",
+    "rows": [
+     {
+      "year": "2015–current",
+      "text": "Lead 3D Artist & AI Specialist @ Giò Forma, Milano",
+      "link": "https://www.gioforma.com/"
+     },
+     {
+      "year": "2016",
+      "text": "3D Artist @ Twindom, remote"
+     },
+     {
+      "year": "2015",
+      "text": "Motion Designer @ The Bike Messenger, Milano"
+     }
+    ]
+   },
+   {
+    "type": "cv",
+    "title": "Featured in",
+    "rows": [
+     {
+      "year": "2023",
+      "text": "Exibart, “222 Artisti emergenti su cui investire / 2024”"
+     },
+     {
+      "year": "2022",
+      "text": "Oneg Magazine, “Joe Karava – The revenge of digital classicism”"
+     },
+     {
+      "year": "2022",
+      "text": "Coeval Magazine, interview",
+      "link": "https://www.coeval-magazine.com/coeval/guglielmo-ghiaccio"
+     },
+     {
+      "year": "2022",
+      "text": "T-Mag, “A2G – When photography meets 3D art”"
+     },
+     {
+      "year": "2021",
+      "text": "i-D Italy, “20 Digital artists che spaccano”",
+      "link": "https://web.archive.org/web/20240116012957/https://i-d.vice.com/it/article/qj4pgp/20-nel-2020-digital-artist-parte-due"
+     },
+     {
+      "year": "2019",
+      "text": "Dazed & Confused magazine, vol. IV"
+     }
+    ]
+   },
+   {
+    "type": "cv",
+    "title": "Education",
+    "rows": [
+     {
+      "year": "2026",
+      "text": "Advanced AI course at D.E.A. Production, Milano"
+     },
+     {
+      "year": "2018",
+      "text": "Master in Motion Design at Mohole, Milano",
+      "link": "https://mohole.it/"
+     },
+     {
+      "year": "2015",
+      "text": "BA Graphic Design & Art Direction at NABA, Milano",
+      "link": "https://www.naba.it/"
+     }
+    ]
    }
   ]
  },

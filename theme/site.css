@@ -63,6 +63,16 @@ main>.text{box-sizing:content-box;padding:0 var(--edge);margin:var(--part) 0}
 main>.text+.text{margin-top:calc(16px - var(--part))}
 main>.text+h2.text{margin-top:var(--part)}
 
+/* Elenchi del CV nella pagina About: titolo a sinistra, anni e voci a destra */
+main>.cv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:10px clamp(28px,5vw,90px);margin:clamp(26px,3vw,48px) var(--edge) 0;padding-top:clamp(18px,2vw,28px);border-top:1px solid #2a2a2a;font-size:clamp(17px,1.35vw,21px);line-height:1.45}
+.split+.cv{margin-top:var(--part)}
+.cv h2{font:inherit;font-weight:500;color:var(--dim)}
+.cv ul{list-style:none;margin:0;padding:0;grid-column:2}
+.cv li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;padding:1px 0;overflow-wrap:break-word}
+.cv .when{color:var(--dim);font-variant-numeric:tabular-nums}
+.cv a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em;text-decoration-color:#6a6a6a;transition:text-decoration-color var(--fast)}
+.cv a:hover{text-decoration-color:#fff}
+
 /* Progetto */
 .project .wall,.split~.wall{row-gap:var(--gap);justify-content:center}
 /* Niente più alto dello schermo */
@@ -109,7 +119,9 @@ footer{padding:clamp(60px,8vw,120px) var(--edge) 24px;color:var(--dim);font-size
 @media (max-width:640px){
  body{--r:calc(var(--r0,0px)*.7)}
  .tile{--share:var(--s);--n:var(--sn)}
- .split,.about-work{grid-template-columns:minmax(0,1fr)}
+ .split,.about-work,main>.cv{grid-template-columns:minmax(0,1fr)}
+ .cv ul{grid-column:auto}
+ .cv li{grid-template-columns:5.6em minmax(0,1fr);gap:12px}
  .title{font-size:14px;margin-top:8px}
  .statement a{padding:3px 0}
  .next .media{aspect-ratio:1.3}

@@ -3,7 +3,7 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='13';
+const v='14';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
 export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects'};
@@ -92,6 +92,14 @@ function figure(b,i,style,{alt,first,lazy}){
   :`<img class="media" src="${esc(b.src)}" alt="${esc(b.caption||alt)}"${lazy?' loading="lazy" decoding="async"':''}>`;
  return `<figure class="tile" data-b="${i}" style="${style}">${el}${caption(b)}</figure>`;
 }
+// Elenco del CV: anno a sinistra, voce a destra; la voce si apre in un'altra scheda se ha un indirizzo https.
+export const safeLink=u=>/^https:\/\/[^\s]+$/i.test(String(u??'').trim())?String(u).trim():'';
+function cv(b,i){
+ const rows=(b.rows??[]).filter(r=>r.year||r.text).map(r=>{const u=safeLink(r.link), t=esc(r.text);
+  return `<li><span class="when">${esc(r.year)}</span> ${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:`<span>${t}</span>`}</li>`;});
+ if(!b.title&&!rows.length)return '';
+ return `<section class="cv" data-b="${i}">${b.title?`<h2>${esc(b.title)}</h2>`:''}<ul>${rows.join('')}</ul></section>`;
+}
 // Foto e filmati vicini compongono una parete; un testo la interrompe.
 function blocks(list,alt,from=0){
  const out=[];let run=[],n=0;
@@ -101,6 +109,7 @@ function blocks(list,alt,from=0){
   out.push(`<div class="wall">${run.map(([b,i],k)=>figure(b,i,style(k),{alt,first:!n,lazy:n++>1})).join('\n')}</div>`);run=[];
  };
  list.forEach((b,i)=>{
+  if(b.type==='cv'){flush();return out.push(cv(b,i+from));}
   if(b.type!=='text')return run.push([b,i+from]);
   flush();
   if(b.text)out.push(`<${b.heading?'h2':'p'} class="text" data-b="${i+from}">${lines(b.text)}</${b.heading?'h2':'p'}>`);

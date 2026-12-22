@@ -32,9 +32,24 @@ test('ogni collegamento e file citato nelle pagine esiste',()=>{
  const pages=renderSite(original);
  for(const [name,html] of pages){
   assert.ok(!/undefined|NaN|\[object/.test(html),name);
-  for(const [,u] of html.matchAll(/(?:href|src|poster)="([^"#]+)"/g)){if(u==='./')continue;const f=u.split('?')[0];assert.ok(pages.has(f+'.html')||existsSync(new URL(f,root)),name+' -> '+u);}
+  for(const [,u] of html.matchAll(/(?:href|src|poster)="([^"#]+)"/g)){if(u==='./'||/^https:\/\//.test(u))continue;const f=u.split('?')[0];assert.ok(pages.has(f+'.html')||existsSync(new URL(f,root)),name+' -> '+u);}
  }
  assert.equal(pages.size,4+original.projects.length);
+});
+test('un elenco del CV mostra titolo, anni e voci, con i link che si aprono a parte',()=>{
+ const c=fresh();
+ c.about.blocks.push({type:'cv',title:'Featured in',rows:[{year:'2022',text:'Coeval Magazine, interview',link:'https://www.coeval-magazine.com/coeval/guglielmo-ghiaccio'},{year:'2015',text:'NABA, Milano'}]});
+ const html=renderPage(c,'about');
+ assert.match(html,/<section class="cv"[^>]*><h2>Featured in<\/h2>/);
+ assert.match(html,/<li><span class="when">2022<\/span> <a href="https:\/\/www\.coeval-magazine\.com\/coeval\/guglielmo-ghiaccio" target="_blank" rel="noopener">Coeval Magazine, interview<\/a><\/li>/);
+ assert.match(html,/<li><span class="when">2015<\/span> <span>NABA, Milano<\/span><\/li>/);
+});
+test('un link del CV che non è un indirizzo web sicuro non diventa cliccabile',()=>{
+ const c=fresh();
+ c.about.blocks.push({type:'cv',title:'X',rows:[{year:'1',text:'a',link:'javascript:alert(1)'},{year:'2',text:'b',link:'http://non-sicuro.example'},{year:'3',text:'<b>c</b>',link:'https://ok.example/"x'}]});
+ const html=renderPage(c,'about');
+ assert.ok(!html.includes('javascript:'));assert.ok(!html.includes('href="http://'));
+ assert.ok(html.includes('href="https://ok.example/&quot;x"'));assert.ok(html.includes('&lt;b&gt;c&lt;/b&gt;'));
 });
 test('la home ha ogni progetto una volta, nell’ordine scelto, e le righe non perdono nulla',()=>{
  const slugs=[...renderPage(original,'home').matchAll(/class="tile" href="([^"]+)"/g)].map(m=>m[1]);

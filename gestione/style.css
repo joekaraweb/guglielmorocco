@@ -79,7 +79,12 @@ details .check{min-height:30px}
 .blocks.drop{outline:3px dashed var(--go);outline-offset:6px}
 .block{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:grab}
 .blocks>.row{border-top:1px solid var(--line);padding-top:16px}
-.block.text{grid-template-columns:1fr}
+.block.text,.block.cv{grid-template-columns:1fr}
+.cv-rows{display:grid;gap:6px;margin:8px 0}
+.cv-row{display:grid;grid-template-columns:8.5em minmax(0,2fr) minmax(0,1.4fr) auto;gap:6px}
+.cv-row input.bad{outline:2px solid var(--bad)}
+.block .hint{display:block;color:var(--soft);margin-bottom:8px}
+@media (max-width:700px){.cv-row{grid-template-columns:5em minmax(0,1fr) auto}.cv-row input[type=url]{grid-column:1/-2}}
 .block img,.block video{width:100%;max-height:150px;object-fit:contain;background:var(--stage);display:block}
 .body{min-width:0;display:grid;gap:8px;align-content:start}
 .tools{gap:5px}

@@ -1,6 +1,6 @@
 import config from './config.js';
 import {connect} from './github.js';
-import {renderPage,visible,formPart,formKey,captionAt,captionAlign,labels,statement,aboutText} from './render.js';
+import {renderPage,visible,formPart,formKey,captionAt,captionAlign,labels,statement,aboutText,safeLink} from './render.js';
 import {slugify,merge3,changes,problems,same} from './model.js';
 import {prepare,still} from './media.js';
 import * as draft from './draft.js';
@@ -336,7 +336,8 @@ function blocks(owner,slug){
   !list.length&&h('p',{class:'empty'},'La pagina è vuota. Aggiungi foto, video o testo, oppure trascina qui i file.'),
   h('div',{class:'row'},
    button('Aggiungi foto o video',async()=>add(await pickFiles(ACCEPT,true)),'main'),
-   button('Aggiungi testo',()=>{change(l=>l.push({type:'text',text:''}));focusField('block-'+(list.length-1));})));
+   button('Aggiungi testo',()=>{change(l=>l.push({type:'text',text:''}));focusField('block-'+(list.length-1));}),
+   !inProject&&button('Aggiungi elenco (CV)',()=>{change(l=>l.push({type:'cv',title:'',rows:[{year:'',text:''}]}));focusField('block-'+(list.length-1));})));
  box.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();box.classList.add('drop');}});
  box.addEventListener('dragleave',e=>{if(!box.contains(e.relatedTarget))box.classList.remove('drop');});
  box.addEventListener('drop',e=>{box.classList.remove('drop');if(e.dataTransfer.files.length){e.preventDefault();add([...e.dataTransfer.files]);}});
@@ -344,17 +345,33 @@ function blocks(owner,slug){
 }
 const thumb=b=>b.type==='video'?h('video',{src:src(b.src),preload:'metadata',muted:true}):h('img',{src:src(b.src),alt:'',loading:'lazy',draggable:false});
 const kept=['caption','captionAt','captionAlign','size','wide'];
+// Elenco del CV: un titolo e righe con anno, voce e link facoltativo.
+function cvRows(b,i,change){
+ const row=(r,j)=>{
+  const set=(k,name)=>e=>{const v=e.target.value;if(k==='link')e.target.classList.toggle('bad',!!v.trim()&&!safeLink(v));change(l=>{const t=l[i].rows[j];if(k!=='link'||v.trim())t[k]=k==='link'?v.trim():v;else delete t.link;},`cv-${i}-${j}-${k}`);};
+  return h('div',{class:'cv-row'},
+   h('input',{value:r.year??'','aria-label':`Anno, riga ${j+1}`,placeholder:'Anno',class:'when',oninput:set('year')}),
+   h('input',{value:r.text??'','aria-label':`Voce, riga ${j+1}`,placeholder:'Voce',oninput:set('text')}),
+   h('input',{value:r.link??'',type:'url','aria-label':`Link, riga ${j+1}`,placeholder:'Link https:// (facoltativo)',class:r.link&&!safeLink(r.link)?'bad':'',oninput:set('link')}),
+   button('×',()=>change(l=>{l[i].rows.splice(j,1);}),'',{'aria-label':`Elimina riga ${j+1}`,title:'Elimina riga'}));
+ };
+ return [
+  h('input',{value:b.title??'','aria-label':'Titolo dell’elenco',placeholder:'Titolo, per esempio Experience',oninput:e=>change(l=>{l[i].title=e.target.value;},'cv-title-'+i)}),
+  h('div',{class:'cv-rows'},(b.rows??[]).map(row)),
+  h('small',{class:'hint'},'Il link funziona solo se inizia con https:// e si apre in un’altra scheda.'),
+  h('div',{class:'row'},button('Aggiungi riga',()=>change(l=>{(l[i].rows??=[]).push({year:'',text:''});})))];
+}
 function blockRow(b,i,count,change,slug){
- const names={image:'Foto',video:'Video',text:'Testo'}, inProject=S.view.kind==='project', portrait=!inProject&&!i&&b.type==='image';
+ const names={image:'Foto',video:'Video',text:'Testo',cv:'Elenco'}, media=b.type==='image'||b.type==='video', inProject=S.view.kind==='project', portrait=!inProject&&!i&&b.type==='image';
  const put=(k,v,name)=>change(l=>{if(v)l[i][k]=v;else delete l[i][k];},name);
  const replace=async()=>{const [m]=await prepareAll(await pickFiles(ACCEPT),slug);if(m)change(l=>{const t=l[i], old=Object.fromEntries(kept.filter(k=>t[k]).map(k=>[k,t[k]]));for(const k of Object.keys(t))delete t[k];Object.assign(t,m,old);});};
  const place=(k,label,normal,options)=>h('select',{'aria-label':label,onchange:e=>put(k,e.target.value,k+i)},[['',normal],...Object.entries(options)].map(([v,t])=>h('option',{value:v,selected:(b[k]??'')===v},t)));
  // Accanto al ritratto la didascalia parte dal centro, nelle altre foto da sinistra.
  const {[portrait?'center':'left']:normal,...sides}=captionAlign, size=b.size??100;
  return h('div',{class:'block '+b.type,'data-field':'block-'+i},
-  b.type!=='text'&&thumb(b),
+  media&&thumb(b),
   h('div',{class:'body'},
-   b.type==='text'?[
+   b.type==='cv'?cvRows(b,i,change):b.type==='text'?[
     h('textarea',{value:b.text,rows:2,'aria-label':'Testo',placeholder:'Scrivi qui',oninput:e=>{grow(e.target);change(l=>{l[i].text=e.target.value;},'text-'+i);}}),
     check('Titoletto',!!b.heading,v=>{const l=(inProject?project(slug):S.content[S.view.kind]).blocks;if(v)l[i].heading=true;else delete l[i].heading;})]
    :[
@@ -366,8 +383,8 @@ function blockRow(b,i,count,change,slug){
     button('↑',()=>{change(l=>reorder(l,i,i-1));focusField('block-'+(i-1));},'',{disabled:!i,'aria-label':`Sposta su: ${names[b.type]} ${i+1}`}),
     button('↓',()=>{change(l=>reorder(l,i,i+1));focusField('block-'+(i+1));},'',{disabled:i===count-1,'aria-label':`Sposta giù: ${names[b.type]} ${i+1}`}),
     button('Testo sotto',()=>{change(l=>l.splice(i+1,0,{type:'text',text:''}));focusField('block-'+(i+1));},'',{title:'Aggiungi un testo subito dopo'}),
-    b.type!=='text'&&button('Sostituisci',replace),
-    b.type!=='text'&&inProject&&button('Usa in home',()=>useAsCover(slug,b)),
+    media&&button('Sostituisci',replace),
+    media&&inProject&&button('Usa in home',()=>useAsCover(slug,b)),
     button('Elimina',()=>{change(l=>l.splice(i,1));toast(names[b.type]+': eliminato dalla bozza.',{action:['Annulla',undo]});},'danger'))));
 }
 
