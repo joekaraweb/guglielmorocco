@@ -3,12 +3,12 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='14';
+const v='15';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
 export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects'};
 export const label=(content,k)=>content.site.labels?.[k]??labels[k];
-export const formParts={note:'The contact form is temporarily unavailable.',name:'Your Name...',email:'Your Email Address...',message:'Your Message...',submit:'Submit',sent:'Thank you. Your message has been sent.',error:'Your message was not sent. Please try again.'};
+export const formParts={note:'The contact form is temporarily unavailable.',hello:'Hi Guglielmo, my name is',name:'your name',reach:'and you can reach me at',email:'your email',about:'I’d like to talk about',message:'a project, an idea, a collaboration…',submit:'Submit',sent:'Thank you. Your message has been sent.',error:'Your message was not sent. Please try again.'};
 // Codice pubblico di Web3Forms: dice solo a chi recapitare i messaggi, non è una password.
 export const formKey=s=>String(s??'').match(/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/i)?.[0]??'';
 export const formPart=(form,k)=>({off:!!form?.[k]?.off,text:form?.[k]?.text??(k==='note'&&formKey(form?.key)?'':formParts[k])});
@@ -140,17 +140,21 @@ function about(content){
   (title?`<h1 class="big">${esc(title)}</h1>`:'')+(text?`<${title?'p':'h1'} class="bio">${lines(text)}</${title?'p':'h1'}>`:'')+more)});
 }
 function contact(content,{hints}={}){
- const c=content.contact, on=(k,html)=>{const p=formPart(c.form,k);return p.off?'':html(esc(p.text))+'\n';};
+ const c=content.contact, on=(k,html)=>{const p=formPart(c.form,k);return p.off?'':html(esc(p.text));};
  const key=!formPart(c.form,'submit').off&&formKey(c.form?.key), live=key&&!hints, off=live?' required':' disabled';
- const parts=c.form?.off?'':on('note',t=>t&&`<p data-part="note">${t}</p>`)
-  +on('name',t=>`<input type="text" name="name" autocomplete="name" data-part="name" aria-label="${t}" placeholder="${t}"${off}>`)
-  +on('email',t=>`<input type="email" name="email" autocomplete="email" data-part="email" aria-label="${t}" placeholder="${t}"${off}>`)
-  +on('message',t=>`<textarea rows="4" name="message" data-part="message" aria-label="${t}" placeholder="${t}"${off}></textarea>`)
-  +on('submit',t=>live?`<button type="submit" data-part="submit">${t}</button>`:`<button type="button" data-part="submit" disabled>${t}</button>`);
+ // Il modulo si legge come una frase: le parole fra i campi si cambiano dal pannello.
+ const words=k=>on(k,t=>t&&`<span data-part="${k}">${t}</span> `);
+ const with_=(k,field)=>field?words(k)+field:'';
+ const say=[with_('hello',on('name',t=>`<input type="text" name="name" autocomplete="name" data-part="name" aria-label="${t}" placeholder="${t}"${off}>`)),
+  with_('reach',on('email',t=>`<input type="email" name="email" autocomplete="email" data-part="email" aria-label="${t}" placeholder="${t}"${off}>`))].filter(Boolean).join(' ');
+ const msg=on('message',t=>`<textarea rows="3" name="message" data-part="message" aria-label="${t}" placeholder="${t}"${off}></textarea>`), ask=msg&&words('about').trim();
+ const parts=c.form?.off?'':[on('note',t=>t&&`<p data-part="note">${t}</p>`),say&&`<p class="say">${say}</p>`,msg&&`<div class="say">${ask}${msg}</div>`,
+  on('submit',t=>live?`<button type="submit" data-part="submit">${t}</button>`:`<button type="button" data-part="submit" disabled>${t}</button>`)].filter(Boolean).join('\n');
  const open=live?`<form aria-label="Contact" action="https://api.web3forms.com/submit" method="post">\n<input type="hidden" name="access_key" value="${key}">\n<input type="hidden" name="subject" value="Nuovo messaggio dal portfolio">\n<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>\n`:'<form aria-label="Contact">\n';
  const result=live?`<p class="result" role="status" data-sent="${esc(formPart(c.form,'sent').text)}" data-error="${esc(formPart(c.form,'error').text)}"></p>\n`:'';
- return shell(content,{title:`${label(content,'contact')} | ${label(content,'name')}`,description:c.description,active:'contact',cls:'contact',main:split(c.blocks,label(content,'name'),'words',more=>
-  (c.title?`<h1 class="big">${esc(c.title)}</h1>`:'')+(c.description?`<p class="text">${lines(c.description)}</p>`:'')+more+(parts?`${open}${parts}${result}</form>`:''))});
+ const form=/<(input|textarea|button) |data-part="note"/.test(parts)?`${open}${parts}\n${result}</form>`:'';
+ return shell(content,{title:`${label(content,'contact')} | ${label(content,'name')}`,description:c.description,active:'contact',cls:'contact',main:(c.title?`<h1 class="shout">${esc(c.title)}</h1>\n`:'')+split(c.blocks,label(content,'name'),'words',more=>
+  (c.description?`<p class="text">${lines(c.description)}</p>`:'')+more+form)});
 }
 
 // "hints": suggerimenti al posto dei testi vuoti, usati solo dall'anteprima del pannello.

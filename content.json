@@ -132,14 +132,14 @@
   "blocks": [
    {
     "type": "image",
-    "src": "media/f2f77361-28bf-4c73-9341-b0889fadaafc.webp",
+    "src": "media/ritratto-occhiolino.gif",
     "w": 733,
     "h": 498
    }
   ],
   "form": {
    "submit": {
-    "text": "Submit"
+    "text": "Send"
    },
    "note": {},
    "key": "2abb60d1-f294-4846-8d2f-bfc2e2751c83"

@@ -103,15 +103,27 @@ figcaption.right,.portrait figcaption.right{text-align:right}
 .bio{font-weight:400;font-size:clamp(26px,3.5vw,60px);line-height:1.14;letter-spacing:-.018em;text-wrap:pretty}
 .words>*+*{margin-top:24px}
 .words>.big+*,.words>.bio+*,.words>*+form{margin-top:36px}
-form{display:grid;gap:18px;max-width:560px}
-form p{color:var(--dim)}
-form input,form textarea{width:100%;background:none;border:0;border-bottom:1px solid #6a6a6a;border-radius:0;padding:12px 0;font-size:18px;resize:vertical}
-form ::placeholder{color:#a5a5a5;opacity:1}
-form button[type=submit]{color:var(--ink);cursor:pointer}
-form button[type=submit]:hover{border-color:var(--ink)}
+/* Contatti: un titolo enorme e un modulo che si legge come una frase. Il rosa viene dal cappello del ritratto. */
+.contact{--pink:#ffaec9}
+.shout{margin:0;padding:clamp(18px,2.6vw,44px) var(--edge) 0;font-weight:600;font-stretch:125%;font-size:calc((100vw - 2*var(--edge) - 12px)/4.5);line-height:.8;letter-spacing:-.045em;margin-left:-.06em;overflow-wrap:break-word}
+.contact .split{grid-template-columns:minmax(0,3fr) minmax(0,9fr);padding-top:clamp(28px,4vw,72px)}
+.contact .portrait{max-width:420px;position:sticky;top:90px}
+form{display:grid;gap:clamp(14px,1.6vw,26px);max-width:1100px;font-size:clamp(26px,3.3vw,58px);line-height:1.28;letter-spacing:-.022em}
+form p{margin:0;color:var(--dim);text-wrap:pretty}
+form .say{color:var(--ink)}
+form input,form textarea{font:inherit;letter-spacing:inherit;color:var(--ink);background:none;border:0;border-bottom:2px solid #3a3a3a;border-radius:0;padding:0 .05em;caret-color:var(--pink);transition:border-color var(--fast)}
+form input{field-sizing:content;min-width:4.5em;max-width:100%;line-height:1.1}
+form textarea{display:block;width:100%;min-height:1.35em;field-sizing:content;resize:none;margin-top:.12em}
+@supports not (field-sizing:content){form input{width:7.5em}form textarea{min-height:2.6em}}
+form input:focus,form textarea:focus{outline:0;border-color:var(--pink)}
+form input:focus-visible,form textarea:focus-visible{border-color:var(--pink)}
+form ::placeholder{color:#686868;opacity:1}
+form button{justify-self:start;margin-top:clamp(14px,2vw,36px);font:inherit;font-size:clamp(18px,1.7vw,28px);letter-spacing:0;font-weight:500;background:none;border:1px solid #6a6a6a;border-radius:999px;padding:.9em 2.2em;color:#a5a5a5;transition:background var(--fast),color var(--fast),border-color var(--fast)}
+form button[type=submit]{color:var(--ink);border-color:var(--ink);cursor:pointer}
+form button[type=submit]:hover,form button[type=submit]:focus-visible{background:var(--pink);border-color:var(--pink);color:#000;outline:0}
 form button[aria-disabled]{opacity:.5}
-.result:empty{margin-top:-18px}
-form button{justify-self:start;background:none;border:1px solid #6a6a6a;border-radius:min(var(--r),24px);padding:13px 26px;color:#a5a5a5}
+form .result{font-size:clamp(16px,1.3vw,20px);color:var(--ink)}
+.result:empty{display:none}
 
 footer{padding:clamp(60px,8vw,120px) var(--edge) 24px;color:var(--dim);font-size:12px;line-height:1.5;max-width:70em}
 
@@ -119,7 +131,9 @@ footer{padding:clamp(60px,8vw,120px) var(--edge) 24px;color:var(--dim);font-size
 @media (max-width:640px){
  body{--r:calc(var(--r0,0px)*.7)}
  .tile{--share:var(--s);--n:var(--sn)}
- .split,.about-work,main>.cv{grid-template-columns:minmax(0,1fr)}
+ .split,.about-work,main>.cv,.contact .split{grid-template-columns:minmax(0,1fr)}
+ .contact .portrait{position:static;max-width:62%}
+ form input{width:100%}
  .cv ul{grid-column:auto}
  .cv li{grid-template-columns:5.6em minmax(0,1fr);gap:12px}
  .title{font-size:14px;margin-top:8px}

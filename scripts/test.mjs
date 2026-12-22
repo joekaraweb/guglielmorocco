@@ -88,11 +88,18 @@ test('menu, piccole scritte e bordi si cambiano',()=>{
 });
 const contact=form=>{const c=fresh();if(form)c.contact.form=form;else delete c.contact.form;return renderPage(c,'contact');};
 test('dal modulo contatti si toglie una parte alla volta, o tutto',()=>{
- for(const t of ['temporarily unavailable','Your Name...','Your Email Address...','Your Message...'])assert.ok(contact().includes(t),t);
+ for(const t of ['temporarily unavailable','your name','your email','a project, an idea'])assert.ok(contact().includes(t),t);
  const h=contact({submit:{off:true},name:{text:'Nome <b>'}});
- assert.ok(!h.includes('<button'));assert.ok(h.includes('placeholder="Nome &lt;b&gt;"'));assert.ok(h.includes('Your Message...'));
+ assert.ok(!h.includes('<button'));assert.ok(h.includes('placeholder="Nome &lt;b&gt;"'));assert.ok(h.includes('a project, an idea'));
  assert.ok(!contact({off:true}).includes('<form'));
  assert.ok(!contact({note:{off:true},name:{off:true},email:{off:true},message:{off:true},submit:{off:true}}).includes('<form'));
+});
+test('il modulo è una frase: le parole si cambiano e spariscono col loro campo',()=>{
+ const h=contact({hello:{text:'Ciao, sono'},reach:{text:'scrivimi a'},about:{text:'Parliamo di'}});
+ assert.match(h,/Ciao, sono<\/span> <input[^>]*name="name"/);assert.match(h,/scrivimi a<\/span> <input[^>]*name="email"/);assert.ok(h.includes('Parliamo di'));
+ const senza=contact({name:{off:true},message:{off:true}});
+ assert.ok(!senza.includes('my name is'));assert.ok(!senza.includes('talk about'));assert.ok(senza.includes('reach me at'));
+ assert.ok(!contact({hello:{off:true}}).includes('my name is'));
 });
 const key='12345678-90ab-4cde-8f01-234567890abc';
 test('con il codice il modulo si accende e invia, senza si vede spento',()=>{

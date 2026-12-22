@@ -457,7 +457,7 @@ function formFields(){
   keyField(),
   h('p',{class:'help'},'Togli la spunta a ciò che non vuoi mostrare.'),
   check('Mostra il modulo',!now?.off,v=>{const f=form();if(v)delete f.off;else f.off=true;}),
-  !now?.off&&h('div',{class:'parts'},part('note','Avviso sopra il modulo'),part('name','Campo nome'),part('email','Campo email'),part('message','Campo messaggio'),part('submit','Pulsante di invio')),
+  !now?.off&&h('div',{class:'parts'},part('note','Avviso sopra il modulo'),part('hello','Parole prima del nome'),part('name','Campo nome'),part('reach','Parole prima dell’email'),part('email','Campo email'),part('about','Parole prima del messaggio'),part('message','Campo messaggio'),part('submit','Pulsante di invio')),
   !now?.off&&answer('sent','Risposta quando il messaggio parte'),!now?.off&&answer('error','Risposta se l’invio non riesce'),
  ];
 }
