@@ -276,10 +276,11 @@
    "year": "2026",
    "description": "",
    "cover": {
-    "type": "image",
-    "src": "media/b1bdb4fa-6956-4a31-b7fe-382224573bb6.webp",
-    "w": 1800,
-    "h": 1013
+    "type": "video",
+    "src": "media/cover-tnf.mp4",
+    "poster": "media/cover-tnf.jpg",
+    "w": 1280,
+    "h": 720
    },
    "tags": [
     "branded-environments"
@@ -704,10 +705,11 @@
    "year": "2026",
    "description": "",
    "cover": {
-    "type": "image",
-    "src": "media/029487a0-8f38-4437-853c-26ede7d2e4b9.webp",
-    "w": 941,
-    "h": 1672
+    "type": "video",
+    "src": "media/cover-msgm.mp4",
+    "poster": "media/cover-msgm.jpg",
+    "w": 720,
+    "h": 1280
    },
    "tags": [
     "branded-environments"
