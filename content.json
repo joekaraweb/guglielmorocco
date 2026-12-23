@@ -1267,10 +1267,11 @@
    "year": "2026",
    "description": "",
    "cover": {
-    "type": "image",
-    "src": "media/c696ebe2-10bd-4c0b-a5f2-18b27cb3990b.webp",
-    "w": 1672,
-    "h": 941
+    "type": "video",
+    "src": "media/cover-cartier.mp4",
+    "poster": "media/cover-cartier.jpg",
+    "w": 1280,
+    "h": 720
    },
    "tags": [
     "branded-environments",
