@@ -5,6 +5,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {renderSite,renderPage,visible as visible2} from '../gestione/render.js';
 import {rows} from '../theme/wall.js';
 import {send} from '../theme/contact.js';
+import {keepStart} from '../theme/start.js';
 import {hashPassword,derive,seal,unseal,notice} from '../theme/gate.js';
 import {slugify,merge3,changes,problems} from '../gestione/model.js';
 import {connect} from '../gestione/github.js';
@@ -356,4 +357,13 @@ test('la seconda versione resta dietro la password come le altre pagine',()=>{
  const c=fresh();c.site.gate={salt:'00ff',hash:'aa11'};
  const html=renderPage(c,'v2');
  assert.ok(html.includes('<script data-gate>')&&html.includes('noindex'));
+});
+test('chi entra dalla v2 resta nella v2: nome e Work riportano lì',()=>{
+ const page=cls=>({classList:{contains:c=>c===cls}});
+ const link=()=>({href:'./',setAttribute(k,v){this[k]=v;}});
+ const store={};
+ keepStart(page('home2'),[],store);assert.equal(store.start,'v2');
+ const a=[link(),link()];keepStart(page('project'),a,store);assert.deepEqual(a.map(l=>l.href),['v2','v2']);
+ keepStart(page('home'),[],store);assert.equal(store.start,undefined);
+ const b=[link()];keepStart(page('about'),b,store);assert.equal(b[0].href,'./');
 });
