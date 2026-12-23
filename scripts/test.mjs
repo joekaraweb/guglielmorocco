@@ -5,7 +5,7 @@ import {readFileSync,existsSync} from 'node:fs';
 import {renderSite,renderPage} from '../gestione/render.js';
 import {rows} from '../theme/wall.js';
 import {send} from '../theme/contact.js';
-import {hashPassword} from '../theme/gate.js';
+import {hashPassword,derive,seal,unseal,notice} from '../theme/gate.js';
 import {slugify,merge3,changes,problems} from '../gestione/model.js';
 import {connect} from '../gestione/github.js';
 import {fakeGitHub} from './finto-github.mjs';
@@ -305,4 +305,38 @@ test('la schermata password: nome e scritta in alto, campo gigante, frase e puls
  const own=renderPage(c,'home');
  assert.ok(own.includes('<span class="gate-tag">&lt;b&gt;x</span>'));assert.ok(!own.includes('gate-note'));
  c.site.gate.tag='';assert.ok(!renderPage(c,'home').includes('gate-tag'));
+});
+test('una password personale porta con sé il nome, leggibile solo da chi la conosce',async()=>{
+ const salt='0123456789abcdef0123456789abcdef';
+ const {hash,key}=await derive('luna-4821',salt);
+ assert.equal(hash,await hashPassword('luna-4821',salt));
+ const box=await seal('Agenzia X',key);
+ assert.match(box,/^[0-9a-f]+$/);assert.ok(!box.includes(Buffer.from('Agenzia').toString('hex')));
+ assert.equal(await unseal(box,key),'Agenzia X');
+ assert.equal(await unseal(box,(await derive('ciao',salt)).key),'');
+});
+test('con le password personali il sito accetta tutte le impronte e i nomi restano cifrati',()=>{
+ const c=fresh();c.site.gate={salt:'00ff',hash:'aa11',keys:[{hash:'bb22',box:'cc33'},{hash:'dd44',box:'ee55',off:true},{hash:'"x',box:'ff'}]};
+ const html=renderPage(c,'home');
+ assert.match(html,/<script data-gate>[^<]*\["aa11","bb22"\][^<]*<\/script>/);
+ assert.ok(html.includes('data-hash="aa11 bb22"')&&html.includes('data-box="- cc33"'));
+ assert.ok(!html.includes('dd44')&&!html.includes('"x'));
+});
+test('l’avviso email parte solo se acceso e con il codice del modulo contatti',()=>{
+ const key='12345678-90ab-4cde-8f01-234567890abc', c=fresh();
+ c.contact.form={key};c.site.gate={salt:'00',hash:'11'};
+ assert.ok(!renderPage(c,'home').includes('data-notify'));
+ c.site.gate.notify=true;assert.ok(renderPage(c,'home').includes(`data-notify="${key}"`));
+ c.contact.form={key:'nope'};assert.ok(!renderPage(c,'home').includes('data-notify'));
+});
+test('il testo dell’avviso dice chi, quando, con cosa e da dove',()=>{
+ const info={when:new Date('2026-12-23T14:10:00Z'),page:'/k-2',ua:'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1',lang:'it-IT',zone:'Europe/Rome',from:'https://www.linkedin.com/',screen:'390×844'};
+ const a=notice('in','Agenzia X',info);
+ assert.equal(a.subject,'Agenzia X ha aperto il portfolio');
+ assert.equal(a.Chi,'Agenzia X');assert.equal(a.Dispositivo,'iPhone, Safari');assert.equal(a['Arrivato da'],'www.linkedin.com');
+ assert.match(a.Quando,/15:10/);assert.equal(a.Pagina,'/k-2');
+ assert.equal(notice('in','',info).Chi,'Password generale');
+ assert.equal(notice('back','Agenzia X',{...info,from:''}).subject,'Agenzia X ha riaperto il portfolio');
+ assert.equal(notice('back','Agenzia X',{...info,from:''})['Arrivato da'],'link diretto o app');
+ assert.equal(notice('wrong','',info).subject,'Qualcuno ha provato una password sbagliata');
 });

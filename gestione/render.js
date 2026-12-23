@@ -3,7 +3,7 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='18';
+const v='19';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
 export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects'};
@@ -19,10 +19,14 @@ export const captionAlign={left:'A sinistra',center:'Al centro',right:'A destra'
 export const gateParts={tag:'3D artist & motion designer',note:'This portfolio is private. Type the password and press Enter.',field:'Password',button:'Enter',error:'Wrong password. Try again.'};
 const hex=s=>/^[0-9a-f]+$/i.test(s??'')?s:'';
 export const gateOn=content=>{const g=content.site.gate;return !!(g&&!g.off&&hex(g.hash)&&hex(g.salt));};
+// Le password personali accese: impronta e nome cifrato. La prima della lista è sempre quella generale.
+export const gateKeys=content=>{const g=content.site.gate;return [{hash:g.hash,box:'-'},...(g.keys??[]).filter(k=>!k.off&&hex(k.hash)&&hex(k.box))];};
+const gateNotify=content=>content.site.gate.notify?formKey(content.contact?.form?.key):'';
 export const gateText=(content,k)=>content.site.gate?.[k]??(k==='title'?label(content,'name'):gateParts[k]);
 function gate(content){
  const g=content.site.gate, t=k=>esc(gateText(content,k));
- return `<form class="gate" aria-label="${t('field')}" data-hash="${g.hash}" data-salt="${g.salt}" data-error="${t('error')}">
+ const keys=gateKeys(content), notify=gateNotify(content);
+ return `<form class="gate" aria-label="${t('field')}" data-hash="${keys.map(k=>k.hash).join(' ')}" data-box="${keys.map(k=>k.box).join(' ')}" data-salt="${g.salt}"${notify?` data-notify="${notify}"`:''} data-error="${t('error')}">
 <div class="gate-top"><h1 class="gate-title">${t('title')}</h1>${gateText(content,'tag')?`<span class="gate-tag">${t('tag')}</span>`:''}</div>
 <input class="gate-field" type="password" name="password" aria-label="${t('field')}" placeholder="${t('field')}" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
 <div class="gate-foot"><p class="result" role="alert"></p>${gateText(content,'note')?`<p class="gate-note">${lines(gateText(content,'note'))}</p>`:''}<button type="submit">${t('button')}</button></div>
@@ -67,7 +71,7 @@ ${description?`<meta property="og:description" content="${esc(description)}">\n`
 <link rel="stylesheet" href="theme/site.css?v=${v}">
 <title>${esc(title)}</title>
 ${gateOn(content)?`<meta name="robots" content="noindex, nofollow">
-<script data-gate>try{if(localStorage.gate!=='${content.site.gate.hash}')throw 0}catch(e){document.documentElement.classList.add('locked')}</script>
+<script data-gate>try{if(!${JSON.stringify(gateKeys(content).map(k=>k.hash))}.includes(localStorage.gate))throw 0}catch(e){document.documentElement.classList.add('locked')}</script>
 `:''}<script type="module" src="theme/site.js?v=${v}"></script>
 </head>
 <body class="${cls}" style="--r0:${radius}px">

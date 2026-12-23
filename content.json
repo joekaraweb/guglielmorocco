@@ -6,7 +6,8 @@
   "radius": 16,
   "gate": {
    "salt": "52172b056f143ed0c98680973222208c",
-   "hash": "7e0b25f9eab1769e7bdf544b65927c75acfd2933ead2f57d5e1c360967242f6b"
+   "hash": "7e0b25f9eab1769e7bdf544b65927c75acfd2933ead2f57d5e1c360967242f6b",
+   "notify": true
   }
  },
  "home": {

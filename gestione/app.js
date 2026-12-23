@@ -1,7 +1,7 @@
 import config from './config.js';
 import {connect} from './github.js';
-import {renderPage,visible,formPart,formKey,captionAt,captionAlign,labels,statement,aboutText,safeLink,gateParts,gateText} from './render.js';
-import {hashPassword,newSalt} from '../theme/gate.js';
+import {renderPage,visible,formPart,formKey,captionAt,captionAlign,labels,statement,aboutText,safeLink,gateParts,gateText,gateKeys} from './render.js';
+import {hashPassword,newSalt,derive,seal} from '../theme/gate.js';
 import {slugify,merge3,changes,problems,same} from './model.js';
 import {prepare,still} from './media.js';
 import * as draft from './draft.js';
@@ -506,17 +506,52 @@ function passwordPart(){
   if(pw==null)return;
   if(pw.length<4){toast('La password deve avere almeno 4 caratteri.',{kind:'bad'});return;}
   if(pw!==two.value){toast('Le due password non sono uguali. Riprova.',{kind:'bad'});return;}
-  const salt=newSalt(), hash=await hashPassword(pw,salt);
+  // il sale resta lo stesso: così le password personali continuano a funzionare
+  const salt=g?.salt??newSalt(), hash=await hashPassword(pw,salt);
   edit(c=>{const was=c.site.gate??{};delete was.off;c.site.gate={...was,salt,hash};});
   toast('Password pronta. Il sito la chiederà quando pubblichi.');
  }
  if(!g?.hash)return [h('h2',{},'Password del sito'),h('p',{class:'help'},'Ora chiunque può aprire il sito.'),button('Metti una password',choose)];
+ // I nomi delle password personali nel sito sono cifrati: qui li ricorda questo dispositivo.
+ const names=()=>{try{return JSON.parse(localStorage.getItem('gr-nomi')??'{}');}catch{return {};}};
+ const remember=(hash,name)=>{const n=names();n[hash]=name;localStorage.setItem('gr-nomi',JSON.stringify(n));};
+ async function addKey(){
+  const words=['luna','sole','mare','vento','neve','onda','vetro','nebbia','fumo','sabbia'];
+  const who=h('input',{type:'text',autocomplete:'off',placeholder:'Per esempio Agenzia X'}), pw=h('input',{type:'text',autocomplete:'off',spellcheck:false,value:words[Math.floor(Math.random()*words.length)]+'-'+(1000+Math.floor(Math.random()*9000))});
+  const ok=await ask('Nuova password personale',h('div',{},
+   h('label',{class:'field'},h('span',{},'Per chi è'),who),h('label',{class:'field'},h('span',{},'Password'),pw),
+   h('p',{class:'help'},'Copiala e mandala tu a questa persona. Quando entra ti arriva un’email con il suo nome. La password non la salvo: se la perdi, ne fai una nuova.')),
+   [['Annulla',null],['Salva',()=>true,'main']]);
+  if(!ok)return;
+  const name=who.value.trim(), word=pw.value.trim();
+  if(!name){toast('Scrivi per chi è la password.',{kind:'bad'});return;}
+  if(word.length<4){toast('La password deve avere almeno 4 caratteri.',{kind:'bad'});return;}
+  const {hash,key}=await derive(word,S.content.site.gate.salt);
+  if(gateKeys(S.content).some(k=>k.hash===hash)){toast('Questa password è già usata. Scegline un’altra.',{kind:'bad'});return;}
+  const box=await seal(name,key);
+  remember(hash,name);
+  edit(c=>{(c.site.gate.keys??=[]).push({hash,box});});
+  toast(`Password per ${name} pronta: «${word}». Il sito la accetta quando pubblichi.`);
+ }
+ const mine=h('input',{type:'checkbox',checked:localStorage.getItem('gateMe')==='1',onchange:e=>localStorage.setItem('gateMe',e.target.checked?'1':'0')});
+ const mail=formKey(S.content.contact?.form?.key);
  const text=(k,title)=>field(title,g[k]??(k==='title'?gateText(S.content,'title'):gateParts[k]),v=>{S.content.site.gate[k]=v;},{name:'gate-'+k});
  return [
   h('h2',{},'Password del sito'),
   h('p',{class:'help'},g.off?'La password è salvata ma spenta: chiunque può aprire il sito.':'Chi apre il sito deve scrivere la password. Su ogni dispositivo la chiede una volta sola.'),
   check('Chiedi la password all’apertura',!g.off,on=>{if(on)delete S.content.site.gate.off;else S.content.site.gate.off=true;}),
   h('div',{class:'row'},button('Cambia password',choose),button('Togli la password',()=>edit(c=>{delete c.site.gate;}),'danger')),
+  !g.off&&[
+   h('h3',{},'Avvisi'),
+   check('Mandami un’email quando qualcuno entra',!!g.notify,on=>{if(on)S.content.site.gate.notify=true;else delete S.content.site.gate.notify;}),
+   h('p',{class:'help'},mail?'Arrivano alla stessa email del modulo Contact: quando qualcuno entra, quando torna e al primo tentativo con una password sbagliata.':'Per gli avvisi serve il modulo Contact acceso con il suo codice Web3Forms.'),
+   h('label',{class:'check'},mine,h('span',{},'Questo dispositivo è mio: non avvisarmi quando entro io')),
+   h('h3',{},'Password personali'),
+   h('p',{class:'help'},'Una password diversa per ogni persona: nell’avviso vedi chi è entrato. La password generale resta valida per tutti gli altri.'),
+   ...(g.keys??[]).map((k,i)=>h('div',{class:'row'},h('span',{},names()[k.hash]??`Password personale ${i+1} (creata su un altro dispositivo)`),
+    button('Togli',()=>edit(c=>{c.site.gate.keys.splice(i,1);if(!c.site.gate.keys.length)delete c.site.gate.keys;}),'danger'))),
+   h('div',{class:'row'},button('Aggiungi una password personale',addKey)),
+   h('h3',{},'Testi della schermata')],
   !g.off&&[text('title','Nome in alto a sinistra'),text('tag','Scritta in alto a destra'),text('field','Scritta grande nel campo'),text('note','Frase in basso'),text('button','Pulsante'),text('error','Se la password è sbagliata')],
  ];
 }
@@ -591,7 +626,7 @@ function welcome(message){
   h('form',{onsubmit:async e=>{
    e.preventDefault();const token=input.value.trim();if(!token)return;
    send.disabled=true;note.textContent='';
-   try{await start(token);localStorage.setItem(KEY,token);}
+   try{await start(token);localStorage.setItem(KEY,token);if(localStorage.getItem('gateMe')==null)localStorage.setItem('gateMe','1');}
    catch(err){note.textContent=err.code?err.message:'Il pannello non si è aperto. Riprova.';if(!err.code)console.error(err);send.disabled=false;}
   }},h('label',{class:'field'},h('span',{},'La tua chiave'),input),note,send)));
 }
@@ -621,6 +656,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveTimer)
 
 async function open(){
  const token=localStorage.getItem(KEY);
+ if(token&&localStorage.getItem('gateMe')==null)localStorage.setItem('gateMe','1');
  if(!token)return welcome();
  try{await start(token);}
  catch(e){
