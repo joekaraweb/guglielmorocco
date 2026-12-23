@@ -23,6 +23,15 @@ addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-last)<8)return;top.
 const gateForm=$('form.gate');if(gateForm)startGate(gateForm);
 const contactForm=$('form[action]');if(contactForm)start(contactForm);
 
+// Seconda versione della home: si accende il titolo del lavoro che si sta guardando.
+const titles=$$('.titles a');
+if(titles.length){
+ const mark=id=>titles.forEach(a=>a.classList.toggle('now',a.hash==='#'+id));
+ const look=new IntersectionObserver(list=>{for(const e of list)if(e.isIntersecting)mark(e.target.id);},{rootMargin:'-45% 0px -50% 0px'});
+ $$('.works>.work').forEach(w=>look.observe(w));
+ mark($('.works>.work')?.id);
+}
+
 // Filtri: le parole della frase in home.
 const wall=$('.home .wall');
 if(wall){

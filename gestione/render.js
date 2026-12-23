@@ -3,7 +3,7 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='19';
+const v='20';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
 export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects'};
@@ -55,7 +55,7 @@ function coverMedia(c,alt,lazy){
  return `<img class="media" src="${esc(c.src)}" alt="${esc(alt)}"${lazy?' loading="lazy" decoding="async"':''}>`;
 }
 
-function shell(content,{title,description,active,cls,main}){
+function shell(content,{title,description,active,cls,main,start='./'}){
  const a=(href,id)=>`<a href="${href}"${active===id?' aria-current="page"':''}>${esc(label(content,id))}</a>`;
  const radius=Math.min(80,Math.max(0,Number(content.site.radius)||0));
  return `<!doctype html>
@@ -76,7 +76,7 @@ ${gateOn(content)?`<meta name="robots" content="noindex, nofollow">
 </head>
 <body class="${cls}" style="--r0:${radius}px">
 ${gateOn(content)?gate(content):''}<a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="name" href="./">${esc(label(content,'name'))}</a><nav>${a('./','work')}${a('about','about')}${a('contact','contact')}</nav></header>
+<header class="top"><a class="name" href="${start}">${esc(label(content,'name'))}</a><nav>${a(start,'work')}${a('about','about')}${a('contact','contact')}</nav></header>
 <main id="main">
 ${main}
 </main>
@@ -104,6 +104,20 @@ function home(content){
  return shell(content,{title:content.site.name,description:content.home.description,active:'work',cls:'home',main:`<div class="intro"><h1 class="statement">${phrase}</h1><p class="count" aria-live="polite" data-one="${esc(label(content,'one'))}" data-many="${esc(label(content,'many'))}" hidden><span></span> <button type="button" data-all>${esc(label(content,'all'))}</button></p></div>
 <div class="wall">
 ${list.map((p,i)=>`<a class="tile" href="${esc(p.slug)}" id="p-${esc(p.slug)}" data-ar="${items[i].ar.toFixed(4)}"${p.wide?' data-big':''} data-tags="${esc((p.tags??[]).filter(t=>words.includes(t)).join(' '))}" style="${style(i)}">${coverMedia(p.cover,p.title,i>2)}<span class="title">${esc(p.title)}</span></a>`).join('\n')}
+</div>`});
+}
+
+// Seconda versione della home, da confrontare: titoli fermi a sinistra, lavori che scorrono a destra.
+function home2(content){
+ const list=visible(content), words=content.home.words??[];
+ const kind=p=>words.find(w=>w.text&&(p.tags??[]).includes(w.id))?.text??'';
+ const titles=list.map(p=>`<li><a href="#w-${esc(p.slug)}"><span>${esc(p.title)}</span><span class="kind">${esc(kind(p))}</span></a></li>`).join('');
+ const works=list.map((p,i)=>`<a class="work" id="w-${esc(p.slug)}" href="${esc(p.slug)}" style="--ar:${ratio(p.cover).toFixed(4)}">${coverMedia(p.cover,p.title,i>1)}<span class="title">${esc(p.title)}</span></a>`).join('\n');
+ return shell(content,{title:content.site.name,description:content.home.description,active:'work',cls:'home2',start:'v2',main:`<div class="split">
+<ul class="titles">${titles}</ul>
+<div class="works">
+${works}
+</div>
 </div>`});
 }
 
@@ -181,12 +195,14 @@ function contact(content,{hints}={}){
 // "hints": suggerimenti al posto dei testi vuoti, usati solo dall'anteprima del pannello.
 export function renderPage(content,id,options){
  if(id==='home')return home(content);
+ if(id==='v2')return home2(content);
  if(id==='about')return about(content);
  if(id==='contact')return contact(content,options);
  return projectPage(content,content.projects.find(p=>p.slug===id),options);
 }
 export function renderSite(content){
  const first=home(content), files=new Map([['index.html',first],['work.html',first],['about.html',about(content)],['contact.html',contact(content)]]);
+ files.set('v2.html',home2(content));
  for(const p of visible(content))files.set(p.slug+'.html',projectPage(content,p));
  return files;
 }

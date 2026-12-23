@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {renderSite,renderPage} from '../gestione/render.js';
+import {renderSite,renderPage,visible as visible2} from '../gestione/render.js';
 import {rows} from '../theme/wall.js';
 import {send} from '../theme/contact.js';
 import {hashPassword,derive,seal,unseal,notice} from '../theme/gate.js';
@@ -35,7 +35,7 @@ test('ogni collegamento e file citato nelle pagine esiste',()=>{
   assert.ok(!/undefined|NaN|\[object/.test(html),name);
   for(const [,u] of html.matchAll(/(?:href|src|poster)="([^"#]+)"/g)){if(u==='./'||/^https:\/\//.test(u))continue;const f=u.split('?')[0];assert.ok(pages.has(f+'.html')||existsSync(new URL(f,root)),name+' -> '+u);}
  }
- assert.equal(pages.size,4+original.projects.length);
+ assert.equal(pages.size,5+original.projects.length);
 });
 test('un elenco del CV mostra titolo, anni e voci, con i link che si aprono a parte',()=>{
  const c=fresh();
@@ -339,4 +339,21 @@ test('il testo dell’avviso dice chi, quando, con cosa e da dove',()=>{
  assert.equal(notice('back','Agenzia X',{...info,from:''}).subject,'Agenzia X ha riaperto il portfolio');
  assert.equal(notice('back','Agenzia X',{...info,from:''})['Arrivato da'],'link diretto o app');
  assert.equal(notice('wrong','',info).subject,'Qualcuno ha provato una password sbagliata');
+});
+test('la seconda versione della home: elenco dei titoli a sinistra e lavori a destra',()=>{
+ const c=fresh(), html=renderPage(c,'v2'), list=visible2(c);
+ assert.ok(renderSite(c).has('v2.html'));
+ assert.match(html,/<div class="split">/);
+ const titles=[...html.matchAll(/<a href="#w-([^"]+)"[^>]*><span>([^<]*)<\/span>/g)];
+ assert.equal(titles.length,list.length);
+ for(const p of list){
+  assert.ok(html.includes(`<a class="work" id="w-${p.slug}" href="${p.slug}"`),p.slug);
+ }
+ assert.match(html,/<a href="v2" aria-current="page">/);
+ assert.ok(!html.includes('class="statement"'));
+});
+test('la seconda versione resta dietro la password come le altre pagine',()=>{
+ const c=fresh();c.site.gate={salt:'00ff',hash:'aa11'};
+ const html=renderPage(c,'v2');
+ assert.ok(html.includes('<script data-gate>')&&html.includes('noindex'));
 });
