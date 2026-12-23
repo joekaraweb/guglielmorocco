@@ -7,7 +7,8 @@
   "gate": {
    "salt": "52172b056f143ed0c98680973222208c",
    "hash": "7e0b25f9eab1769e7bdf544b65927c75acfd2933ead2f57d5e1c360967242f6b",
-   "notify": true
+   "notify": true,
+    "me": "da3173a6a9c8b48f4317bdd385de76a92a3725534a272f4d45bd704ad0f502c2"
   }
  },
  "home": {

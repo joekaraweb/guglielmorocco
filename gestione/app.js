@@ -1,7 +1,7 @@
 import config from './config.js';
 import {connect} from './github.js';
 import {renderPage,visible,formPart,formKey,captionAt,captionAlign,labels,statement,aboutText,safeLink,gateParts,gateText,gateKeys} from './render.js';
-import {hashPassword,newSalt,derive,seal} from '../theme/gate.js';
+import {hashPassword,newSalt,derive,seal,newToken,tokenHash} from '../theme/gate.js';
 import {slugify,merge3,changes,problems,same} from './model.js';
 import {prepare,still} from './media.js';
 import * as draft from './draft.js';
@@ -534,6 +534,12 @@ function passwordPart(){
   edit(c=>{(c.site.gate.keys??=[]).push({hash,box});});
   toast(`Password per ${name} pronta: «${word}». Il sito la accetta quando pubblichi.`);
  }
+ async function ownLink(){
+  const token=newToken(), me=await tokenHash(token), link=`${root.origin}${root.pathname}#io=${token}`;
+  edit(c=>{c.site.gate.me=me;});
+  const out=h('input',{value:link,readOnly:true,'aria-label':'Il tuo link',onfocus:e=>e.target.select()});
+  await ask('Il tuo link personale',h('div',{},out,h('p',{class:'help'},'Funziona quando pubblichi. Aprilo una volta su ogni tuo telefono e computer, in ogni browser che usi. Salvalo adesso: non si può rivedere. Un nuovo link sostituisce il precedente, sui dispositivi già riconosciuti non cambia nulla. Non darlo a nessuno: chi lo apre entra senza password e non ti avvisa.')),[['Copia e chiudi',()=>navigator.clipboard?.writeText(link).catch(()=>{}),'main']]);
+ }
  const mine=h('input',{type:'checkbox',checked:localStorage.getItem('gateMe')==='1',onchange:e=>localStorage.setItem('gateMe',e.target.checked?'1':'0')});
  const mail=formKey(S.content.contact?.form?.key);
  const text=(k,title)=>field(title,g[k]??(k==='title'?gateText(S.content,'title'):gateParts[k]),v=>{S.content.site.gate[k]=v;},{name:'gate-'+k});
@@ -547,6 +553,8 @@ function passwordPart(){
    check('Mandami un’email quando qualcuno entra',!!g.notify,on=>{if(on)S.content.site.gate.notify=true;else delete S.content.site.gate.notify;}),
    h('p',{class:'help'},mail?'Arrivano alla stessa email del modulo Contact: quando qualcuno entra, quando torna e al primo tentativo con una password sbagliata.':'Per gli avvisi serve il modulo Contact acceso con il suo codice Web3Forms.'),
    h('label',{class:'check'},mine,h('span',{},'Questo dispositivo è mio: non avvisarmi quando entro io')),
+   h('p',{class:'help'},g.me?'Hai un link per i tuoi dispositivi: aprilo una volta su ogni tuo telefono o computer e lì non ricevi più avvisi.':'Con un link per i tuoi dispositivi entri senza password e non ricevi avvisi, anche dove il pannello non è aperto.'),
+   h('div',{class:'row'},button(g.me?'Crea un nuovo link per i miei dispositivi':'Crea il link per i miei dispositivi',ownLink)),
    h('h3',{},'Password personali'),
    h('p',{class:'help'},'Una password diversa per ogni persona: nell’avviso vedi chi è entrato. La password generale resta valida per tutti gli altri.'),
    ...(g.keys??[]).map((k,i)=>h('div',{class:'row'},h('span',{},names()[k.hash]??`Password personale ${i+1} (creata su un altro dispositivo)`),

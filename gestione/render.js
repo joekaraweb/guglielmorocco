@@ -3,7 +3,7 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='22';
+const v='23';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
 export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects'};
@@ -26,7 +26,7 @@ export const gateText=(content,k)=>content.site.gate?.[k]??(k==='title'?label(co
 function gate(content){
  const g=content.site.gate, t=k=>esc(gateText(content,k));
  const keys=gateKeys(content), notify=gateNotify(content);
- return `<form class="gate" aria-label="${t('field')}" data-hash="${keys.map(k=>k.hash).join(' ')}" data-box="${keys.map(k=>k.box).join(' ')}" data-salt="${g.salt}"${notify?` data-notify="${notify}"`:''} data-error="${t('error')}">
+ return `<form class="gate" aria-label="${t('field')}" data-hash="${keys.map(k=>k.hash).join(' ')}" data-box="${keys.map(k=>k.box).join(' ')}" data-salt="${g.salt}"${hex(g.me)?` data-me="${g.me}"`:''}${notify?` data-notify="${notify}"`:''} data-error="${t('error')}">
 <div class="gate-top"><h1 class="gate-title">${t('title')}</h1>${gateText(content,'tag')?`<span class="gate-tag">${t('tag')}</span>`:''}</div>
 <input class="gate-field" type="password" name="password" aria-label="${t('field')}" placeholder="${t('field')}" autocomplete="current-password" autocapitalize="off" spellcheck="false" required>
 <div class="gate-foot"><p class="result" role="alert"></p>${gateText(content,'note')?`<p class="gate-note">${lines(gateText(content,'note'))}</p>`:''}<button type="submit">${t('button')}</button></div>

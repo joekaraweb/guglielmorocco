@@ -27,6 +27,15 @@ export async function unseal(box,key){
  catch{return '';}
 }
 
+// Link personale di Guglielmo: aperto una volta su un suo dispositivo, lo fa entrare e spegne gli avvisi lì.
+// Nei file c'è solo l'impronta del codice; il codice vive solo nel link.
+export const newToken=()=>toHex(crypto.getRandomValues(new Uint8Array(16)));
+export const tokenHash=async token=>toHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)));
+export async function isMine(fragment,me){
+ const m=/^#io=([0-9a-f]{32})$/.exec(fragment??'');
+ return !!(m&&me&&await tokenHash(m[1])===me);
+}
+
 // Il testo dell'avviso email che arriva a Guglielmo.
 export function notice(kind,who,{when,page,ua,lang,zone,from,screen}){
  const device=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android':/Macintosh|Mac OS X/.test(ua)?'Mac':/Windows/.test(ua)?'Windows':/Linux/.test(ua)?'Linux':'altro';
@@ -60,6 +69,13 @@ const once=k=>{try{if(sessionStorage[k])return false;sessionStorage[k]='1';}catc
 const saved=k=>{try{return localStorage[k]??'';}catch{return '';}};
 
 export function startGate(form){
+ if(!form.dataset.me||!location.hash.startsWith('#io='))return run(form);
+ isMine(location.hash,form.dataset.me).then(ok=>{
+  history.replaceState(null,'',location.pathname+location.search);
+  if(ok)try{localStorage.gateMe='1';localStorage.gate=form.dataset.hash.split(' ')[0];localStorage.gateWho='';sessionStorage.gateSeen='1';document.documentElement.classList.remove('locked');}catch{}
+ },()=>{}).finally(()=>run(form));
+}
+function run(form){
  const root=document.documentElement, input=form.querySelector('input'), result=form.querySelector('.result'), go=form.querySelector('button');
  const hashes=form.dataset.hash.split(' '), boxes=(form.dataset.box??'').split(' ');
  if(!root.classList.contains('locked')){if(once('gateSeen'))tell(form,'back',saved('gateWho'));return;}

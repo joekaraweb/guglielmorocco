@@ -6,7 +6,7 @@ import {renderSite,renderPage,visible as visible2} from '../gestione/render.js';
 import {rows} from '../theme/wall.js';
 import {send} from '../theme/contact.js';
 import {keepStart} from '../theme/start.js';
-import {hashPassword,derive,seal,unseal,notice} from '../theme/gate.js';
+import {hashPassword,derive,seal,unseal,notice,tokenHash,newToken,isMine} from '../theme/gate.js';
 import {slugify,merge3,changes,problems} from '../gestione/model.js';
 import {connect} from '../gestione/github.js';
 import {fakeGitHub} from './finto-github.mjs';
@@ -373,4 +373,16 @@ test('in home il tipo di lavoro può avere un nome suo, senza cambiare la frase'
  const html=renderPage(c,'home');
  assert.ok(html.includes(`<a href="#w-${p.slug}"><span>${p.title}</span><span class="kind">Motion Design</span>`));
  assert.ok(renderPage(c,'v1').includes(`>${w.text}</a>`));
+});
+test('il link personale di Guglielmo riconosce i suoi dispositivi, nei file c’è solo la sua impronta',async()=>{
+ const token=newToken();assert.match(token,/^[0-9a-f]{32}$/);assert.notEqual(token,newToken());
+ const me=await tokenHash(token);assert.match(me,/^[0-9a-f]{64}$/);
+ assert.equal(await isMine('#io='+token,me),true);
+ assert.equal(await isMine('#io='+newToken(),me),false);
+ assert.equal(await isMine('#io='+token,''),false);
+ assert.equal(await isMine('#altro',me),false);
+ const c=fresh();c.site.gate={salt:'00',hash:'11',me};
+ const html=renderPage(c,'home');
+ assert.ok(html.includes(`data-me="${me}"`));assert.ok(!html.includes(token));
+ c.site.gate.me='"><script>x';assert.ok(!renderPage(c,'home').includes('data-me'));
 });
