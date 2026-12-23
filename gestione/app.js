@@ -290,14 +290,14 @@ function projectPane(){
   h('div',{class:'coverbox','data-field':'cover'},
    p.cover?h('img',{src:src(p.cover.poster??p.cover.src),alt:'Immagine attuale in home'}):h('span',{class:'empty'},'Nessuna immagine'),
    h('div',{},button(p.cover?'Cambia':'Scegli foto o filmato',async()=>{const [m]=await prepareAll((await pickFiles(ACCEPT)).slice(0,1),slug);if(m)useAsCover(slug,m);},p.cover?'':'main'),h('small',{},p.cover?.type==='video'?'È un filmato: in home gira da solo, senza audio.':'Si vede intera, senza tagli.'))),
-  check('A tutta larghezza in home',!!p.wide,v=>flag('wide',v)),
+  check('A tutta larghezza nella vecchia home (/v1)',!!p.wide,v=>flag('wide',v)),
   h('h2',{},'Foto, video e testi della pagina'),
   blocks(()=>project(slug),slug),
   h('h2',{},'Impostazioni del progetto'),
   check('Visibile sul sito',!p.hidden,v=>flag('hidden',!v)),
   check('Mostra l’anno nella pagina',!!p.showYear,v=>flag('showYear',v)),
   p.showYear&&field('Anno',p.year,set('year'),{name:'year',inputMode:'numeric',class:'short'}),
-  words.length>0&&h('div',{class:'field'},h('span',{},'In home compare cliccando su'),words.map(w=>check(w.text||'Parola vuota',!!p.tags?.includes(w.id),v=>tag(slug,w.id,v)))),
+  words.length>0&&h('div',{class:'field'},h('span',{},'Tipo di lavoro, accanto al titolo in home'),words.map(w=>check(w.text||'Parola vuota',!!p.tags?.includes(w.id),v=>tag(slug,w.id,v)))),
   h('label',{class:'field short'},h('span',{},'Posizione in home'),h('select',{onchange:e=>edit(c=>reorder(c.projects,i,+e.target.value))},Array.from({length:last},(_,n)=>h('option',{value:String(n),selected:n===i},`${n+1} di ${last}`)))),
   h('p',{class:'help'},`Indirizzo: ${root.host}${root.pathname}${slug}`),
   button('Elimina progetto',()=>{const t=p.title;edit(c=>{c.projects=c.projects.filter(x=>x.slug!==slug);});go({kind:'projects'});toast(`${t||'Progetto'} eliminato dalla bozza.`,{action:['Annulla',undo],time:10000});},'danger'),
@@ -395,7 +395,7 @@ const top=(title,help)=>[h('div',{class:'head'},h('h1',{},title)),help&&h('p',{c
 const pageField=(kind,k,label,more)=>field(label,S.content[kind][k],v=>{S.content[kind][k]=v;},{name:k,...more});
 function homePane(){
  const words=()=>S.content.home.words, count=w=>S.content.projects.filter(p=>p.tags?.includes(w.id)).length;
- const state=w=>w.text&&statement(S.content).includes(w)?'':'Non è nella frase qui sopra, quindi non si vede.';
+ const state=w=>!w.text?'Senza testo non compare accanto ai titoli.':statement(S.content).includes(w)?'':'Non è nella frase qui sopra: nella vecchia home (/v1) non è cliccabile.';
  const list=h('div',{class:'parts'}), refresh=()=>list.querySelectorAll('[data-state]').forEach((el,i)=>{el.textContent=state(words()[i]);});
  list.append(...words().map((w,i)=>{
   const total=h('summary',{},`Lavori collegati: ${count(w)}`);
@@ -403,21 +403,21 @@ function homePane(){
    h('div',{class:'row'},
     h('input',{value:w.text,'data-field':'word-'+w.id,'aria-label':'Parola cliccabile',oninput:e=>{edit(()=>{words()[i].text=e.target.value;},'word-'+w.id);refresh();}}),
     button('Togli',()=>edit(c=>{c.home.words.splice(i,1);for(const p of c.projects)p.tags=(p.tags??[]).filter(t=>t!==w.id);}),'danger',{'aria-label':'Togli la parola '+w.text})),
-   h('label',{class:'field'},h('span',{},'Nome nella v2'),h('input',{value:w.label??'',placeholder:w.text,'data-field':'word-label-'+w.id,oninput:e=>edit(()=>{const v=e.target.value.trim();if(v)words()[i].label=v;else delete words()[i].label;},'word-label-'+w.id)})),
+   h('label',{class:'field'},h('span',{},'Nome accanto ai titoli in home'),h('input',{value:w.label??'',placeholder:w.text,'data-field':'word-label-'+w.id,oninput:e=>edit(()=>{const v=e.target.value.trim();if(v)words()[i].label=v;else delete words()[i].label;},'word-label-'+w.id)})),
    h('small',{class:'warn','data-state':''},state(w)),
    h('details',{},total,S.content.projects.map(p=>h('label',{class:'check'},h('input',{type:'checkbox',checked:!!p.tags?.includes(w.id),onchange:e=>{edit(()=>tag(p.slug,w.id,e.target.checked),'tag-'+w.id+p.slug);total.textContent=`Lavori collegati: ${count(w)}`;}}),h('span',{},p.title||'Senza titolo')))));
  }));
- const phrase=pageField('home','description','Frase di apertura',{area:true});
+ const phrase=pageField('home','description','Frase di presentazione',{area:true});
  phrase.addEventListener('input',refresh);
  return [
-  ...top('Home','Qui scrivi la frase che apre il sito. I lavori sotto si gestiscono in Progetti.'),
+  ...top('Home','In home ogni lavoro mostra accanto al titolo il suo tipo, scelto qui sotto. I lavori si gestiscono in Progetti. La frase compare in About finché About non ha un testo suo, e nella vecchia home su /v1.'),
   phrase,
-  h('h2',{},'Parole cliccabili'),
-  h('p',{class:'help'},'Cliccando una di queste parole nella frase, in home restano solo i lavori collegati.'),
+  h('h2',{},'Tipi di lavoro'),
+  h('p',{class:'help'},'Il tipo compare accanto ai titoli dei lavori collegati. Nella vecchia home su /v1 è anche una parola cliccabile della frase.'),
   list,
-  button('Aggiungi parola',async()=>{
+  button('Aggiungi tipo',async()=>{
    const input=h('input',{'aria-label':'Parola o espressione',maxLength:80});
-   const text=await ask('Quale parola vuoi rendere cliccabile?',h('div',{},input,h('p',{class:'help'},'Scrivila come compare nella frase di apertura.')),[['Annulla',null],['Aggiungi',()=>input.value.trim(),'main']]);
+   const text=await ask('Quale tipo di lavoro vuoi aggiungere?',h('div',{},input,h('p',{class:'help'},'Nella vecchia home su /v1 diventa cliccabile solo se è scritto come nella frase.')),[['Annulla',null],['Aggiungi',()=>input.value.trim(),'main']]);
    if(text)edit(c=>c.home.words.push({id:slugify(text,c.home.words.map(w=>w.id)),text}));
   }),
  ];

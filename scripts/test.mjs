@@ -36,7 +36,7 @@ test('ogni collegamento e file citato nelle pagine esiste',()=>{
   assert.ok(!/undefined|NaN|\[object/.test(html),name);
   for(const [,u] of html.matchAll(/(?:href|src|poster)="([^"#]+)"/g)){if(u==='./'||/^https:\/\//.test(u))continue;const f=u.split('?')[0];assert.ok(pages.has(f+'.html')||existsSync(new URL(f,root)),name+' -> '+u);}
  }
- assert.equal(pages.size,5+original.projects.length);
+ assert.equal(pages.size,6+original.projects.length);
 });
 test('un elenco del CV mostra titolo, anni e voci, con i link che si aprono a parte',()=>{
  const c=fresh();
@@ -54,7 +54,7 @@ test('un link del CV che non è un indirizzo web sicuro non diventa cliccabile',
  assert.ok(html.includes('href="https://ok.example/&quot;x"'));assert.ok(html.includes('&lt;b&gt;c&lt;/b&gt;'));
 });
 test('la home ha ogni progetto una volta, nell’ordine scelto, e le righe non perdono nulla',()=>{
- const slugs=[...renderPage(original,'home').matchAll(/class="tile" href="([^"]+)"/g)].map(m=>m[1]);
+ const slugs=[...renderPage(original,'v1').matchAll(/class="tile" href="([^"]+)"/g)].map(m=>m[1]);
  assert.deepEqual(slugs,original.projects.map(p=>p.slug));
  const r=rows([{ar:.6},{ar:1.78,big:true},{ar:.6}],2.5);
  assert.equal(r.flat().length,3);assert.ok(r.some(x=>x.length===1&&x[0].big));
@@ -72,7 +72,7 @@ test('ruolo e testo vuoti non lasciano spazi; l’anno compare solo se richiesto
 });
 test('le parole della frase diventano collegamenti solo se compaiono nella frase',()=>{
  const c=fresh();c.home.description='Set & luci per architecture';c.home.words=[{id:'a',text:'architecture'},{id:'b',text:'Set & luci'},{id:'c',text:'assente'},{id:'d',text:''}];
- const h=renderPage(c,'home');
+ const h=renderPage(c,'v1');
  assert.ok(h.includes('<a href="#a" data-filter="a">architecture</a>'));assert.ok(h.includes('data-filter="b">Set &amp; luci</a>'));
  assert.ok(!h.includes('data-filter="c"'));assert.ok(!h.includes('data-filter="d"'));
 });
@@ -341,22 +341,22 @@ test('il testo dell’avviso dice chi, quando, con cosa e da dove',()=>{
  assert.equal(notice('back','Agenzia X',{...info,from:''})['Arrivato da'],'link diretto o app');
  assert.equal(notice('wrong','',info).subject,'Qualcuno ha provato una password sbagliata');
 });
-test('la seconda versione della home: elenco dei titoli a sinistra e lavori a destra',()=>{
- const c=fresh(), html=renderPage(c,'v2'), list=visible2(c);
- assert.ok(renderSite(c).has('v2.html'));
+test('la home è l’elenco dei titoli a sinistra con i lavori a destra, anche su Work e v2',()=>{
+ const c=fresh(), html=renderPage(c,'home'), list=visible2(c), site=renderSite(c);
+ for(const f of ['index.html','work.html','v2.html'])assert.equal(site.get(f),html,f);
+ assert.match(site.get('v1.html'),/<div class="wall">/);
  assert.match(html,/<div class="split">/);
  const titles=[...html.matchAll(/<a href="#w-([^"]+)"[^>]*><span>([^<]*)<\/span>/g)];
  assert.equal(titles.length,list.length);
  for(const p of list){
   assert.ok(html.includes(`<a class="work" id="w-${p.slug}" href="${p.slug}"`),p.slug);
  }
- assert.match(html,/<a href="v2" aria-current="page">/);
+ assert.match(html,/<a href="\.\/" aria-current="page">/);
  assert.ok(!html.includes('class="statement"'));
 });
-test('la seconda versione resta dietro la password come le altre pagine',()=>{
+test('la vecchia home resta su /v1, dietro la password come le altre pagine',()=>{
  const c=fresh();c.site.gate={salt:'00ff',hash:'aa11'};
- const html=renderPage(c,'v2');
- assert.ok(html.includes('<script data-gate>')&&html.includes('noindex'));
+ for(const id of ['home','v1']){const html=renderPage(c,id);assert.ok(html.includes('<script data-gate>')&&html.includes('noindex'),id);}
 });
 test('chi entra dalla v2 resta nella v2: nome e Work riportano lì',()=>{
  const page=cls=>({classList:{contains:c=>c===cls}});
@@ -367,10 +367,10 @@ test('chi entra dalla v2 resta nella v2: nome e Work riportano lì',()=>{
  keepStart(page('home'),[],store);assert.equal(store.start,undefined);
  const b=[link()];keepStart(page('about'),b,store);assert.equal(b[0].href,'./');
 });
-test('nella v2 il tipo di lavoro può avere un nome suo, senza cambiare la frase',()=>{
+test('in home il tipo di lavoro può avere un nome suo, senza cambiare la frase',()=>{
  const c=fresh(), w=c.home.words.find(w=>w.id==='motion-designer'), p=c.projects.find(p=>p.tags?.includes('motion-designer')&&!p.tags.some(t=>t!=='motion-designer'));
  w.label='Motion Design';
- const html=renderPage(c,'v2');
+ const html=renderPage(c,'home');
  assert.ok(html.includes(`<a href="#w-${p.slug}"><span>${p.title}</span><span class="kind">Motion Design</span>`));
- assert.ok(renderPage(c,'home').includes(`>${w.text}</a>`));
+ assert.ok(renderPage(c,'v1').includes(`>${w.text}</a>`));
 });
