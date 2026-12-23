@@ -110,7 +110,7 @@ ${list.map((p,i)=>`<a class="tile" href="${esc(p.slug)}" id="p-${esc(p.slug)}" d
 // Seconda versione della home, da confrontare: titoli fermi a sinistra, lavori che scorrono a destra.
 function home2(content){
  const list=visible(content), words=content.home.words??[];
- const kind=p=>words.find(w=>w.text&&(p.tags??[]).includes(w.id))?.text??'';
+ const kind=p=>{const w=words.find(w=>w.text&&(p.tags??[]).includes(w.id));return w?(w.label||w.text):'';};
  const titles=list.map(p=>`<li><a href="#w-${esc(p.slug)}"><span>${esc(p.title)}</span><span class="kind">${esc(kind(p))}</span></a></li>`).join('');
  const works=list.map((p,i)=>`<a class="work" id="w-${esc(p.slug)}" href="${esc(p.slug)}" style="--ar:${ratio(p.cover).toFixed(4)}">${coverMedia(p.cover,p.title,i>1)}<span class="title">${esc(p.title)}</span></a>`).join('\n');
  return shell(content,{title:content.site.name,description:content.home.description,active:'work',cls:'home2',start:'v2',main:`<div class="split">

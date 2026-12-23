@@ -403,6 +403,7 @@ function homePane(){
    h('div',{class:'row'},
     h('input',{value:w.text,'data-field':'word-'+w.id,'aria-label':'Parola cliccabile',oninput:e=>{edit(()=>{words()[i].text=e.target.value;},'word-'+w.id);refresh();}}),
     button('Togli',()=>edit(c=>{c.home.words.splice(i,1);for(const p of c.projects)p.tags=(p.tags??[]).filter(t=>t!==w.id);}),'danger',{'aria-label':'Togli la parola '+w.text})),
+   h('label',{class:'field'},h('span',{},'Nome nella v2'),h('input',{value:w.label??'',placeholder:w.text,'data-field':'word-label-'+w.id,oninput:e=>edit(()=>{const v=e.target.value.trim();if(v)words()[i].label=v;else delete words()[i].label;},'word-label-'+w.id)})),
    h('small',{class:'warn','data-state':''},state(w)),
    h('details',{},total,S.content.projects.map(p=>h('label',{class:'check'},h('input',{type:'checkbox',checked:!!p.tags?.includes(w.id),onchange:e=>{edit(()=>tag(p.slug,w.id,e.target.checked),'tag-'+w.id+p.slug);total.textContent=`Lavori collegati: ${count(w)}`;}}),h('span',{},p.title||'Senza titolo')))));
  }));

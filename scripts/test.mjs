@@ -367,3 +367,10 @@ test('chi entra dalla v2 resta nella v2: nome e Work riportano lì',()=>{
  keepStart(page('home'),[],store);assert.equal(store.start,undefined);
  const b=[link()];keepStart(page('about'),b,store);assert.equal(b[0].href,'./');
 });
+test('nella v2 il tipo di lavoro può avere un nome suo, senza cambiare la frase',()=>{
+ const c=fresh(), w=c.home.words.find(w=>w.id==='motion-designer'), p=c.projects.find(p=>p.tags?.includes('motion-designer')&&!p.tags.some(t=>t!=='motion-designer'));
+ w.label='Motion Design';
+ const html=renderPage(c,'v2');
+ assert.ok(html.includes(`<a href="#w-${p.slug}"><span>${p.title}</span><span class="kind">Motion Design</span>`));
+ assert.ok(renderPage(c,'home').includes(`>${w.text}</a>`));
+});
