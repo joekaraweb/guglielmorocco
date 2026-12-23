@@ -768,10 +768,11 @@
    "year": "2026",
    "description": "",
    "cover": {
-    "type": "image",
-    "src": "media/2d2fac23-d351-47f8-b791-43b7edeaa4b4.webp",
-    "w": 1800,
-    "h": 1012
+    "type": "video",
+    "src": "media/cover-living-alberione.mp4",
+    "poster": "media/cover-living-alberione.jpg",
+    "w": 1280,
+    "h": 720
    },
    "tags": [
     "architecture"
