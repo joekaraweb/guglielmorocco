@@ -163,10 +163,10 @@
    "description": "",
    "cover": {
     "type": "video",
-    "src": "media/loop-unum-but-not-today.mp4",
-    "poster": "media/loop-unum-but-not-today.jpg",
-    "w": 576,
-    "h": 864
+    "src": "media/cover-hd-unum.mp4",
+    "poster": "media/cover-hd-unum.jpg",
+    "w": 1080,
+    "h": 1620
    },
    "tags": [
     "motion-designer"
