@@ -1,6 +1,7 @@
 import {widths,sizes} from './wall.js';
 import {start} from './contact.js';
 import {startGate} from './gate.js';
+import {startWheel} from './wheel.js';
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Il vecchio indirizzo dell'editor porta al pannello.
@@ -36,8 +37,9 @@ if(titles.length){
 const mix=$('.mix');
 if(mix){
  const film=(src,poster)=>{const v=document.createElement('video');Object.assign(v,{className:'media',muted:true,loop:true,playsInline:true,poster,src});if(!calm)v.play().catch(()=>{});return v;};
- const hub=$('.hub',mix);
- $$('.wheel a',mix).forEach(a=>a.addEventListener('pointerenter',()=>{$('.t',hub).textContent=a.dataset.t;$('.kind',hub).textContent=a.dataset.k;}));
+ // La ruota parte solo se è la versione mostrata in questa visita.
+ const ring=$('.look.ring',mix);
+ if(ring&&getComputedStyle(ring).display!=='none')startWheel(ring,{calm});
  const screen=$('.screen',mix), bank=$$('.bank a',mix);
  bank.forEach(a=>a.addEventListener('pointerenter',e=>{
   if(e.pointerType!=='mouse'||a.classList.contains('on'))return;

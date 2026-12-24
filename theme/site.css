@@ -202,13 +202,19 @@ html:not([data-look]) .look.spot,[data-look=spot] .look.spot,[data-look=ring] .l
 .spots a:hover .media,.spots a:focus-visible .media,.spots:not(:hover) a:first-child .media{filter:none}
 .spots a:hover .cap,.spots a:focus-visible .cap,.spots:not(:hover) a:first-child .cap{color:#fff}
 @media (hover:none){.spots .media{filter:none}.spots .cap{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.7)}}
-/* ring: le copertine girano lentamente in cerchio, al centro il titolo */
-.look.ring{position:relative;height:calc(100svh - 64px);min-height:520px;overflow:hidden;--rad:min(calc(50svh - 150px),34vw);--s:min(7.5vh,7vw)}
-.wheel{--d:calc(var(--rad)*2 + var(--s)*2);position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);will-change:transform;animation:wheel 30s linear infinite}
+/* ring: le copertine girano lentamente in cerchio, al centro il titolo. Col dito si gira avanti e indietro (wheel.js). */
+.look.ring{position:relative;height:calc(100svh - 64px);min-height:520px;overflow:hidden;--rad:min(calc(50svh - 150px),34vw);--s:min(7.5vh,7vw);--d:calc(var(--rad)*2 + var(--s)*2)}
+.dial{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);border-radius:50%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+.dial:active{cursor:grabbing}
+.wheel{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);will-change:transform;animation:wheel 30s linear infinite}
 @media (hover:hover){.look.ring:hover .wheel{animation-play-state:paused}}
-.wheel a{position:absolute;left:calc(50% - var(--s)/2);top:calc(50% - var(--s)*.6667);width:var(--s);transform:rotate(var(--a)) translateY(calc(var(--rad)*-1))}
+.wheel a{position:absolute;left:calc(50% - var(--s)/2);top:calc(50% - var(--s)*.6667);width:var(--s);transform:rotate(var(--a)) translateY(calc(var(--rad)*-1));transition:transform .35s var(--ease)}
+.wheel a.big{transform:rotate(var(--a)) translateY(calc(var(--rad)*-1)) scale(var(--big,1.9));z-index:2}
+.wheel a.big .media{opacity:1}
+.wheel img{-webkit-user-drag:none}
 .wheel .media{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;opacity:.6;background:#0c0c0c;border-radius:calc(var(--r)*.6);transition:opacity var(--fast),transform .3s var(--ease)}
-.wheel a:hover .media,.wheel a:focus-visible .media{opacity:1;transform:scale(1.15)}
+.wheel a:hover .media{opacity:1}
+.wheel a:focus-visible .media{opacity:1;transform:scale(1.15)}
 .hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(48vw,520px);text-align:center;pointer-events:none}
 .hub .t{display:block;font-size:clamp(26px,3.2vw,54px);font-weight:500;letter-spacing:-.03em;line-height:1.05}
 .hub .kind{display:block;margin-top:10px}
@@ -238,6 +244,6 @@ html:not([data-look]) .look.spot,[data-look=spot] .look.spot,[data-look=ring] .l
 }
 @media (max-width:700px){
  .spots{grid-template-columns:1fr 1fr}.spots .cap{font-size:13px;left:10px;bottom:9px}.spots .cap .kind{display:none}
- .look.ring{--rad:38vw;--s:8vw}.hub .t{font-size:22px}
+ .look.ring{--rad:38vw;--s:8vw;--big:2.1}.hub .t{font-size:22px}
  .line{font-size:30px}
 }

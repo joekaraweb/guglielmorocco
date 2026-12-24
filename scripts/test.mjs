@@ -6,6 +6,7 @@ import {renderSite,renderPage,visible as visible2} from '../gestione/render.js';
 import {rows} from '../theme/wall.js';
 import {send} from '../theme/contact.js';
 import {keepStart} from '../theme/start.js';
+import {angleAt,turnBy,coast} from '../theme/wheel.js';
 import {hashPassword,derive,seal,unseal,notice,tokenHash,newToken,isMine} from '../theme/gate.js';
 import {slugify,merge3,changes,problems} from '../gestione/model.js';
 import {connect} from '../gestione/github.js';
@@ -418,4 +419,33 @@ test('la ruota in home gira sempre, abbastanza veloce da vederla, e si ferma sol
  const pauses=css.match(/[^{}]*\{animation-play-state:paused\}/g)??[];
  assert.equal(pauses.length,1);
  assert.ok(css.includes('@media (hover:hover){'+pauses[0].trim()+'}')&&pauses[0].includes('.look.ring:hover'),'sul telefono il tocco non deve fermarla');
+});
+
+test('la ruota si gira col dito: avanti e indietro con un movimento circolare, poi rallenta e riprende piano',()=>{
+ // Angolo del dito attorno al centro: a destra 0°, sotto 90°, a sinistra 180°.
+ assert.equal(Math.round(angleAt(110,100,100,100)),0);
+ assert.equal(Math.round(angleAt(100,110,100,100)),90);
+ assert.equal(Math.round(Math.abs(angleAt(90,100,100,100))),180);
+ // Il passo più corto tra due angoli, anche attraverso lo zero: avanti è positivo, indietro negativo.
+ assert.equal(turnBy(350,10),20);
+ assert.equal(turnBy(10,350),-20);
+ assert.equal(turnBy(-170,170),-20);
+ assert.equal(turnBy(30,30),0);
+ // Lasciata andare, la spinta si spegne piano fino alla velocità di crociera.
+ assert.equal(coast(300,12,0),300);
+ const a=coast(300,12,.2), b=coast(300,12,1), c=coast(300,12,10);
+ assert.ok(300>a&&a>b&&b>12&&Math.abs(c-12)<.01);
+ assert.ok(Math.abs(coast(-300,-12,10)+12)<.01,'girata indietro, continua indietro');
+});
+test('in home la ruota ha un quadrante da toccare, che non fa scorrere la pagina, e la copertina toccata si ingrandisce',()=>{
+ const html=renderPage(fresh(),'home');
+ assert.match(html,/<div class="dial"><div class="wheel">/);
+ const css=readFileSync(new URL('../theme/site.css',import.meta.url),'utf8');
+ const dial=css.match(/\.dial\{([^}]*)\}/)?.[1]??'';
+ assert.ok(/touch-action:none/.test(dial)&&/border-radius:50%/.test(dial),'il dito sulla ruota deve girarla, non scorrere la pagina');
+ const big=css.match(/\.wheel a\.big\{([^}]*)\}/)?.[1]??'';
+ const k=+(big.match(/scale\(var\(--big,([\d.]+)\)\)/)?.[1]??0);
+ assert.ok(k>=1.6,'la copertina sotto il dito deve ingrandirsi bene');
+ const js=readFileSync(new URL('../theme/site.js',import.meta.url),'utf8');
+ assert.ok(js.includes("import {startWheel} from './wheel.js'")&&/startWheel\(/.test(js));
 });

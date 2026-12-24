@@ -3,7 +3,7 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='26';
+const v='27';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
 export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects',pick:'Pick a project'};
@@ -140,7 +140,7 @@ function homeMix(content){
  const first=list[0];
  return shell(content,{title:content.site.name,description:content.home.description,active:'work',cls:'home3',head:pickLook,main:`<div class="mix">
 ${look('spot',`<div class="spots">\n${spot}\n</div>`)}
-${look('ring',`<div class="wheel">${ring}</div><p class="hub"><span class="t">${esc(`${n} ${label(content,n===1?'one':'many')}`)}</span><span class="kind">${esc(label(content,'pick'))}</span></p>`)}
+${look('ring',`<div class="dial"><div class="wheel">${ring}</div></div><p class="hub"><span class="t">${esc(`${n} ${label(content,n===1?'one':'many')}`)}</span><span class="kind">${esc(label(content,'pick'))}</span></p>`)}
 ${look('desk',first?`<div class="monitor"><a class="screen" href="${esc(first.slug)}">${coverMedia(first.cover,first.title,true)}</a><p class="meta"><span class="t">${esc(first.title)}</span><span class="kind">${esc(kind(first))}</span></p></div><div class="bank">${desk}</div>`:'')}
 ${look('flow',`<p class="line">${flow}</p>`)}
 </div>`});
