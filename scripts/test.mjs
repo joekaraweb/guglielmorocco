@@ -341,9 +341,28 @@ test('il testo dell’avviso dice chi, quando, con cosa e da dove',()=>{
  assert.equal(notice('back','Agenzia X',{...info,from:''})['Arrivato da'],'link diretto o app');
  assert.equal(notice('wrong','',info).subject,'Qualcuno ha provato una password sbagliata');
 });
-test('la home è l’elenco dei titoli a sinistra con i lavori a destra, anche su Work e v2',()=>{
+test('la home alterna quattro versioni, ognuna con tutti i lavori; Work è la stessa pagina',()=>{
  const c=fresh(), html=renderPage(c,'home'), list=visible2(c), site=renderSite(c);
- for(const f of ['index.html','work.html','v2.html'])assert.equal(site.get(f),html,f);
+ assert.equal(site.get('index.html'),html);assert.equal(site.get('work.html'),html);
+ const looks=[...html.matchAll(/<section class="look ([a-z]+)" data-look="\1">/g)].map(m=>m[1]);
+ assert.deepEqual(looks,['spot','ring','desk','flow']);
+ for(const look of looks){
+  const part=html.split(`data-look="${look}">`)[1].split('</section>')[0];
+  for(const p of list)assert.ok(part.includes(`href="${p.slug}"`),look+' '+p.slug);
+ }
+ // Ogni visita sceglie la versione dopo quella dell'ultima volta, prima che la pagina compaia.
+ const pick=html.match(/<script>(try\{var L=.*?)<\/script>/)?.[1];assert.ok(pick&&html.indexOf(pick)<html.indexOf('</head>'));
+ const run=stored=>{const store=stored===undefined?{}:{look:String(stored)},doc={documentElement:{dataset:{}}};new Function('localStorage','document','Math',pick)(store,doc,{random:()=>0,floor:Math.floor});return [doc.documentElement.dataset.look,store.look];};
+ assert.deepEqual(run(),['spot','0']);assert.deepEqual(run(0),['ring','1']);assert.deepEqual(run(3),['spot','0']);assert.deepEqual(run('x'),['spot','0']);
+ // Al centro della ruota: quanti lavori e l'invito, che si cambiano dal pannello.
+ assert.ok(html.includes(`${list.length} projects`)&&html.includes('Pick a project'));
+ c.site.labels={many:'works',pick:'Choose'};const own=renderPage(c,'home');assert.ok(own.includes(`${list.length} works`)&&own.includes('>Choose<'));
+ assert.match(html,/<a href="\.\/" aria-current="page">/);
+ assert.ok(!html.includes('class="statement"'));
+});
+test('la v2 resta l’elenco dei titoli a sinistra con i lavori a destra; la v1 la parete',()=>{
+ const c=fresh(), html=renderPage(c,'v2'), list=visible2(c), site=renderSite(c);
+ assert.equal(site.get('v2.html'),html);
  assert.match(site.get('v1.html'),/<div class="wall">/);
  assert.match(html,/<div class="split">/);
  const titles=[...html.matchAll(/<a href="#w-([^"]+)"[^>]*><span>([^<]*)<\/span>/g)];
@@ -370,8 +389,10 @@ test('chi entra dalla v2 resta nella v2: nome e Work riportano lì',()=>{
 test('in home il tipo di lavoro può avere un nome suo, senza cambiare la frase',()=>{
  const c=fresh(), w=c.home.words.find(w=>w.id==='motion-designer'), p=c.projects.find(p=>p.tags?.includes('motion-designer')&&!p.tags.some(t=>t!=='motion-designer'));
  w.label='Motion Design';
+ assert.ok(renderPage(c,'v2').includes(`<a href="#w-${p.slug}"><span>${p.title}</span><span class="kind">Motion Design</span>`));
  const html=renderPage(c,'home');
- assert.ok(html.includes(`<a href="#w-${p.slug}"><span>${p.title}</span><span class="kind">Motion Design</span>`));
+ assert.ok(html.includes(`<span class="cap"><span>${p.title}</span><span class="kind">Motion Design</span>`));
+ assert.ok(html.includes(`data-t="${p.title}" data-k="Motion Design"`));
  assert.ok(renderPage(c,'v1').includes(`>${w.text}</a>`));
 });
 test('il link personale di Guglielmo riconosce i suoi dispositivi, nei file c’è solo la sua impronta',async()=>{

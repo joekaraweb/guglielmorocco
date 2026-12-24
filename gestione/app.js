@@ -482,7 +482,7 @@ function morePane(){
   h('h2',{},'Bordi delle immagini'),
   h('label',{class:'range'},h('span',{},'Smussatura'),h('input',{type:'range',min:'0',max:'60',step:'1',value:String(S.content.site.radius??0),oninput:e=>{e.target.nextSibling.textContent=e.target.value+' px';edit(c=>{c.site.radius=+e.target.value;},'radius');}}),h('output',{},(S.content.site.radius??0)+' px')),
   h('h2',{},'Menu e piccole scritte'),
-  Object.entries({name:'Il tuo nome, in alto a sinistra',work:'Menu: lavori',about:'Menu: about',contact:'Menu: contatti',next:'In fondo a ogni progetto',all:'Pulsante per rivedere tutti i lavori',one:'Conteggio, un solo lavoro',many:'Conteggio, più lavori'}).map(([k,title])=>
+  Object.entries({name:'Il tuo nome, in alto a sinistra',work:'Menu: lavori',about:'Menu: about',contact:'Menu: contatti',next:'In fondo a ogni progetto',all:'Pulsante per rivedere tutti i lavori',one:'Conteggio, un solo lavoro',many:'Conteggio, più lavori (anche al centro della ruota in home)',pick:'Al centro della ruota in home, sotto il conteggio'}).map(([k,title])=>
    field(title,S.content.site.labels?.[k]??labels[k],v=>{const l=S.content.site.labels??={};if(v.trim())l[k]=v;else delete l[k];},{name:'label-'+k,placeholder:labels[k]})),
   ...passwordPart(),
   h('h2',{},'Versioni precedenti'),history,

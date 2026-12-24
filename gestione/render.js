@@ -3,10 +3,10 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='23';
+const v='24';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
-export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects'};
+export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects',pick:'Pick a project'};
 export const label=(content,k)=>content.site.labels?.[k]??labels[k];
 export const formParts={note:'The contact form is temporarily unavailable.',hello:'Hi Guglielmo, my name is',name:'your name',reach:'and you can reach me at',email:'your email',about:'I’d like to talk about',message:'a project, an idea, a collaboration…',submit:'Submit',sent:'Thank you. Your message has been sent.',error:'Your message was not sent. Please try again.'};
 // Codice pubblico di Web3Forms: dice solo a chi recapitare i messaggi, non è una password.
@@ -55,7 +55,7 @@ function coverMedia(c,alt,lazy){
  return `<img class="media" src="${esc(c.src)}" alt="${esc(alt)}"${lazy?' loading="lazy" decoding="async"':''}>`;
 }
 
-function shell(content,{title,description,active,cls,main,start='./'}){
+function shell(content,{title,description,active,cls,main,start='./',head=''}){
  const a=(href,id)=>`<a href="${href}"${active===id?' aria-current="page"':''}>${esc(label(content,id))}</a>`;
  const radius=Math.min(80,Math.max(0,Number(content.site.radius)||0));
  return `<!doctype html>
@@ -72,7 +72,7 @@ ${description?`<meta property="og:description" content="${esc(description)}">\n`
 <title>${esc(title)}</title>
 ${gateOn(content)?`<meta name="robots" content="noindex, nofollow">
 <script data-gate>try{if(!${JSON.stringify(gateKeys(content).map(k=>k.hash))}.includes(localStorage.gate))throw 0}catch(e){document.documentElement.classList.add('locked')}</script>
-`:''}<script type="module" src="theme/site.js?v=${v}"></script>
+`:''}${head}<script type="module" src="theme/site.js?v=${v}"></script>
 </head>
 <body class="${cls}" style="--r0:${radius}px">
 ${gateOn(content)?gate(content):''}<a class="skip" href="#main">Skip to content</a>
@@ -108,9 +108,10 @@ ${list.map((p,i)=>`<a class="tile" href="${esc(p.slug)}" id="p-${esc(p.slug)}" d
 }
 
 // Home: titoli fermi a sinistra, lavori che scorrono a destra (era la v2, scelta da Guglielmo il 23 dicembre 2026).
+// Il tipo di lavoro accanto al titolo: il nome scelto nel pannello per la parola della frase.
+const kindOf=content=>{const words=content.home.words??[];return p=>{const w=words.find(w=>w.text&&(p.tags??[]).includes(w.id));return w?(w.label||w.text):'';};};
 function home2(content){
- const list=visible(content), words=content.home.words??[];
- const kind=p=>{const w=words.find(w=>w.text&&(p.tags??[]).includes(w.id));return w?(w.label||w.text):'';};
+ const list=visible(content), kind=kindOf(content);
  const titles=list.map(p=>`<li><a href="#w-${esc(p.slug)}"><span>${esc(p.title)}</span><span class="kind">${esc(kind(p))}</span></a></li>`).join('');
  const works=list.map((p,i)=>`<a class="work" id="w-${esc(p.slug)}" href="${esc(p.slug)}" style="--ar:${ratio(p.cover).toFixed(4)}">${coverMedia(p.cover,p.title,i>1)}<span class="title">${esc(p.title)}</span></a>`).join('\n');
  return shell(content,{title:content.site.name,description:content.home.description,active:'work',cls:'home2',main:`<div class="split">
@@ -118,6 +119,30 @@ function home2(content){
 <div class="works">
 ${works}
 </div>
+</div>`});
+}
+
+// Home a rotazione (scelta da Guglielmo il 24 dicembre 2026): a ogni visita compare la versione dopo quella dell'ultima volta.
+// spot: tutto spento, si accende il lavoro sotto il mouse. ring: copertine in cerchio. desk: schermo grande e provini. flow: titoli in riga.
+export const looks=['spot','ring','desk','flow'];
+const pickLook=`<script>try{var L=${JSON.stringify(looks)},s=+localStorage.look,i=s>=0&&s<L.length?(s+1)%L.length:Math.floor(Math.random()*L.length);localStorage.look=String(i);document.documentElement.dataset.look=L[i]}catch(e){}</script>\n`;
+const still=c=>c?.type==='video'?c.poster:c?.src;
+function homeMix(content){
+ const list=visible(content), kind=kindOf(content), n=list.length;
+ const img=p=>still(p.cover)?`<img class="media" src="${esc(still(p.cover))}" alt="" loading="lazy" decoding="async">`:'<span class="media"></span>';
+ const vid=p=>p.cover?.type==='video'?` data-v="${esc(p.cover.src)}"`:'';
+ const info=p=>` data-t="${esc(p.title)}" data-k="${esc(kind(p))}"`;
+ const look=(id,inner)=>`<section class="look ${id}" data-look="${id}">${inner}</section>`;
+ const spot=list.map(p=>`<a href="${esc(p.slug)}" style="--ar:${ratio(p.cover).toFixed(4)}">${coverMedia(p.cover,p.title,true)}<span class="cap"><span>${esc(p.title)}</span><span class="kind">${esc(kind(p))}</span></span></a>`).join('\n');
+ const ring=list.map((p,i)=>`<a href="${esc(p.slug)}" style="--a:${(i*360/Math.max(n,1)).toFixed(3)}deg"${info(p)} aria-label="${esc(p.title)}">${img(p)}</a>`).join('');
+ const desk=list.map((p,i)=>`<a href="${esc(p.slug)}"${info(p)}${vid(p)}${i?'':' class="on"'} aria-label="${esc(p.title)}">${img(p)}</a>`).join('');
+ const flow=list.map(p=>`<a href="${esc(p.slug)}"${vid(p)}><span class="t">${esc(p.title)}</span><span class="pill" style="--ar:${Math.min(1.8,Math.max(.7,ratio(p.cover))).toFixed(3)}">${img(p)}</span></a>`).join(' ');
+ const first=list[0];
+ return shell(content,{title:content.site.name,description:content.home.description,active:'work',cls:'home3',head:pickLook,main:`<div class="mix">
+${look('spot',`<div class="spots">\n${spot}\n</div>`)}
+${look('ring',`<div class="wheel">${ring}</div><p class="hub"><span class="t">${esc(`${n} ${label(content,n===1?'one':'many')}`)}</span><span class="kind">${esc(label(content,'pick'))}</span></p>`)}
+${look('desk',first?`<div class="monitor"><a class="screen" href="${esc(first.slug)}">${coverMedia(first.cover,first.title,true)}</a><p class="meta"><span class="t">${esc(first.title)}</span><span class="kind">${esc(kind(first))}</span></p></div><div class="bank">${desk}</div>`:'')}
+${look('flow',`<p class="line">${flow}</p>`)}
 </div>`});
 }
 
@@ -194,15 +219,16 @@ function contact(content,{hints}={}){
 
 // "hints": suggerimenti al posto dei testi vuoti, usati solo dall'anteprima del pannello.
 export function renderPage(content,id,options){
- if(id==='home'||id==='v2')return home2(content);
+ if(id==='home')return homeMix(content);
+ if(id==='v2')return home2(content);
  if(id==='v1')return home(content);
  if(id==='about')return about(content);
  if(id==='contact')return contact(content,options);
  return projectPage(content,content.projects.find(p=>p.slug===id),options);
 }
 export function renderSite(content){
- const first=home2(content), files=new Map([['index.html',first],['work.html',first],['v2.html',first],['about.html',about(content)],['contact.html',contact(content)]]);
- // La vecchia home a griglia resta su /v1.
+ const first=homeMix(content), files=new Map([['index.html',first],['work.html',first],['v2.html',home2(content)],['about.html',about(content)],['contact.html',contact(content)]]);
+ // L'elenco dei titoli resta su /v2, la vecchia home a griglia su /v1.
  files.set('v1.html',home(content));
  for(const p of visible(content))files.set(p.slug+'.html',projectPage(content,p));
  return files;

@@ -32,6 +32,27 @@ if(titles.length){
  mark($('.works>.work')?.id);
 }
 
+// Home a rotazione: la ruota mostra il titolo, lo schermo grande e i titoli in riga fanno partire il filmato sotto il mouse.
+const mix=$('.mix');
+if(mix){
+ const film=(src,poster)=>{const v=document.createElement('video');Object.assign(v,{className:'media',muted:true,loop:true,playsInline:true,poster,src});if(!calm)v.play().catch(()=>{});return v;};
+ const hub=$('.hub',mix);
+ $$('.wheel a',mix).forEach(a=>a.addEventListener('pointerenter',()=>{$('.t',hub).textContent=a.dataset.t;$('.kind',hub).textContent=a.dataset.k;}));
+ const screen=$('.screen',mix), bank=$$('.bank a',mix);
+ bank.forEach(a=>a.addEventListener('pointerenter',e=>{
+  if(e.pointerType!=='mouse'||a.classList.contains('on'))return;
+  const img=$('img',a);screen.href=a.getAttribute('href');
+  screen.replaceChildren(a.dataset.v?film(a.dataset.v,img?.src??''):img?img.cloneNode():document.createElement('span'));
+  $('.monitor .t',mix).textContent=a.dataset.t;$('.monitor .kind',mix).textContent=a.dataset.k;
+  bank.forEach(b=>b.classList.toggle('on',b===a));
+ }));
+ $$('.line a[data-v]',mix).forEach(a=>{
+  const pill=$('.pill',a), img=$('img',pill);
+  a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&img)pill.replaceChildren(film(a.dataset.v,img.src));});
+  a.addEventListener('pointerleave',()=>{if(img)pill.replaceChildren(img);});
+ });
+}
+
 // Filtri: le parole della frase in home.
 const wall=$('.home .wall');
 if(wall){
