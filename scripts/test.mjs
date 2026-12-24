@@ -407,3 +407,12 @@ test('il link personale di Guglielmo riconosce i suoi dispositivi, nei file c’
  assert.ok(html.includes(`data-me="${me}"`));assert.ok(!html.includes(token));
  c.site.gate.me='"><script>x';assert.ok(!renderPage(c,'home').includes('data-me'));
 });
+test('la ruota in home gira sempre, abbastanza veloce da vederla, e si ferma solo sotto il mouse',()=>{
+ const css=readFileSync(new URL('../theme/site.css',import.meta.url),'utf8');
+ const runs=[...css.matchAll(/\.wheel\{[^}]*animation:wheel ([\d.]+)s linear infinite/g)].map(m=>+m[1]);
+ assert.ok(runs.length&&runs.every(s=>s<=60),'giro troppo lento: '+runs);
+ assert.ok(!/\.wheel\{[^}]*animation:none/.test(css),'la ruota non deve mai restare ferma');
+ const pauses=css.match(/[^{}]*\{animation-play-state:paused\}/g)??[];
+ assert.equal(pauses.length,1);
+ assert.ok(css.includes('@media (hover:hover){'+pauses[0].trim()+'}')&&pauses[0].includes('.look.ring:hover'),'sul telefono il tocco non deve fermarla');
+});
