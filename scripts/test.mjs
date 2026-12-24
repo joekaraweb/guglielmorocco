@@ -410,7 +410,10 @@ test('il link personale di Guglielmo riconosce i suoi dispositivi, nei file c’
 test('la ruota in home gira sempre, abbastanza veloce da vederla, e si ferma solo sotto il mouse',()=>{
  const css=readFileSync(new URL('../theme/site.css',import.meta.url),'utf8');
  const runs=[...css.matchAll(/\.wheel\{[^}]*animation:wheel ([\d.]+)s linear infinite/g)].map(m=>+m[1]);
- assert.ok(runs.length&&runs.every(s=>s<=60),'giro troppo lento: '+runs);
+ assert.ok(runs.length&&runs.every(s=>s<=45),'giro troppo lento: '+runs);
+ // Safari su iPhone può non animare un elemento senza misura: la ruota deve avere larghezza e altezza vere.
+ const wheel=css.match(/\.wheel\{([^}]*)\}/)[1];
+ assert.ok(!/width:0|height:0/.test(wheel)&&/width:var\(--d\)/.test(wheel)&&/height:var\(--d\)/.test(wheel),'la ruota deve avere una misura vera');
  assert.ok(!/\.wheel\{[^}]*animation:none/.test(css),'la ruota non deve mai restare ferma');
  const pauses=css.match(/[^{}]*\{animation-play-state:paused\}/g)??[];
  assert.equal(pauses.length,1);
