@@ -174,9 +174,9 @@
    "blocks": [
     {
      "type": "video",
-     "src": "media/unum-but-not-today-FfJk4KyHaad.mp4",
-     "w": 576,
-     "h": 864
+     "src": "media/unum-but-not-today-hd.mp4",
+     "w": 1080,
+     "h": 1620
     },
     {
      "type": "image",
