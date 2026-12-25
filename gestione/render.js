@@ -3,7 +3,7 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='27';
+const v='29';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
 export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects',pick:'Pick a project'};
@@ -48,11 +48,20 @@ function caption(b){
  const u=safeLink(b.captionLink), text=lines(b.caption);
  return `<figcaption${cls?` class="${cls}"`:''}>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${text}</a>`:text}</figcaption>`;
 }
+// Versioni leggere (scripts/leggere.py): media/t copertina piccola, media/m media, media/s video da telefono, media/p fotogramma.
+// Il nome viene dall'originale: se dal pannello si cambia l'immagine, la versione vecchia non combacia più e si usa l'originale.
+export const stem=s=>String(s??'').split('/').pop().replace(/\.[^.]+$/,'');
+export const variant=(dir,src,ext)=>`media/${dir}/${stem(src)}.${ext}`;
+const fit=(v,dir,src,ext)=>v&&src&&v===variant(dir,src,ext)?v:'';
+const still=c=>c?.type==='video'?c.poster:c?.src;
+const thumb=c=>fit(c?.thumb,'t',still(c),'webp')||still(c);
 // L'immagine di un progetto in home: foto intera, oppure filmato muto che gira da solo.
-function coverMedia(c,alt,lazy){
+function coverMedia(c,alt,lazy,sizes=''){
  if(!c)return '<span class="media"></span>';
- if(c.type==='video')return `<video class="media" muted loop playsinline preload="none"${c.poster?` poster="${esc(c.poster)}"`:''} data-src="${esc(c.src)}" aria-label="${esc(alt)}"></video>`;
- return `<img class="media" src="${esc(c.src)}" alt="${esc(alt)}"${lazy?' loading="lazy" decoding="async"':''}>`;
+ const mid=fit(c.mid,'m',still(c),'webp');
+ if(c.type==='video'){const sm=fit(c.sm,'s',c.src,'mp4'), poster=mid||c.poster;return `<video class="media" muted loop playsinline preload="none"${poster?` data-poster="${esc(poster)}"`:''} data-src="${esc(c.src)}"${sm?` data-sm="${esc(sm)}"`:''} aria-label="${esc(alt)}"></video>`;}
+ const set=mid&&sizes&&c.w>720?` srcset="${esc(mid)} 720w, ${esc(c.src)} ${c.w}w" sizes="${sizes}"`:'';
+ return `<img class="media" src="${esc(c.src)}"${set} alt="${esc(alt)}"${lazy?' loading="lazy" decoding="async"':''}>`;
 }
 
 function shell(content,{title,description,active,cls,main,start='./',head=''}){
@@ -126,14 +135,13 @@ ${works}
 // spot: tutto spento, si accende il lavoro sotto il mouse. ring: copertine in cerchio. desk: schermo grande e provini. flow: titoli in riga.
 export const looks=['spot','ring','desk','flow'];
 const pickLook=`<script>try{var L=${JSON.stringify(looks)},s=+localStorage.look,i=s>=0&&s<L.length?(s+1)%L.length:Math.floor(Math.random()*L.length);localStorage.look=String(i);document.documentElement.dataset.look=L[i]}catch(e){}</script>\n`;
-const still=c=>c?.type==='video'?c.poster:c?.src;
 function homeMix(content){
  const list=visible(content), kind=kindOf(content), n=list.length;
- const img=p=>still(p.cover)?`<img class="media" src="${esc(still(p.cover))}" alt="" loading="lazy" decoding="async">`:'<span class="media"></span>';
+ const img=p=>still(p.cover)?`<img class="media" src="${esc(thumb(p.cover))}" alt="" loading="lazy" decoding="async">`:'<span class="media"></span>';
  const vid=p=>p.cover?.type==='video'?` data-v="${esc(p.cover.src)}"`:'';
  const info=p=>` data-t="${esc(p.title)}" data-k="${esc(kind(p))}"`;
  const look=(id,inner)=>`<section class="look ${id}" data-look="${id}">${inner}</section>`;
- const spot=list.map(p=>`<a href="${esc(p.slug)}" style="--ar:${ratio(p.cover).toFixed(4)}">${coverMedia(p.cover,p.title,true)}<span class="cap"><span>${esc(p.title)}</span><span class="kind">${esc(kind(p))}</span></span></a>`).join('\n');
+ const spot=list.map(p=>`<a href="${esc(p.slug)}" style="--ar:${ratio(p.cover).toFixed(4)}">${coverMedia(p.cover,p.title,true,'(max-width:700px) 50vw, 34vw')}<span class="cap"><span>${esc(p.title)}</span><span class="kind">${esc(kind(p))}</span></span></a>`).join('\n');
  const ring=list.map((p,i)=>`<a href="${esc(p.slug)}" style="--a:${(i*360/Math.max(n,1)).toFixed(3)}deg"${info(p)} aria-label="${esc(p.title)}">${img(p)}</a>`).join('');
  const desk=list.map((p,i)=>`<a href="${esc(p.slug)}"${info(p)}${vid(p)}${i?'':' class="on"'} aria-label="${esc(p.title)}">${img(p)}</a>`).join('');
  const flow=list.map(p=>`<a href="${esc(p.slug)}"${vid(p)}><span class="t">${esc(p.title)}</span><span class="pill" style="--ar:${Math.min(1.8,Math.max(.7,ratio(p.cover))).toFixed(3)}">${img(p)}</span></a>`).join(' ');
@@ -148,7 +156,7 @@ ${look('flow',`<p class="line">${flow}</p>`)}
 
 function figure(b,i,style,{alt,first,lazy}){
  const el=b.type==='video'
-  ?`<video class="media" controls ${first?'autoplay muted loop ':''}playsinline preload="metadata" src="${esc(b.src)}" aria-label="${esc(alt)}"></video>`
+  ?`<video class="media" controls ${first?'autoplay muted loop ':''}playsinline preload="metadata"${fit(b.poster,'p',b.src,'webp')?` poster="${esc(b.poster)}"`:''} src="${esc(b.src)}" aria-label="${esc(alt)}"></video>`
   :`<img class="media" src="${esc(b.src)}" alt="${esc(b.caption||alt)}"${lazy?' loading="lazy" decoding="async"':''}>`;
  return `<figure class="tile" data-b="${i}" style="${style}">${el}${caption(b)}</figure>`;
 }

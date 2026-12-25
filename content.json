@@ -8,7 +8,7 @@
    "salt": "52172b056f143ed0c98680973222208c",
    "hash": "7e0b25f9eab1769e7bdf544b65927c75acfd2933ead2f57d5e1c360967242f6b",
    "notify": true,
-    "me": "b15aec00470dfaad6026531aa9450b18f8326fbbe50f880b47b72298bb3a5e4c"
+   "me": "b15aec00470dfaad6026531aa9450b18f8326fbbe50f880b47b72298bb3a5e4c"
   }
  },
  "home": {
@@ -166,7 +166,10 @@
     "src": "media/cover-hd-unum.mp4",
     "poster": "media/cover-hd-unum.jpg",
     "w": 1080,
-    "h": 1620
+    "h": 1620,
+    "thumb": "media/t/cover-hd-unum.webp",
+    "mid": "media/m/cover-hd-unum.webp",
+    "sm": "media/s/cover-hd-unum.mp4"
    },
    "tags": [
     "motion-designer"
@@ -176,7 +179,8 @@
      "type": "video",
      "src": "media/unum-but-not-today-hd.mp4",
      "w": 1080,
-     "h": 1620
+     "h": 1620,
+     "poster": "media/p/unum-but-not-today-hd.webp"
     },
     {
      "type": "image",
@@ -245,7 +249,10 @@
     "src": "media/cover-hd-uy.mp4",
     "poster": "media/cover-hd-uy.jpg",
     "w": 1600,
-    "h": 900
+    "h": 900,
+    "thumb": "media/t/cover-hd-uy.webp",
+    "mid": "media/m/cover-hd-uy.webp",
+    "sm": "media/s/cover-hd-uy.mp4"
    },
    "tags": [
     "motion-designer"
@@ -256,7 +263,8 @@
      "src": "media/uy-9k-ZiMytGnU.mp4",
      "w": 1920,
      "h": 1080,
-     "wide": true
+     "wide": true,
+     "poster": "media/p/uy-9k-ZiMytGnU.webp"
     },
     {
      "type": "image",
@@ -289,7 +297,10 @@
     "src": "media/cover-tnf.mp4",
     "poster": "media/cover-tnf.jpg",
     "w": 1280,
-    "h": 720
+    "h": 720,
+    "thumb": "media/t/cover-tnf.webp",
+    "mid": "media/m/cover-tnf.webp",
+    "sm": "media/s/cover-tnf.mp4"
    },
    "tags": [
     "branded-environments"
@@ -398,7 +409,10 @@
     "src": "media/loop-evernote.mp4",
     "poster": "media/loop-evernote.jpg",
     "w": 1024,
-    "h": 576
+    "h": 576,
+    "thumb": "media/t/loop-evernote.webp",
+    "mid": "media/m/loop-evernote.webp",
+    "sm": "media/s/loop-evernote.mp4"
    },
    "tags": [
     "motion-designer"
@@ -409,7 +423,8 @@
      "src": "media/evernote-K6AWPx2SwB_.mp4",
      "w": 1920,
      "h": 1080,
-     "wide": true
+     "wide": true,
+     "poster": "media/p/evernote-K6AWPx2SwB_.webp"
     },
     {
      "type": "image",
@@ -454,7 +469,10 @@
     "src": "media/cover-hd-villa.mp4",
     "poster": "media/cover-hd-villa.jpg",
     "w": 1764,
-    "h": 972
+    "h": 972,
+    "thumb": "media/t/cover-hd-villa.webp",
+    "mid": "media/m/cover-hd-villa.webp",
+    "sm": "media/s/cover-hd-villa.mp4"
    },
    "wide": true,
    "tags": [
@@ -466,7 +484,8 @@
      "src": "media/villa-3YSHbWU7_H9.mp4",
      "w": 864,
      "h": 476,
-     "wide": true
+     "wide": true,
+     "poster": "media/p/villa-3YSHbWU7_H9.webp"
     },
     {
      "type": "image",
@@ -558,7 +577,9 @@
     "type": "image",
     "src": "media/9203c54d-f2f3-4659-a310-6d99f37af1f8.webp",
     "w": 1272,
-    "h": 1800
+    "h": 1800,
+    "thumb": "media/t/9203c54d-f2f3-4659-a310-6d99f37af1f8.webp",
+    "mid": "media/m/9203c54d-f2f3-4659-a310-6d99f37af1f8.webp"
    },
    "tags": [],
    "blocks": [
@@ -598,7 +619,9 @@
     "type": "image",
     "src": "media/19ceec0a-bb62-4d03-9fdd-6ba12293787c.webp",
     "w": 1122,
-    "h": 1402
+    "h": 1402,
+    "thumb": "media/t/19ceec0a-bb62-4d03-9fdd-6ba12293787c.webp",
+    "mid": "media/m/19ceec0a-bb62-4d03-9fdd-6ba12293787c.webp"
    },
    "tags": [],
    "blocks": [
@@ -663,7 +686,10 @@
     "src": "media/cover-hd-perfume-01.mp4",
     "poster": "media/cover-hd-perfume-01.jpg",
     "w": 864,
-    "h": 1536
+    "h": 1536,
+    "thumb": "media/t/cover-hd-perfume-01.webp",
+    "mid": "media/m/cover-hd-perfume-01.webp",
+    "sm": "media/s/cover-hd-perfume-01.mp4"
    },
    "tags": [
     "motion-designer"
@@ -703,7 +729,8 @@
      "type": "video",
      "src": "media/perfume-01-QEiLx3eZM7J.mp4",
      "w": 1080,
-     "h": 1920
+     "h": 1920,
+     "poster": "media/p/perfume-01-QEiLx3eZM7J.webp"
     }
    ]
   },
@@ -718,7 +745,9 @@
     "src": "media/cover-msgm.mp4",
     "poster": "media/cover-msgm.jpg",
     "w": 720,
-    "h": 1280
+    "h": 1280,
+    "thumb": "media/t/cover-msgm.webp",
+    "sm": "media/s/cover-msgm.mp4"
    },
    "tags": [
     "branded-environments"
@@ -773,7 +802,10 @@
     "src": "media/cover-living-alberione.mp4",
     "poster": "media/cover-living-alberione.jpg",
     "w": 1280,
-    "h": 720
+    "h": 720,
+    "thumb": "media/t/cover-living-alberione.webp",
+    "mid": "media/m/cover-living-alberione.webp",
+    "sm": "media/s/cover-living-alberione.mp4"
    },
    "tags": [
     "architecture"
@@ -869,7 +901,9 @@
     "type": "image",
     "src": "media/9dee1d8e-66a5-41fc-ac8a-e2067f1fa642.webp",
     "w": 1800,
-    "h": 1036
+    "h": 1036,
+    "thumb": "media/t/9dee1d8e-66a5-41fc-ac8a-e2067f1fa642.webp",
+    "mid": "media/m/9dee1d8e-66a5-41fc-ac8a-e2067f1fa642.webp"
    },
    "tags": [
     "architecture"
@@ -924,7 +958,10 @@
     "src": "media/cover-hd-1.mp4",
     "poster": "media/cover-hd-1.jpg",
     "w": 1920,
-    "h": 874
+    "h": 874,
+    "thumb": "media/t/cover-hd-1.webp",
+    "mid": "media/m/cover-hd-1.webp",
+    "sm": "media/s/cover-hd-1.mp4"
    },
    "wide": true,
    "tags": [
@@ -937,7 +974,8 @@
      "src": "media/1-TcZFsLPrLc6.mp4",
      "w": 1024,
      "h": 466,
-     "wide": true
+     "wide": true,
+     "poster": "media/p/1-TcZFsLPrLc6.webp"
     }
    ]
   },
@@ -951,7 +989,9 @@
     "type": "image",
     "src": "media/fbc0e56d-8fc4-4860-a592-7010914d2cdd.webp",
     "w": 1800,
-    "h": 1125
+    "h": 1125,
+    "thumb": "media/t/fbc0e56d-8fc4-4860-a592-7010914d2cdd.webp",
+    "mid": "media/m/fbc0e56d-8fc4-4860-a592-7010914d2cdd.webp"
    },
    "tags": [],
    "blocks": [
@@ -1013,7 +1053,9 @@
     "type": "image",
     "src": "media/741cf1ed-1a34-4d0e-911f-279755c58198.webp",
     "w": 1440,
-    "h": 1800
+    "h": 1800,
+    "thumb": "media/t/741cf1ed-1a34-4d0e-911f-279755c58198.webp",
+    "mid": "media/m/741cf1ed-1a34-4d0e-911f-279755c58198.webp"
    },
    "tags": [],
    "blocks": [
@@ -1053,7 +1095,9 @@
     "type": "image",
     "src": "media/f044ab94-20e8-4d4d-ac63-fded07afa2f6.webp",
     "w": 1672,
-    "h": 941
+    "h": 941,
+    "thumb": "media/t/f044ab94-20e8-4d4d-ac63-fded07afa2f6.webp",
+    "mid": "media/m/f044ab94-20e8-4d4d-ac63-fded07afa2f6.webp"
    },
    "wide": true,
    "tags": [
@@ -1109,7 +1153,10 @@
     "src": "media/cover-hd-blugirl.mp4",
     "poster": "media/cover-hd-blugirl.jpg",
     "w": 1280,
-    "h": 1280
+    "h": 1280,
+    "thumb": "media/t/cover-hd-blugirl.webp",
+    "mid": "media/m/cover-hd-blugirl.webp",
+    "sm": "media/s/cover-hd-blugirl.mp4"
    },
    "tags": [
     "motion-designer"
@@ -1137,7 +1184,8 @@
      "type": "video",
      "src": "media/blugirl-E4dBAIpSJDV.mp4",
      "w": 1080,
-     "h": 1080
+     "h": 1080,
+     "poster": "media/p/blugirl-E4dBAIpSJDV.webp"
     }
    ]
   },
@@ -1151,7 +1199,9 @@
     "type": "image",
     "src": "media/e733db25-9261-4dff-9734-8b66ae20a9e0.webp",
     "w": 1800,
-    "h": 1800
+    "h": 1800,
+    "thumb": "media/t/e733db25-9261-4dff-9734-8b66ae20a9e0.webp",
+    "mid": "media/m/e733db25-9261-4dff-9734-8b66ae20a9e0.webp"
    },
    "tags": [],
    "blocks": [
@@ -1227,7 +1277,9 @@
     "type": "image",
     "src": "media/55154449-c5f6-46ed-8d41-dc10ff6a48f1.webp",
     "w": 1800,
-    "h": 825
+    "h": 825,
+    "thumb": "media/t/55154449-c5f6-46ed-8d41-dc10ff6a48f1.webp",
+    "mid": "media/m/55154449-c5f6-46ed-8d41-dc10ff6a48f1.webp"
    },
    "wide": true,
    "tags": [
@@ -1272,7 +1324,10 @@
     "src": "media/cover-cartier.mp4",
     "poster": "media/cover-cartier.jpg",
     "w": 1280,
-    "h": 720
+    "h": 720,
+    "thumb": "media/t/cover-cartier.webp",
+    "mid": "media/m/cover-cartier.webp",
+    "sm": "media/s/cover-cartier.mp4"
    },
    "tags": [
     "branded-environments",
@@ -1298,7 +1353,8 @@
     "src": "media/loop-16a4b914fc9e3c.mp4",
     "poster": "media/loop-16a4b914fc9e3c.jpg",
     "w": 576,
-    "h": 720
+    "h": 720,
+    "thumb": "media/t/loop-16a4b914fc9e3c.webp"
    },
    "tags": [
     "motion-designer"
@@ -1308,7 +1364,8 @@
      "type": "video",
      "src": "media/16a4b914fc9e3c-U8tqmk9KAu4.mp4",
      "w": 1080,
-     "h": 1350
+     "h": 1350,
+     "poster": "media/p/16a4b914fc9e3c-U8tqmk9KAu4.webp"
     }
    ]
   },
@@ -1322,7 +1379,9 @@
     "type": "image",
     "src": "media/4eee7356-c495-4ed1-a71d-ded9fe4c22fe.webp",
     "w": 1672,
-    "h": 941
+    "h": 941,
+    "thumb": "media/t/4eee7356-c495-4ed1-a71d-ded9fe4c22fe.webp",
+    "mid": "media/m/4eee7356-c495-4ed1-a71d-ded9fe4c22fe.webp"
    },
    "tags": [
     "branded-environments",
@@ -1371,7 +1430,9 @@
     "type": "image",
     "src": "media/a1681a6f-7459-4bdb-8eea-cb0e4f862f1d.webp",
     "w": 1672,
-    "h": 941
+    "h": 941,
+    "thumb": "media/t/a1681a6f-7459-4bdb-8eea-cb0e4f862f1d.webp",
+    "mid": "media/m/a1681a6f-7459-4bdb-8eea-cb0e4f862f1d.webp"
    },
    "tags": [
     "live-experiences",
@@ -1420,7 +1481,9 @@
     "type": "image",
     "src": "media/d7188944-2c90-40b0-a47d-b01b5bd17bf7.webp",
     "w": 1672,
-    "h": 941
+    "h": 941,
+    "thumb": "media/t/d7188944-2c90-40b0-a47d-b01b5bd17bf7.webp",
+    "mid": "media/m/d7188944-2c90-40b0-a47d-b01b5bd17bf7.webp"
    },
    "tags": [
     "live-experiences"
@@ -1469,7 +1532,10 @@
     "src": "media/cover-hd-po.mp4",
     "poster": "media/cover-hd-po.jpg",
     "w": 864,
-    "h": 1536
+    "h": 1536,
+    "thumb": "media/t/cover-hd-po.webp",
+    "mid": "media/m/cover-hd-po.webp",
+    "sm": "media/s/cover-hd-po.mp4"
    },
    "tags": [
     "motion-designer"
@@ -1479,7 +1545,8 @@
      "type": "video",
      "src": "media/po-Ud8K2Rg25hL.mp4",
      "w": 1080,
-     "h": 1920
+     "h": 1920,
+     "poster": "media/p/po-Ud8K2Rg25hL.webp"
     }
    ]
   },
@@ -1494,7 +1561,8 @@
     "src": "media/loop-k-1.mp4",
     "poster": "media/loop-k-1.jpg",
     "w": 576,
-    "h": 768
+    "h": 768,
+    "thumb": "media/t/loop-k-1.webp"
    },
    "tags": [
     "motion-designer"
@@ -1504,7 +1572,8 @@
      "type": "video",
      "src": "media/k-1-Hqmg28DYyd6.mp4",
      "w": 1080,
-     "h": 1440
+     "h": 1440,
+     "poster": "media/p/k-1-Hqmg28DYyd6.webp"
     }
    ]
   },
@@ -1519,7 +1588,10 @@
     "src": "media/cover-hd-inferno.mp4",
     "poster": "media/cover-hd-inferno.jpg",
     "w": 1908,
-    "h": 792
+    "h": 792,
+    "thumb": "media/t/cover-hd-inferno.webp",
+    "mid": "media/m/cover-hd-inferno.webp",
+    "sm": "media/s/cover-hd-inferno.mp4"
    },
    "wide": true,
    "tags": [
@@ -1531,7 +1603,8 @@
      "src": "media/inferno-8Fw3RI_Dyth.mp4",
      "w": 1022,
      "h": 422,
-     "wide": true
+     "wide": true,
+     "poster": "media/p/inferno-8Fw3RI_Dyth.webp"
     }
    ]
   },
@@ -1545,7 +1618,9 @@
     "type": "image",
     "src": "media/339511d0-a2bd-4fe1-b00d-fdd1b20c7a8f.webp",
     "w": 1254,
-    "h": 1254
+    "h": 1254,
+    "thumb": "media/t/339511d0-a2bd-4fe1-b00d-fdd1b20c7a8f.webp",
+    "mid": "media/m/339511d0-a2bd-4fe1-b00d-fdd1b20c7a8f.webp"
    },
    "tags": [
     "motion-designer",
@@ -1604,7 +1679,8 @@
      "type": "video",
      "src": "media/eni-commercials-KoyucergL77.mp4",
      "w": 1080,
-     "h": 1080
+     "h": 1080,
+     "poster": "media/p/eni-commercials-KoyucergL77.webp"
     }
    ]
   },
@@ -1619,7 +1695,10 @@
     "src": "media/cover-hd-v.mp4",
     "poster": "media/cover-hd-v.jpg",
     "w": 1600,
-    "h": 900
+    "h": 900,
+    "thumb": "media/t/cover-hd-v.webp",
+    "mid": "media/m/cover-hd-v.webp",
+    "sm": "media/s/cover-hd-v.mp4"
    },
    "tags": [
     "motion-designer"
@@ -1630,14 +1709,16 @@
      "src": "media/v-HYzgx-f4vUF.mp4",
      "w": 1920,
      "h": 1080,
-     "wide": true
+     "wide": true,
+     "poster": "media/p/v-HYzgx-f4vUF.webp"
     },
     {
      "type": "video",
      "src": "media/v-UdC3TA55A34.mp4",
      "w": 1920,
      "h": 1080,
-     "wide": true
+     "wide": true,
+     "poster": "media/p/v-UdC3TA55A34.webp"
     }
    ]
   }

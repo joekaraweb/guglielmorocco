@@ -6,6 +6,7 @@ Sito statico su GitHub Pages. `content.json` è l'unica fonte dei contenuti: le 
 - Il pannello in `gestione/` modifica lo stesso file: fai sempre `git pull` prima di iniziare e non forzare mai un push.
 - `gestione/render.js` genera le pagine, sia nel pannello sia in Node. `gestione/model.js` unisce modifiche contemporanee.
 - Grafica in `theme/`: `site.css`, `site.js`, e `wall.js` che compone la parete (usato anche da `render.js`). Se li cambi, aumenta `v` in `render.js`.
+- Versioni leggere di copertine e video: `node scripts/leggere.mjs` (serve ffmpeg), poi build. Rilancialo quando cambiano copertine o video: senza, il sito usa gli originali.
 - Foto e video in `media/`. I `loop-*.mp4` sono spezzoni muti per la home. Non eliminare i file vecchi: servono alle versioni precedenti.
 - Prove: `node --test scripts/test.mjs`. Prova locale del pannello: `node scripts/prova.mjs`, chiave `prova`.
 - Modulo contatti: usa Web3Forms, si accende quando `contact.form.key` contiene il codice. Il codice è pubblico per natura.

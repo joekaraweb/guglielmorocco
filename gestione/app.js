@@ -142,7 +142,7 @@ function morph(a,b){
  // I filmati della home ricevono l'indirizzo quando si vedono: non va tolto a ogni lettera scritta.
  const film=a.nodeName==='VIDEO'&&a.dataset.src;
  if(film&&film!==b.dataset.src)return a.replaceWith(a.ownerDocument.importNode(b,true));
- for(const {name} of [...a.attributes])if(!b.hasAttribute(name)&&!(film&&name==='src'))a.removeAttribute(name);
+ for(const {name} of [...a.attributes])if(!b.hasAttribute(name)&&!(film&&(name==='src'||name==='poster')))a.removeAttribute(name);
  for(const {name,value} of b.attributes)if(a.getAttribute(name)!==value)a.setAttribute(name,value);
  const from=[...a.childNodes], to=[...b.childNodes];
  to.forEach((n,i)=>{

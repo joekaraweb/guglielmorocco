@@ -2,6 +2,7 @@ import {widths,sizes} from './wall.js';
 import {start} from './contact.js';
 import {startGate} from './gate.js';
 import {startWheel} from './wheel.js';
+import {pickSrc} from './media.js';
 const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Il vecchio indirizzo dell'editor porta al pannello.
@@ -9,9 +10,11 @@ if(new URLSearchParams(location.search).get('edit')==='1')location.replace('gest
 
 // I filmati della parete partono solo quando si vedono.
 const seen=new IntersectionObserver(list=>{for(const {target:v,isIntersecting} of list){
- if(isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}else if(v.src)v.pause();
+ if(isIntersecting){if(!v.src)v.src=pickSrc(v.dataset.src,v.dataset.sm,v.getBoundingClientRect().width,devicePixelRatio);v.play().catch(()=>{});}else if(v.src)v.pause();
 }},{rootMargin:'15% 0px'});
-const watch=()=>{if(calm)return;seen.disconnect();$$('video[data-src]').forEach(v=>seen.observe(v));};
+// Anche le anteprime dei filmati arrivano solo quando stanno per vedersi (le versioni nascoste della home non scaricano niente).
+const near=new IntersectionObserver(list=>{for(const {target:v,isIntersecting} of list)if(isIntersecting){if(!v.poster)v.poster=v.dataset.poster;near.unobserve(v);}},{rootMargin:'100% 0px'});
+const watch=()=>{near.disconnect();$$('video[data-poster]').forEach(v=>near.observe(v));if(calm)return;seen.disconnect();$$('video[data-src]').forEach(v=>seen.observe(v));};
 watch();
 // Il pannello avvisa quando cambia l'anteprima: i filmati nuovi vanno seguiti anche loro.
 document.addEventListener('site:update',watch);

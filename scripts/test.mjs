@@ -449,3 +449,40 @@ test('in home la ruota ha un quadrante da toccare, che non fa scorrere la pagina
  const js=readFileSync(new URL('../theme/site.js',import.meta.url),'utf8');
  assert.ok(js.includes("import {startWheel} from './wheel.js'")&&/startWheel\(/.test(js));
 });
+
+test('home leggera: ruota, regia e titoli usano le copertine piccole, ma solo se sono di quella immagine',async()=>{
+ const {variant}=await import('../gestione/render.js');
+ assert.equal(variant('t','media/cover-hd-uy.jpg','webp'),'media/t/cover-hd-uy.webp');
+ const c=fresh(), vid=c.projects.find(p=>p.cover.type==='video'), pic=c.projects.find(p=>p.cover.type==='image');
+ vid.cover.thumb=variant('t',vid.cover.poster,'webp');pic.cover.thumb=variant('t',pic.cover.src,'webp');
+ const html=renderPage(c,'home'), ring=html.split('class="wheel"')[1].split('</div>')[0], bank=html.split('class="bank"')[1].split('</div>')[0], line=html.split('class="line"')[1].split('</p>')[0];
+ for(const part of [ring,bank,line]){assert.ok(part.includes(vid.cover.thumb)&&part.includes(pic.cover.thumb),'manca la copertina piccola');assert.ok(!part.includes(`src="${vid.cover.poster}"`));}
+ // Copertina cambiata dal pannello: la piccola vecchia non vale più, si usa l'originale.
+ pic.cover.src='media/nuova.webp';
+ const again=renderPage(c,'home');
+ assert.ok(!again.includes(pic.cover.thumb)&&again.includes('src="media/nuova.webp"'));
+});
+test('i video delle copertine hanno la versione da telefono e un\'anteprima leggera; i video dei progetti un fotogramma',async()=>{
+ const {variant}=await import('../gestione/render.js');
+ const c=fresh(), p=c.projects.find(p=>p.cover.type==='video');
+ p.cover.sm=variant('s',p.cover.src,'mp4');p.cover.mid=variant('m',p.cover.poster,'webp');
+ let html=renderPage(c,'home');
+ assert.ok(html.includes(`data-src="${p.cover.src}" data-sm="${p.cover.sm}"`)||html.includes(`data-sm="${p.cover.sm}"`));
+ // L'anteprima arriva solo quando il video sta per vedersi: le versioni nascoste della home non scaricano niente.
+ assert.ok(html.includes(`data-poster="${p.cover.mid}"`));
+ assert.ok(!/<video[^>]* poster=/.test(html),'anteprima scaricata anche se nascosta');
+ const site=readFileSync(new URL('../theme/site.js',import.meta.url),'utf8');
+ assert.ok(/v\.poster=v\.dataset\.poster/.test(site));
+ p.cover.src='media/altro.mp4';html=renderPage(c,'home');
+ assert.ok(!html.includes('data-sm="'+variant('s',p.cover.sm,'mp4')+'"')&&!html.includes(`data-sm="${p.cover.sm}"`),'versione da telefono di un altro video');
+ const q=c.projects.find(x=>x.blocks?.some(b=>b.type==='video')), b=q.blocks.find(b=>b.type==='video');
+ b.poster=variant('p',b.src,'webp');
+ assert.ok(renderPage(c,q.slug).includes(`poster="${b.poster}"`));
+ b.poster='media/p/sbagliato.webp';
+ assert.ok(!renderPage(c,q.slug).includes('sbagliato'));
+ // Il telefono prende la versione piccola, lo schermo grande quella in alta.
+ const {pickSrc}=await import('../theme/media.js');
+ assert.equal(pickSrc('hd.mp4','sm.mp4',190,3),'sm.mp4');
+ assert.equal(pickSrc('hd.mp4','sm.mp4',480,2),'hd.mp4');
+ assert.equal(pickSrc('hd.mp4','',190,3),'hd.mp4');
+});
