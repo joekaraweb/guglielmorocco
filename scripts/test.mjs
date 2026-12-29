@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {renderSite,renderPage,visible as visible2} from '../gestione/render.js';
+import {renderSite,renderPage,visible as visible2,localize} from '../gestione/render.js';
 import {rows} from '../theme/wall.js';
 import {send} from '../theme/contact.js';
 import {keepStart} from '../theme/start.js';
@@ -35,9 +35,12 @@ test('ogni collegamento e file citato nelle pagine esiste',()=>{
  const pages=renderSite(original);
  for(const [name,html] of pages){
   assert.ok(!/undefined|NaN|\[object/.test(html),name);
-  for(const [,u] of html.matchAll(/(?:href|src|poster)="([^"#]+)"/g)){if(u==='./'||/^https:\/\//.test(u))continue;const f=u.split('?')[0];assert.ok(pages.has(f+'.html')||existsSync(new URL(f,root)),name+' -> '+u);}
+  // i collegamenti si leggono dalla cartella della pagina: le pagine italiane stanno in it/
+  for(const [,u] of html.matchAll(/(?:href|src|poster|data-src|data-sm|data-poster|data-v)="([^"#]+)"/g)){if(/^https:\/\//.test(u))continue;
+   const at=new URL(u.split('?')[0],new URL(name,root)), f=decodeURIComponent(at.pathname).slice(decodeURIComponent(root.pathname).length);
+   assert.ok(pages.has((f===''||f.endsWith('/')?f+'index':f)+'.html')||existsSync(at),name+' -> '+u);}
  }
- assert.equal(pages.size,6+original.projects.length);
+ assert.equal(pages.size,2*(7+original.projects.length));
 });
 test('un elenco del CV mostra titolo, anni e voci, con i link che si aprono a parte',()=>{
  const c=fresh();
@@ -269,6 +272,7 @@ test('con la password accesa ogni pagina si apre chiusa e non finisce sui motori
  const c=fresh();c.site.gate={salt:'00ff',hash:'ab12'};
  for(const [name,html] of renderSite(c)){
   assert.ok(html.includes('<meta name="robots" content="noindex, nofollow">'),name);
+  if(name.endsWith('privacy.html'))continue; // la privacy si legge anche senza password
   assert.ok(/<script data-gate>[^<]*ab12[^<]*<\/script>/.test(html),name);
   assert.ok(html.includes('<form class="gate"')&&html.includes('data-hash="ab12"')&&html.includes('data-salt="00ff"'),name);
  }
@@ -300,7 +304,7 @@ test('la didascalia può portare a un sito, solo con un link https',()=>{
 test('la schermata password: nome e scritta in alto, campo gigante, frase e pulsante in basso',()=>{
  const c=fresh();c.site.gate={salt:'00',hash:'11'};
  const html=renderPage(c,'home');
- assert.match(html,/<div class="gate-top"><h1 class="gate-title">Guglielmo Rocco<\/h1><span class="gate-tag">3D artist &amp; motion designer<\/span><\/div>/);
+ assert.match(html,/<div class="gate-top"><h1 class="gate-title">Guglielmo Rocco<\/h1><span class="gate-side"><span class="gate-tag">3D artist &amp; motion designer<\/span><span class="lang">[^]*?<\/span><\/span><\/div>/);
  assert.match(html,/<input class="gate-field" type="password" name="password"[^>]*placeholder="Password"/);
  assert.match(html,/<div class="gate-foot"><p class="result" role="alert"><\/p><p class="gate-note">This portfolio is private\. Type the password and press Enter\.<\/p><button type="submit">Enter<\/button><\/div>/);
  c.site.gate={salt:'00',hash:'11',tag:'<b>x',note:''};
@@ -485,4 +489,57 @@ test('i video delle copertine hanno la versione da telefono e un\'anteprima legg
  assert.equal(pickSrc('hd.mp4','sm.mp4',190,3),'sm.mp4');
  assert.equal(pickSrc('hd.mp4','sm.mp4',480,2),'hd.mp4');
  assert.equal(pickSrc('hd.mp4','',190,3),'hd.mp4');
+});
+
+test('la privacy si apre senza password e si raggiunge dal piè di pagina e dalla schermata della password',()=>{
+ const c=fresh();c.site.gate.notify=true;
+ const pages=renderSite(c), privacy=pages.get('privacy.html'), home=pages.get('index.html');
+ assert.ok(privacy,'manca privacy.html');
+ assert.ok(!privacy.includes('data-gate')&&!privacy.includes('class="gate"'),'la privacy non deve chiedere la password');
+ assert.match(privacy,/Web3Forms/);
+ for(const [n,h] of pages)assert.match(h.split('<footer>')[1]??'',/href="privacy"/,n);
+ assert.match(home,/class="gate-privacy"[^]*href="privacy"/);
+ delete c.site.gate.notify;
+ assert.ok(!renderPage(c,'home').includes('gate-privacy'),'senza avvisi la frase sugli avvisi non serve');
+});
+test('la partita IVA compare nel piè di pagina solo se è scritta',()=>{
+ const c=fresh();
+ assert.ok(!renderPage(c,'home').includes('class="vat"'));
+ c.site.vat='P.IVA 01234567890';
+ assert.match(renderPage(c,'about').split('<footer>')[1],/P\.IVA 01234567890/);
+ c.site.vat='<b>';assert.ok(renderPage(c,'home').includes('&lt;b&gt;'));
+});
+test('i testi della privacy si cambiano dal pannello',()=>{
+ const c=fresh();c.site.privacy='# Who\nMe & you\n\nSecond <i>';
+ const h=renderPage(c,'privacy');
+ assert.match(h,/<h2>Who<\/h2>/);assert.match(h,/Me &amp; you/);assert.match(h,/Second &lt;i&gt;/);
+});
+
+test('ogni pagina esiste anche in italiano, in it/, con il pulsante per cambiare lingua',()=>{
+ const pages=renderSite(original);
+ for(const [name,html] of pages){
+  if(name.startsWith('it/'))continue;
+  const it=pages.get('it/'+name);assert.ok(it,'manca it/'+name);
+  assert.match(html,/<html lang="en">/);assert.match(it,/<html lang="it">/);
+  const stem=name.replace(/\.html$/,'').replace(/^(index|work)$/,'');
+  assert.ok(html.includes(`href="it/${stem}" hreflang="it"`),name);
+  assert.ok(it.includes(`href="../${stem}" hreflang="en"`),'it/'+name);
+  assert.ok(!/(src|href|data-src|data-sm|data-poster|data-v|poster)="(media|theme)\//.test(it),'it/'+name+' deve puntare a ../media e ../theme');
+ }
+});
+test('in italiano i testi tradotti sostituiscono quelli inglesi, gli altri restano in inglese',()=>{
+ const c=fresh();
+ c.about.blocks[1].it={title:'Esperienza'};c.contact.it={title:'Scrivimi'};
+ const about=renderPage(localize(c,'it'),'about');
+ assert.match(about,/<h2>Esperienza<\/h2>/);assert.match(about,/<h2>Exhibitions|<h2>Mostre/);
+ assert.match(renderPage(localize(c,'it'),'contact'),/Scrivimi/);
+ assert.doesNotMatch(renderPage(c,'about'),/Esperienza/);
+ assert.doesNotMatch(JSON.stringify(localize(c,'it')),/"it":/);
+});
+test('in italiano menu, modulo e schermata della password hanno già il loro testo italiano',()=>{
+ const c=fresh();c.site.labels={work:'Works'};c.contact.form.submit={text:'Send'};c.site.gate.notify=true;
+ const it=localize(c,'it'), home=renderPage(it,'home'), contact=renderPage(it,'contact');
+ assert.match(home,/>Lavori<\/a>/);assert.doesNotMatch(home,/>Works</);
+ assert.match(contact,/>Invia<\/button>/);assert.match(home,/Il proprietario riceve/);
+ assert.match(renderPage(it,'privacy'),/Chi è il titolare/);
 });

@@ -1,6 +1,6 @@
 import config from './config.js';
 import {connect} from './github.js';
-import {renderPage,visible,formPart,formKey,captionAt,captionAlign,labels,statement,aboutText,safeLink,gateParts,gateText,gateKeys} from './render.js';
+import {renderPage,visible,formPart,formKey,captionAt,captionAlign,labels,statement,aboutText,safeLink,gateParts,gateText,gateKeys,privacyDefault,localize,itLabels,itFormParts,itGateParts,itPrivacy} from './render.js';
 import {hashPassword,newSalt,derive,seal,newToken,tokenHash} from '../theme/gate.js';
 import {slugify,merge3,changes,problems,same} from './model.js';
 import {prepare,still} from './media.js';
@@ -104,15 +104,24 @@ async function prepareAll(files,slug){
 const ACCEPT='image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm';
 
 /* Navigazione */
-const pageOf=v=>v.kind==='project'?v.slug:v.kind==='about'||v.kind==='contact'?v.kind:'home';
+const pageOf=v=>v.kind==='project'?v.slug:v.kind==='about'||v.kind==='contact'?v.kind:v.kind==='it'?v.page??'home':'home';
 function go(view){
  S.view=view;S.lastEdit=null;pane();showPreview(true);
  document.querySelector('.pane').scrollTop=0;
 }
 function goPage(id){
  id=id.replace(/^\.\//,'').replace(/\.html$/,'');
+ // EN / IT nell'anteprima: it/… apre la sezione Italiano, ../… torna alle sezioni normali.
+ // Dentro la sezione Italiano gli altri collegamenti restano in italiano.
+ const toIt=id.startsWith('it/'), toEn=id.startsWith('../');id=id.replace(/^(\.\.\/|it\/)/,'');
+ if(toIt||(S.view.kind==='it'&&!toEn)){
+  const page=id===''||id==='index'||id==='work'?'home':id;
+  if(['home','about','contact','privacy'].includes(page)||project(page)){S.view={kind:'it',page};pane();showPreview(true);}
+  return;
+ }
  if(id===''||id==='index'||id==='work')go({kind:'projects'});
  else if(id==='about'||id==='contact')go({kind:id});
+ else if(id==='privacy')go({kind:'more'});
  else if(project(id))go({kind:'project',slug:id});
 }
 
@@ -122,7 +131,7 @@ let shown=null, previewTimer;
 const hints={role:'Scrivi il tuo ruolo',description:'Scrivi un testo su questo lavoro'};
 function html(id){
  // Nell'anteprima i campi del modulo restano cliccabili, così portano al loro testo.
- let out=renderPage(S.content,id,{hints}).replace(/<script data-gate>.*?<\/script>\n/,'').replace('<head>',`<head><base href="${root.href}">`).replace(/ disabled>/g,' tabindex="-1" readonly>');
+ let out=renderPage(S.view.kind==='it'?localize(S.content,'it'):S.content,id,S.view.kind==='it'?{}:{hints}).replace(/<script data-gate>.*?<\/script>\n/,'').replace(/<script data-lang>.*?<\/script>\n/,'').replace('<head>',`<head><base href="${root.href}">`).replace(/ disabled>/g,' tabindex="-1" readonly>');
  for(const path of S.files.keys())out=out.replaceAll(`"${path}"`,`"${src(path)}"`);
  return out;
 }
@@ -211,7 +220,7 @@ function layout(){
 function bar(){
  const nav=app.querySelector('.top nav'), state=app.querySelector('.state');if(!nav)return;
  const kind=S.view.kind==='project'?'projects':S.view.kind;
- nav.replaceChildren(...[['projects','Progetti'],['home','Home'],['about','About'],['contact','Contatti'],['more','Altro']].map(([k,l])=>button(l,()=>go({kind:k}),'',{'aria-current':kind===k?'page':null})));
+ nav.replaceChildren(...[['projects','Progetti'],['home','Home'],['about','About'],['contact','Contatti'],['it','Italiano'],['more','Altro']].map(([k,l])=>button(l,()=>go({kind:k}),'',{'aria-current':kind===k?'page':null})));
  const list=changes(S.base,S.content), n=list.length;
  const label=S.publishing?S.step||'Pubblico…':n?`Pubblica ${n===1?'1 modifica':n+' modifiche'}`:'Tutto pubblicato';
  state.replaceChildren(
@@ -225,7 +234,7 @@ function pane(){
  const el=app.querySelector('.pane');if(!el)return;
  if(S.view.kind==='project'&&!project(S.view.slug))S.view={kind:'projects'};
  const top=el.scrollTop;
- el.replaceChildren(...{projects:projectsPane,project:projectPane,home:homePane,about:aboutPane,contact:contactPane,more:morePane}[S.view.kind]().flat(3).filter(Boolean));
+ el.replaceChildren(...{projects:projectsPane,project:projectPane,home:homePane,about:aboutPane,contact:contactPane,it:italianPane,more:morePane}[S.view.kind]().flat(3).filter(Boolean));
  el.querySelectorAll('textarea').forEach(grow);
  el.scrollTop=top;bar();
 }
@@ -434,6 +443,53 @@ function aboutPane(){
   blocks(()=>S.content.about,'about'),
  ];
 }
+// Italiano: accanto a ogni testo inglese, la sua traduzione. Il testo resta nello stesso oggetto, sotto "it".
+const dig=(c,path,make)=>path.reduce((o,k)=>o==null?o:o[k]??(make?(o[k]={}):undefined),c);
+function itField(title,path,k,{area,ready}={}){
+ const o=dig(S.content,path), en=o?.[k];
+ return field(title,o?.it?.[k]??ready??'',v=>{
+  const t=dig(S.content,path,true), it=t.it??={};
+  if(v.trim()&&v!==ready)it[k]=v;else delete it[k];
+  if(!Object.keys(it).length)delete t.it;
+ },{name:['it',...path,k].join('-'),area,placeholder:typeof en==='string'?en:'',hint:typeof en==='string'&&en&&!area?`In inglese: ${en}`:null});
+}
+function italianPane(){
+ const c=S.content, page=S.view.page??'home', key=formKey(c.contact.form?.key);
+ const blocksIt=(path,list)=>list.flatMap((b,i)=>b.type==='cv'?[
+   itField('Titolo dell’elenco',[...path,i],'title'),
+   ...(b.rows??[]).flatMap((r,j)=>[itField('Anno',[...path,i,'rows',j],'year'),itField('Voce',[...path,i,'rows',j],'text')])]
+  :b.type==='text'?[itField('Testo',[...path,i],'text',{area:true})]
+  :b.caption?[itField('Didascalia',[...path,i],'caption')]:[]);
+ return [
+  ...top('Italiano','Il sito ha anche la versione italiana: in alto c’è EN / IT. Scrivi qui la traduzione di ogni testo; se lasci vuoto, in italiano compare il testo inglese.'),
+  h('div',{class:'row'},[['home','Home'],['about','Chi sono'],['contact','Contatti'],['privacy','Privacy']].map(([id,l])=>button(l,()=>{S.view={kind:'it',page:id};showPreview(true);bar();},'',{'aria-current':page===id?'page':null}))),
+  h('h2',{},'Home'),
+  itField('Frase di apertura',['home'],'description',{area:true}),
+  ...(c.home.words??[]).flatMap((w,i)=>[itField(`Parola collegata «${w.text}»`,['home','words',i],'text'),w.label&&itField(`Nome del tipo di lavoro «${w.label}»`,['home','words',i],'label')]),
+  h('p',{class:'help'},'Ogni parola collegata deve comparire uguale nella frase italiana, così diventa un link.'),
+  h('h2',{},'Chi sono'),
+  itField('Titolo',['about'],'title'),
+  c.about.description!=null&&itField('Testo',['about'],'description',{area:true}),
+  ...blocksIt(['about','blocks'],c.about.blocks??[]),
+  h('h2',{},'Contatti'),
+  itField('Titolo',['contact'],'title'),itField('Testo',['contact'],'description',{area:true}),
+  ...blocksIt(['contact','blocks'],c.contact.blocks??[]),
+  ...Object.keys(itFormParts).filter(k=>!(k==='note'&&key)).map(k=>itField({note:'Avviso sopra il modulo',hello:'Parole prima del nome',name:'Campo nome',reach:'Parole prima dell’email',email:'Campo email',about:'Parole prima del messaggio',message:'Campo messaggio',submit:'Pulsante di invio',sent:'Messaggio inviato',error:'Messaggio non partito'}[k],['contact','form',k],'text',{ready:itFormParts[k]})),
+  h('h2',{},'Menu e piccole scritte'),
+  ...Object.keys(itLabels).map(k=>itField({name:'Il tuo nome, in alto a sinistra',work:'Menu: lavori',about:'Menu: about',contact:'Menu: contatti',next:'In fondo a ogni progetto',all:'Pulsante per rivedere tutti i lavori',one:'Conteggio, un solo lavoro',many:'Conteggio, più lavori',pick:'Al centro della ruota',privacy:'Link alla privacy',en:'Lingua: inglese',it:'Lingua: italiano'}[k],['site','labels'],k,{ready:itLabels[k]})),
+  itField('Testo a piè di pagina',['site'],'footer',{area:true}),
+  c.site.gate&&[h('h2',{},'Schermata della password'),
+   ...Object.keys(itGateParts).map(k=>itField({tag:'Scritta in alto a destra',note:'Frase in basso',field:'Scritta grande nel campo',button:'Pulsante',error:'Se la password è sbagliata',privacy:'Frase sugli avvisi'}[k],['site','gate'],k,{ready:itGateParts[k]}))],
+  h('h2',{},'Privacy'),
+  itField('Testo della pagina Privacy',['site'],'privacy',{area:true,ready:itPrivacy}),
+  h('h2',{},'Progetti'),
+  h('p',{class:'help'},'I titoli vuoti restano come in inglese.'),
+  ...visible(c).map(p=>{const i=c.projects.indexOf(p), path=['projects',i];
+   return h('details',{},h('summary',{},p.title||'Senza titolo'),
+    itField('Titolo',path,'title'),itField('Ruolo',path,'role'),itField('Testo',path,'description',{area:true}),
+    ...blocksIt([...path,'blocks'],p.blocks??[]));}),
+ ];
+}
 const contactPane=()=>[
  ...top('Contatti'),
  pageField('contact','title','Titolo',{hint:'Se è vuoto non compare.'}),
@@ -478,11 +534,14 @@ function morePane(){
  return [
   h('div',{class:'head'},h('h1',{},'Altro')),
   field('Testo a piè di pagina',S.content.site.footer,v=>{S.content.site.footer=v;},{name:'footer',area:true}),
+  field('Partita IVA',S.content.site.vat,v=>{if(v.trim())S.content.site.vat=v;else delete S.content.site.vat;},{name:'vat',placeholder:'P.IVA 01234567890',hint:'Compare a piè di pagina, accanto al link Privacy. Se è vuota non compare.'}),
+  h('h2',{},'Privacy'),
+  field('Testo della pagina Privacy',S.content.site.privacy??privacyDefault,v=>{if(v.trim()&&v!==privacyDefault)S.content.site.privacy=v;else delete S.content.site.privacy;},{name:'privacy',area:true,hint:'La pagina si apre anche senza password. Una riga che comincia con «# » diventa un titolo; una riga vuota separa i paragrafi. Se cancelli tutto torna il testo di partenza.'}),
   field('Nome del sito',S.content.site.name,v=>{S.content.site.name=v;},{name:'name',hint:'Compare nella scheda del browser e quando condividi un link.'}),
   h('h2',{},'Bordi delle immagini'),
   h('label',{class:'range'},h('span',{},'Smussatura'),h('input',{type:'range',min:'0',max:'60',step:'1',value:String(S.content.site.radius??0),oninput:e=>{e.target.nextSibling.textContent=e.target.value+' px';edit(c=>{c.site.radius=+e.target.value;},'radius');}}),h('output',{},(S.content.site.radius??0)+' px')),
   h('h2',{},'Menu e piccole scritte'),
-  Object.entries({name:'Il tuo nome, in alto a sinistra',work:'Menu: lavori',about:'Menu: about',contact:'Menu: contatti',next:'In fondo a ogni progetto',all:'Pulsante per rivedere tutti i lavori',one:'Conteggio, un solo lavoro',many:'Conteggio, più lavori (anche al centro della ruota in home)',pick:'Al centro della ruota in home, sotto il conteggio'}).map(([k,title])=>
+  Object.entries({name:'Il tuo nome, in alto a sinistra',work:'Menu: lavori',about:'Menu: about',contact:'Menu: contatti',next:'In fondo a ogni progetto',all:'Pulsante per rivedere tutti i lavori',one:'Conteggio, un solo lavoro',many:'Conteggio, più lavori (anche al centro della ruota in home)',pick:'Al centro della ruota in home, sotto il conteggio',privacy:'Link alla privacy (piè di pagina e schermata della password)'}).map(([k,title])=>
    field(title,S.content.site.labels?.[k]??labels[k],v=>{const l=S.content.site.labels??={};if(v.trim())l[k]=v;else delete l[k];},{name:'label-'+k,placeholder:labels[k]})),
   ...passwordPart(),
   h('h2',{},'Versioni precedenti'),history,
@@ -561,7 +620,7 @@ function passwordPart(){
     button('Togli',()=>edit(c=>{c.site.gate.keys.splice(i,1);if(!c.site.gate.keys.length)delete c.site.gate.keys;}),'danger'))),
    h('div',{class:'row'},button('Aggiungi una password personale',addKey)),
    h('h3',{},'Testi della schermata')],
-  !g.off&&[text('title','Nome in alto a sinistra'),text('tag','Scritta in alto a destra'),text('field','Scritta grande nel campo'),text('note','Frase in basso'),text('button','Pulsante'),text('error','Se la password è sbagliata')],
+  !g.off&&[text('title','Nome in alto a sinistra'),text('tag','Scritta in alto a destra'),text('field','Scritta grande nel campo'),text('note','Frase in basso'),text('button','Pulsante'),text('error','Se la password è sbagliata'),text('privacy','Frase sugli avvisi, accanto al link Privacy (solo con gli avvisi accesi)')],
  ];
 }
 

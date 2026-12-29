@@ -9,6 +9,9 @@
    "hash": "7e0b25f9eab1769e7bdf544b65927c75acfd2933ead2f57d5e1c360967242f6b",
    "notify": true,
    "me": "b15aec00470dfaad6026531aa9450b18f8326fbbe50f880b47b72298bb3a5e4c"
+  },
+  "it": {
+   "footer": "© 2026 Guglielmo Rocco. Tutti i contenuti sono protetti da copyright. È vietata qualsiasi riproduzione, copia, distribuzione o divulgazione non autorizzata."
   }
  },
  "home": {
@@ -21,17 +24,29 @@
    },
    {
     "id": "architecture",
-    "text": "architecture"
+    "text": "architecture",
+    "it": {
+     "text": "architettura"
+    }
    },
    {
     "id": "branded-environments",
-    "text": "branded environments"
+    "text": "branded environments",
+    "it": {
+     "text": "brand"
+    }
    },
    {
     "id": "live-experiences",
-    "text": "live experiences"
+    "text": "live experiences",
+    "it": {
+     "text": "eventi"
+    }
    }
-  ]
+  ],
+  "it": {
+   "description": "3D artist e motion designer. Da oltre dieci anni creo immagini e mondi digitali per architettura, brand ed eventi."
+  }
  },
  "about": {
   "title": "",
@@ -53,17 +68,26 @@
      {
       "year": "2015–current",
       "text": "Lead 3D Artist & AI Specialist @ Giò Forma, Milano",
-      "link": "https://www.gioforma.com/"
+      "link": "https://www.gioforma.com/",
+      "it": {
+       "year": "2015–oggi"
+      }
      },
      {
       "year": "2016",
-      "text": "3D Artist @ Twindom, remote"
+      "text": "3D Artist @ Twindom, remote",
+      "it": {
+       "text": "3D Artist @ Twindom, da remoto"
+      }
      },
      {
       "year": "2015",
       "text": "Motion Designer @ The Bike Messenger, Milano"
      }
-    ]
+    ],
+    "it": {
+     "title": "Esperienza"
+    }
    },
    {
     "type": "cv",
@@ -79,7 +103,10 @@
       "text": "“SUI GENESIS: Digital Shaping”, Reasoned Art @ Gluck50, Milano",
       "link": "https://notiziarte.com/2022/01/25/sui-genesis-digital-shaping-la-mostra-di-arte-digitale-negli-spazi-di-gluck50-a-milano/"
      }
-    ]
+    ],
+    "it": {
+     "title": "Mostre"
+    }
    },
    {
     "type": "cv",
@@ -97,7 +124,10 @@
      {
       "year": "2022",
       "text": "Coeval Magazine, interview",
-      "link": "https://www.coeval-magazine.com/coeval/guglielmo-ghiaccio"
+      "link": "https://www.coeval-magazine.com/coeval/guglielmo-ghiaccio",
+      "it": {
+       "text": "Coeval Magazine, intervista"
+      }
      },
      {
       "year": "2022",
@@ -113,7 +143,10 @@
       "text": "Dazed & Confused magazine, vol. IV",
       "link": "https://upperstudio.com/work/dazed-988/"
      }
-    ]
+    ],
+    "it": {
+     "title": "Ne hanno parlato"
+    }
    },
    {
     "type": "cv",
@@ -121,17 +154,29 @@
     "rows": [
      {
       "year": "2026",
-      "text": "Advanced AI course at D.E.A. Production, Milano"
+      "text": "Advanced AI course at D.E.A. Production, Milano",
+      "it": {
+       "text": "Corso avanzato di AI, D.E.A. Production, Milano"
+      }
      },
      {
       "year": "2018",
-      "text": "Master in Motion Design at Mohole, Milano"
+      "text": "Master in Motion Design at Mohole, Milano",
+      "it": {
+       "text": "Master in Motion Design, Mohole, Milano"
+      }
      },
      {
       "year": "2015",
-      "text": "BA Graphic Design & Art Direction at NABA, Milano"
+      "text": "BA Graphic Design & Art Direction at NABA, Milano",
+      "it": {
+       "text": "Laurea triennale in Graphic Design & Art Direction, NABA, Milano"
+      }
      }
-    ]
+    ],
+    "it": {
+     "title": "Formazione"
+    }
    }
   ]
  },
@@ -152,6 +197,9 @@
    },
    "note": {},
    "key": "2abb60d1-f294-4846-8d2f-bfc2e2751c83"
+  },
+  "it": {
+   "title": "Contatti"
   }
  },
  "projects": [

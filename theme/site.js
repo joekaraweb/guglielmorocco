@@ -24,6 +24,8 @@ if(calm)$$('video[autoplay]').forEach(v=>{v.autoplay=false;v.pause();});
 let last=0;const top=$('.top');
 addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-last)<8)return;top.classList.toggle('away',y>last&&y>120);last=y;},{passive:true});
 
+// La lingua scelta resta per le visite dopo (lo script in testa a ogni pagina la riapre).
+document.addEventListener('click',e=>{const l=e.target.closest('a[data-lang]');if(l)try{localStorage.lang=l.dataset.lang;}catch{}},true);
 const gateForm=$('form.gate');if(gateForm)startGate(gateForm);
 const contactForm=$('form[action]');if(contactForm)start(contactForm);
 

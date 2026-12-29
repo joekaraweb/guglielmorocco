@@ -11,6 +11,8 @@ Sito statico su GitHub Pages. `content.json` è l'unica fonte dei contenuti: le 
 - Prove: `node --test scripts/test.mjs`. Prova locale del pannello: `node scripts/prova.mjs`, chiave `prova`.
 - Modulo contatti: usa Web3Forms, si accende quando `contact.form.key` contiene il codice. Il codice è pubblico per natura.
 - Mai altre chiavi o password nei file.
+- Italiano: le pagine italiane sono generate in `it/` (stessi nomi, foto e grafica da `../`). La traduzione di un testo sta nello stesso oggetto di `content.json`, sotto `it`; se manca resta l'inglese. Menu, modulo, password e privacy hanno già un italiano pronto in `render.js`. Si modifica dalla sezione Italiano del pannello.
+- Privacy: `privacy.html` si apre anche senza password.
 
 Ogni testo visibile deve potersi cambiare dal pannello.
 
