@@ -206,9 +206,9 @@
   {
    "slug": "unum-but-not-today",
    "title": "UNUM - but not today -",
-   "role": "",
+   "role": "Made with AI",
    "year": "2026",
-   "description": "",
+   "description": "A slow, sensual film for a fragrance that refuses to be rushed: red glass, liquid light and close-up textures.",
    "cover": {
     "type": "video",
     "src": "media/cover-hd-unum.mp4",
@@ -284,14 +284,18 @@
      "w": 1024,
      "h": 1536
     }
-   ]
+   ],
+   "it": {
+    "description": "Un film lento e sensuale per un profumo che non ha fretta: vetro rosso, luce liquida e texture da vicino.",
+    "role": "Realizzato con l’IA"
+   }
   },
   {
    "slug": "uy",
    "title": "Audemars Piguet",
-   "role": "",
+   "role": "Made with AI",
    "year": "2026",
-   "description": "",
+   "description": "A sapphire watch that turns transparent and opens into an exploded view, piece by piece.",
    "cover": {
     "type": "video",
     "src": "media/cover-hd-uy.mp4",
@@ -392,14 +396,18 @@
      "w": 1800,
      "h": 1012
     }
-   ]
+   ],
+   "it": {
+    "description": "Un orologio in zaffiro che diventa trasparente e si apre in un esploso, pezzo dopo pezzo.",
+    "role": "Realizzato con l’IA"
+   }
   },
   {
    "slug": "tnf",
    "title": "TNF",
-   "role": "",
+   "role": "3D & rendering",
    "year": "2026",
-   "description": "",
+   "description": "A window concept for The North Face: mannequins, rocks and real plants turn the shop front into a trailhead.",
    "cover": {
     "type": "video",
     "src": "media/cover-tnf.mp4",
@@ -504,14 +512,18 @@
      "w": 1377,
      "h": 768
     }
-   ]
+   ],
+   "it": {
+    "description": "Una vetrina per The North Face: manichini, rocce e piante vere trasformano il negozio nell’inizio di un sentiero.",
+    "role": "3D e render"
+   }
   },
   {
    "slug": "evernote",
    "title": "Evernote",
-   "role": "",
+   "role": "Concept, art direction, 3D & animation",
    "year": "2026",
-   "description": "",
+   "description": "A short animated film about getting things done, told through a character, his desk and his travels.",
    "cover": {
     "type": "video",
     "src": "media/loop-evernote.mp4",
@@ -594,14 +606,18 @@
      "w": 1800,
      "h": 1012
     }
-   ]
+   ],
+   "it": {
+    "description": "Un breve film animato su come portare a termine le cose, raccontato da un personaggio, la sua scrivania e i suoi viaggi.",
+    "role": "Concept, art direction, 3D e animazione"
+   }
   },
   {
    "slug": "villa",
    "title": "Villa Nuda",
-   "role": "",
+   "role": "AI imagery & animation",
    "year": "2026",
-   "description": "",
+   "description": "A contemporary villa among the trulli of Puglia, where raw stone meets a long reflecting pool.",
    "cover": {
     "type": "video",
     "src": "media/cover-hd-villa.mp4",
@@ -703,14 +719,18 @@
      "w": 1672,
      "h": 941
     }
-   ]
+   ],
+   "it": {
+    "description": "Una villa contemporanea tra i trulli pugliesi, dove la pietra grezza incontra una lunga vasca d’acqua.",
+    "role": "Immagini con l’IA e animazione"
+   }
   },
   {
    "slug": "dazed-magazin",
    "title": "Dazed Magazine - Bjork 3D scan",
-   "role": "",
+   "role": "3D & rendering",
    "year": "2026",
-   "description": "",
+   "description": "A 3D scan of Björk reworked into a sculptural portrait for Dazed & Confused, vol. IV.",
    "cover": {
     "type": "image",
     "src": "media/9203c54d-f2f3-4659-a310-6d99f37af1f8.webp",
@@ -745,14 +765,18 @@
      "w": 1272,
      "h": 1800
     }
-   ]
+   ],
+   "it": {
+    "description": "Una scansione 3D di Björk trasformata in un ritratto scultoreo per Dazed & Confused, vol. IV.",
+    "role": "3D e render"
+   }
   },
   {
    "slug": "ai-fashion-shootings",
    "title": "AI Fashion Shootings",
-   "role": "",
+   "role": "Concept, art direction & AI imagery",
    "year": "2026",
-   "description": "",
+   "description": "Fashion editorials built entirely with generative AI, from casting to set design.",
    "cover": {
     "type": "image",
     "src": "media/19ceec0a-bb62-4d03-9fdd-6ba12293787c.webp",
@@ -949,14 +973,18 @@
      "w": 1600,
      "h": 1991
     }
-   ]
+   ],
+   "it": {
+    "description": "Editoriali di moda costruiti interamente con l’IA generativa, dal casting al set.",
+    "role": "Concept, art direction e immagini con l’IA"
+   }
   },
   {
    "slug": "perfume-01",
    "title": "Perfume_01",
-   "role": "",
+   "role": "3D, rendering & animation",
    "year": "2026",
-   "description": "",
+   "description": "A study of glass, reflections and darkness around a perfume bottle.",
    "cover": {
     "type": "video",
     "src": "media/cover-hd-perfume-01.mp4",
@@ -1008,14 +1036,18 @@
      "h": 1920,
      "poster": "media/p/perfume-01-QEiLx3eZM7J.webp"
     }
-   ]
+   ],
+   "it": {
+    "description": "Uno studio su vetro, riflessi e buio attorno a un flacone di profumo.",
+    "role": "3D, render e animazione"
+   }
   },
   {
    "slug": "msgm",
    "title": "MSGM - Attack!",
-   "role": "",
+   "role": "Concept, art direction, 3D & animation",
    "year": "2026",
-   "description": "",
+   "description": "A sneaker launch where the shoe bursts out of red spikes inside a ring of light.",
    "cover": {
     "type": "video",
     "src": "media/cover-msgm.mp4",
@@ -1113,14 +1145,18 @@
      "w": 1600,
      "h": 2844
     }
-   ]
+   ],
+   "it": {
+    "description": "Il lancio di una sneaker che esplode tra punte rosse dentro un anello di luce.",
+    "role": "Concept, art direction, 3D e animazione"
+   }
   },
   {
    "slug": "living-alberione",
    "title": "LIVING ALBERIONE",
-   "role": "",
+   "role": "3D & rendering",
    "year": "2026",
-   "description": "",
+   "description": "A residential project between mountains and woods, shown in daylight views and aerial shots.",
    "cover": {
     "type": "video",
     "src": "media/cover-living-alberione.mp4",
@@ -1213,14 +1249,18 @@
      "w": 1800,
      "h": 900
     }
-   ]
+   ],
+   "it": {
+    "description": "Un progetto residenziale tra montagne e boschi, raccontato con viste di giorno e riprese dall’alto.",
+    "role": "3D e render"
+   }
   },
   {
    "slug": "oi-mini-design",
    "title": "Oi Mini Design",
-   "role": "",
+   "role": "3D & rendering",
    "year": "2026",
-   "description": "",
+   "description": "Kids’ bedrooms with soft colours and modular furniture that grows with the child.",
    "cover": {
     "type": "image",
     "src": "media/9dee1d8e-66a5-41fc-ac8a-e2067f1fa642.webp",
@@ -1269,14 +1309,18 @@
      "w": 1145,
      "h": 1600
     }
-   ]
+   ],
+   "it": {
+    "description": "Camerette dai colori tenui, con arredi modulari che crescono con il bambino.",
+    "role": "3D e render"
+   }
   },
   {
    "slug": "1",
    "title": "Hublot",
-   "role": "",
+   "role": "3D, rendering & animation",
    "year": "2026",
-   "description": "",
+   "description": "An immersive space for a Hublot presentation: golden corridors, watch rooms and tunnels.",
    "cover": {
     "type": "video",
     "src": "media/cover-hd-1.mp4",
@@ -1331,14 +1375,18 @@
      "w": 1800,
      "h": 1012
     }
-   ]
+   ],
+   "it": {
+    "description": "Uno spazio immersivo per una presentazione Hublot: corridoi dorati, sale degli orologi e tunnel.",
+    "role": "3D, render e animazione"
+   }
   },
   {
    "slug": "k-2",
    "title": "QWERTY Modular Seats",
-   "role": "",
+   "role": "Design, 3D, technical drawings & AI imagery",
    "year": "2026",
-   "description": "",
+   "description": "A modular seating system inspired by keyboard keys, from concept to exploded views and 1:5 construction details.",
    "cover": {
     "type": "image",
     "src": "media/fbc0e56d-8fc4-4860-a592-7010914d2cdd.webp",
@@ -1395,14 +1443,18 @@
      "h": 1500,
      "wide": true
     }
-   ]
+   ],
+   "it": {
+    "description": "Un sistema di sedute modulari ispirato ai tasti della tastiera, dall’idea agli esplosi e ai dettagli costruttivi in scala 1:5.",
+    "role": "Progetto, 3D, tavole tecniche e immagini con l’IA"
+   }
   },
   {
    "slug": "m",
    "title": "A2G",
-   "role": "",
+   "role": "Concept, art direction & 3D",
    "year": "2026",
-   "description": "",
+   "description": "Portraits where photography meets 3D: real faces crack into floating fragments.",
    "cover": {
     "type": "image",
     "src": "media/741cf1ed-1a34-4d0e-911f-279755c58198.webp",
@@ -1437,14 +1489,18 @@
      "w": 1440,
      "h": 1800
     }
-   ]
+   ],
+   "it": {
+    "description": "Ritratti in cui la fotografia incontra il 3D: volti veri che si spaccano in frammenti sospesi.",
+    "role": "Concept, art direction e 3D"
+   }
   },
   {
    "slug": "iveco",
    "title": "Iveco",
-   "role": "",
+   "role": "3D & rendering",
    "year": "2026",
-   "description": "",
+   "description": "A stage for a corporate show, with light beams, LED walls and a central catwalk.",
    "cover": {
     "type": "image",
     "src": "media/f044ab94-20e8-4d4d-ac63-fded07afa2f6.webp",
@@ -1494,14 +1550,18 @@
      "w": 1672,
      "h": 941
     }
-   ]
+   ],
+   "it": {
+    "description": "Un palco per uno show aziendale, con fasci di luce, ledwall e una passerella centrale.",
+    "role": "3D e render"
+   }
   },
   {
    "slug": "blugirl",
    "title": "BLUGIRL",
-   "role": "",
+   "role": "3D, rendering & animation",
    "year": "2026",
-   "description": "",
+   "description": "A soft, ironic campaign visual: a giant fluffy angel in sunglasses among the clouds.",
    "cover": {
     "type": "video",
     "src": "media/cover-hd-blugirl.mp4",
@@ -1559,14 +1619,18 @@
      "w": 1800,
      "h": 1800
     }
-   ]
+   ],
+   "it": {
+    "description": "Un visual morbido e ironico: un grande angelo peloso con gli occhiali da sole tra le nuvole.",
+    "role": "3D, render e animazione"
+   }
   },
   {
    "slug": "h-1",
    "title": "Save before closing",
-   "role": "",
+   "role": "Personal project: photography, 3D & collage",
    "year": "2026",
-   "description": "",
+   "description": "A personal series about identity and the body, mixing photography, masks and digital collage.",
    "cover": {
     "type": "image",
     "src": "media/e733db25-9261-4dff-9734-8b66ae20a9e0.webp",
@@ -1637,14 +1701,18 @@
      "w": 1800,
      "h": 1800
     }
-   ]
+   ],
+   "it": {
+    "description": "Una serie personale su identità e corpo, tra fotografia, maschere e collage digitale.",
+    "role": "Progetto personale: fotografia, 3D e collage"
+   }
   },
   {
    "slug": "oimj",
    "title": "Ferrari Red Dream",
-   "role": "",
+   "role": "3D & rendering",
    "year": "2026",
-   "description": "",
+   "description": "A red night for Ferrari, where an arcaded façade glows like an engine.",
    "cover": {
     "type": "image",
     "src": "media/55154449-c5f6-46ed-8d41-dc10ff6a48f1.webp",
@@ -1683,14 +1751,18 @@
      "w": 1672,
      "h": 941
     }
-   ]
+   ],
+   "it": {
+    "description": "Una notte rossa per Ferrari, con una facciata a portici che si accende come un motore.",
+    "role": "3D e render"
+   }
   },
   {
    "slug": "h",
    "title": "Cartier",
-   "role": "",
+   "role": "3D & rendering",
    "year": "2026",
-   "description": "",
+   "description": "A façade installation for Cartier: golden orbits, stars and moons wrapping a corner building in the city.",
    "cover": {
     "type": "video",
     "src": "media/cover-cartier.mp4",
@@ -1730,14 +1802,18 @@
      "w": 1800,
      "h": 1012
     }
-   ]
+   ],
+   "it": {
+    "description": "Un’installazione per Cartier: orbite dorate, stelle e lune avvolgono un palazzo d’angolo in città.",
+    "role": "3D e render"
+   }
   },
   {
    "slug": "16a4b914fc9e3c",
    "title": "Giorgia Andreazza MFW 23",
-   "role": "",
+   "role": "Concept, graphics, 3D & animation",
    "year": "2026",
-   "description": "",
+   "description": "A toy box and mascot for Giorgia Andreazza’s SS23 show in Milan: the collection of clothes that play music.",
    "cover": {
     "type": "video",
     "src": "media/loop-16a4b914fc9e3c.mp4",
@@ -1769,14 +1845,18 @@
      "w": 1800,
      "h": 2250
     }
-   ]
+   ],
+   "it": {
+    "description": "Una scatola giocattolo e una mascotte per la sfilata SS23 di Giorgia Andreazza a Milano: la collezione dei vestiti che suonano.",
+    "role": "Concept, grafica, 3D e animazione"
+   }
   },
   {
    "slug": "bmw",
    "title": "BMW",
-   "role": "",
+   "role": "3D & rendering",
    "year": "2026",
-   "description": "",
+   "description": "A car reveal in a historic courtyard, with cool blue light on wet stone.",
    "cover": {
     "type": "image",
     "src": "media/4eee7356-c495-4ed1-a71d-ded9fe4c22fe.webp",
@@ -1820,14 +1900,18 @@
      "w": 1672,
      "h": 941
     }
-   ]
+   ],
+   "it": {
+    "description": "La presentazione di un’auto in un cortile storico, con luce blu fredda sulla pietra bagnata.",
+    "role": "3D e render"
+   }
   },
   {
    "slug": "lv",
    "title": "LV",
-   "role": "",
+   "role": "3D & rendering",
    "year": "2026",
-   "description": "",
+   "description": "A gala dinner inside a palace, with golden arches and long tables.",
    "cover": {
     "type": "image",
     "src": "media/a1681a6f-7459-4bdb-8eea-cb0e4f862f1d.webp",
@@ -1871,14 +1955,18 @@
      "w": 1672,
      "h": 941
     }
-   ]
+   ],
+   "it": {
+    "description": "Una cena di gala in un palazzo, con archi dorati e lunghe tavolate.",
+    "role": "3D e render"
+   }
   },
   {
    "slug": "k",
    "title": "Lebonski Park",
-   "role": "",
+   "role": "3D & rendering",
    "year": "2026",
-   "description": "",
+   "description": "A theme park seen from above at sunset, with rides, paths and lights.",
    "cover": {
     "type": "image",
     "src": "media/d7188944-2c90-40b0-a47d-b01b5bd17bf7.webp",
@@ -1921,14 +2009,18 @@
      "w": 1672,
      "h": 941
     }
-   ]
+   ],
+   "it": {
+    "description": "Un parco a tema visto dall’alto al tramonto, tra giostre, percorsi e luci.",
+    "role": "3D e render"
+   }
   },
   {
    "slug": "po",
    "title": "Nimbus",
-   "role": "",
+   "role": "3D, rendering & animation",
    "year": "2026",
-   "description": "",
+   "description": "A fragrance film for Nimbus: a frosted glass block with a red sphere inside, floating among glossy spheres.",
    "cover": {
     "type": "video",
     "src": "media/cover-hd-po.mp4",
@@ -1992,14 +2084,18 @@
      "w": 1800,
      "h": 2250
     }
-   ]
+   ],
+   "it": {
+    "description": "Un film per il profumo Nimbus: un blocco di vetro satinato con una sfera rossa dentro, sospeso tra sfere lucide.",
+    "role": "3D, render e animazione"
+   }
   },
   {
    "slug": "k-1",
    "title": "The Kiss Machine NFT",
-   "role": "",
+   "role": "Personal work: 3D & animation",
    "year": "2026",
-   "description": "",
+   "description": "A cyberpunk NFT where a machine sells kisses between humans and androids. Shown at “Recontemporary X Recall”, Villa Sanquirico, Turin.",
    "cover": {
     "type": "video",
     "src": "media/loop-k-1.mp4",
@@ -2019,14 +2115,18 @@
      "h": 1440,
      "poster": "media/p/k-1-Hqmg28DYyd6.webp"
     }
-   ]
+   ],
+   "it": {
+    "description": "Un NFT cyberpunk in cui una macchina vende baci tra umani e androidi. Esposto a «Recontemporary X Recall», Villa Sanquirico, Torino.",
+    "role": "Opera personale: 3D e animazione"
+   }
   },
   {
    "slug": "inferno",
    "title": "Inferno",
-   "role": "",
+   "role": "Direction, AI film, editing & post",
    "year": "2026",
-   "description": "",
+   "description": "A cinematic short inspired by Dante’s Inferno: the dark wood, the beasts, the gate of Hell, Charon’s boat and Cerberus.",
    "cover": {
     "type": "video",
     "src": "media/cover-hd-inferno.mp4",
@@ -2098,14 +2198,18 @@
      "w": 1800,
      "h": 744
     }
-   ]
+   ],
+   "it": {
+    "description": "Un corto cinematografico ispirato all’Inferno di Dante: la selva oscura, le fiere, la porta dell’Inferno, la barca di Caronte e Cerbero.",
+    "role": "Regia, film con l’IA, montaggio e post"
+   }
   },
   {
    "slug": "eni-commercials",
    "title": "Eni commercials",
-   "role": "",
+   "role": "3D & rendering",
    "year": "2026",
-   "description": "",
+   "description": "A series of commercials for Eni built around friendly characters and a simple message.",
    "cover": {
     "type": "image",
     "src": "media/339511d0-a2bd-4fe1-b00d-fdd1b20c7a8f.webp",
@@ -2174,14 +2278,18 @@
      "h": 1080,
      "poster": "media/p/eni-commercials-KoyucergL77.webp"
     }
-   ]
+   ],
+   "it": {
+    "description": "Una serie di spot per Eni costruiti attorno a personaggi simpatici e a un messaggio semplice.",
+    "role": "3D e render"
+   }
   },
   {
    "slug": "v",
    "title": "Cookies & Cream",
-   "role": "",
+   "role": "3D, rendering & animation",
    "year": "2023",
-   "description": "",
+   "description": "A pop film for the Cookies & Cream packaging: sweets, marshmallows and glossy colours around the box.",
    "cover": {
     "type": "video",
     "src": "media/cover-hd-v.mp4",
@@ -2230,7 +2338,11 @@
      "w": 1800,
      "h": 1012
     }
-   ]
+   ],
+   "it": {
+    "description": "Un film pop per la confezione Cookies & Cream: dolcetti, marshmallow e colori lucidi attorno alla scatola.",
+    "role": "3D, render e animazione"
+   }
   }
  ]
 }

@@ -84,9 +84,12 @@ nav a:hover,nav a[aria-current]{color:var(--ink)}
 .head h1,.big{font-weight:500;font-stretch:118%;font-size:clamp(38px,7.6vw,132px);line-height:.98;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:break-word;margin-left:-.045em}
 .text{font-size:clamp(17px,1.35vw,21px);line-height:1.45;max-width:36em;overflow-wrap:break-word}
 h2.text{font-weight:500;font-stretch:112%;font-size:clamp(24px,2.5vw,42px);line-height:1.12;letter-spacing:-.018em}
-.about-work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(28px,5vw,90px);margin-top:clamp(22px,2.8vw,44px)}
-.facts{color:var(--dim);font-size:clamp(16px,1.15vw,18px);line-height:1.5;overflow-wrap:break-word}
-.facts:only-child{grid-column:1/-1}
+/* Didascalia del lavoro: in fondo alla pagina, piccola */
+.caption{padding:0 var(--edge);margin-top:clamp(36px,4vw,64px);max-width:34rem;font-size:12px;line-height:1.55;color:var(--dim)}
+.caption .text{font-size:inherit;line-height:inherit;max-width:none;margin:0}
+.facts{margin-top:6px;overflow-wrap:break-word;opacity:.75}
+.facts p{margin:0}
+.facts:only-child{margin-top:0}
 main>.text{box-sizing:content-box;padding:0 var(--edge);margin:var(--part) 0}
 main>.text+.text{margin-top:calc(16px - var(--part))}
 main>.text+h2.text{margin-top:var(--part)}
@@ -187,7 +190,7 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
 @media (max-width:640px){
  body{--r:calc(var(--r0,0px)*.7)}
  .tile{--share:var(--s);--n:var(--sn)}
- .split,.about-work,main>.cv,.contact .split{grid-template-columns:minmax(0,1fr)}
+ .split,main>.cv,.contact .split{grid-template-columns:minmax(0,1fr)}
  .contact .portrait{position:static;max-width:62%}
  form input{width:100%}
  .cv ul{grid-column:auto}

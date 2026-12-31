@@ -15,6 +15,7 @@ import {fakeGitHub} from './finto-github.mjs';
 const root=new URL('../',import.meta.url);
 const original=JSON.parse(readFileSync(new URL('content.json',root),'utf8'));
 const fresh=()=>structuredClone(original);
+const blank=()=>{const c=fresh();Object.assign(c.projects.find(p=>p.slug==='tnf'),{role:'',description:'',it:{}});return c;};
 const project=(c,slug)=>c.projects.find(p=>p.slug===slug);
 const site=c=>({'content.json':JSON.stringify(c,null,1)+'\n',...Object.fromEntries(renderSite(c))});
 const open=(gh,token='prova')=>connect({api:'https://api.test',owner:'o',repo:'r',branch:'main',token,fetch:gh.fetch});
@@ -70,8 +71,15 @@ test('ogni foto, filmato e testo del progetto compare nella sua pagina',()=>{
  const h=renderPage(c,'tnf');
  for(const t of ['Set design','Riga uno<br>Riga due','>Titoletto</h2>','>Racconto</p>'])assert.ok(h.includes(t),t);
 });
+test('testo e ruolo del lavoro stanno in fondo alla pagina, come didascalia, prima del lavoro seguente',()=>{
+ const c=fresh(),p=project(c,'tnf');Object.assign(p,{role:'Set design',description:'Didascalia qui'});
+ const h=renderPage(c,'tnf'),cap=h.indexOf('class="caption"'),last=h.lastIndexOf(p.blocks.at(-1).src);
+ assert.ok(cap>last,'dopo l’ultima foto');assert.ok(cap<h.indexOf('class="next"'),'prima del lavoro seguente');
+ assert.ok(h.lastIndexOf('Didascalia qui')>cap&&h.indexOf('Set design')>cap);
+ assert.ok(!renderPage(blank(),'tnf').includes('class="caption"'),'vuota non compare');
+});
 test('ruolo e testo vuoti non lasciano spazi; l’anno compare solo se richiesto',()=>{
- const h=renderPage(original,'tnf');assert.ok(!h.includes('class="facts"'));assert.ok(!h.includes('>2026<'));
+ const h=renderPage(blank(),'tnf');assert.ok(!h.includes('class="facts"'));assert.ok(!h.includes('>2026<'));
  const c=fresh();project(c,'tnf').showYear=true;assert.ok(renderPage(c,'tnf').includes('>2026<'));
 });
 test('le parole della frase diventano collegamenti solo se compaiono nella frase',()=>{
@@ -153,8 +161,8 @@ test('il sito regge anche con un solo progetto, vuoto o senza immagine',()=>{
  c.projects=[];assert.ok(renderPage(c,'home'));
 });
 test('i suggerimenti per i testi vuoti compaiono solo nel pannello',()=>{
- assert.ok(!renderPage(original,'tnf').includes('data-hint'));
- assert.match(renderPage(original,'tnf',{hints:{role:'Ruolo qui',description:'Testo qui'}}),/data-hint[^>]*>Ruolo qui/);
+ assert.ok(!renderPage(blank(),'tnf').includes('data-hint'));
+ assert.match(renderPage(blank(),'tnf',{hints:{role:'Ruolo qui',description:'Testo qui'}}),/data-hint[^>]*>Ruolo qui/);
 });
 test('gli indirizzi nuovi sono puliti, unici e non riservati',()=>{
  assert.equal(slugify('Città & Luce, 2026!',[]),'citta-luce-2026');

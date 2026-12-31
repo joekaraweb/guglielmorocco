@@ -3,7 +3,7 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='31';
+const v='32';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
 export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects',pick:'Pick a project',privacy:'Privacy',en:'EN',it:'IT'};
@@ -262,9 +262,9 @@ function projectPage(content,p,{hints={}}={}){
  const list=visible(content), next=list[(list.indexOf(p)+1)%list.length];
  const text=(k,cls)=>p[k]?`<p class="${cls}">${lines(p[k])}</p>`:hints[k]?`<p class="${cls}" data-hint>${esc(hints[k])}</p>`:'';
  const year=p.showYear&&p.year?`<p class="year">${esc(p.year)}</p>`:'', facts=text('role','role')+year, words=text('description','text');
- return shell(content,{title:`${p.title} | ${label(content,'name')}`,description:p.description,cls:'project',page:p.slug,main:`<div class="head"><h1>${esc(p.title)}</h1>${facts||words?`<div class="about-work">${words}${facts?`<div class="facts">${facts}</div>`:''}</div>`:''}</div>
+ return shell(content,{title:`${p.title} | ${label(content,'name')}`,description:p.description,cls:'project',page:p.slug,main:`<div class="head"><h1>${esc(p.title)}</h1></div>
 ${blocks(p.blocks,p.title)}
-${next&&next!==p?`<a class="next" href="${esc(next.slug)}"><span class="label">${esc(label(content,'next'))}</span><span class="big">${esc(next.title)}</span>${coverMedia(next.cover,next.title,true)}</a>`:''}`});
+${facts||words?`<div class="caption">${words}${facts?`<div class="facts">${facts}</div>`:''}</div>\n`:''}${next&&next!==p?`<a class="next" href="${esc(next.slug)}"><span class="label">${esc(label(content,'next'))}</span><span class="big">${esc(next.title)}</span>${coverMedia(next.cover,next.title,true)}</a>`:''}`});
 }
 
 // About e Contact: la prima foto sta a sinistra, i primi testi accanto, il resto sotto.

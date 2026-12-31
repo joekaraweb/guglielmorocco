@@ -293,8 +293,8 @@ function projectPane(){
  return [
   h('div',{class:'head'},button('Tutti i progetti',()=>go({kind:'projects'}),'back')),
   field('Titolo',p.title,set('title'),{name:'title'}),
-  field('Testo',p.description,set('description'),{name:'description',area:true,placeholder:'Racconta il lavoro in una o due righe',hint:'Compare sotto il titolo. Se è vuoto non si vede.'}),
-  field('Ruolo',p.role,set('role'),{name:'role',area:true,placeholder:'Per esempio: 3D artist, motion design',hint:'Compare accanto al testo. Puoi andare a capo e aggiungere cliente, luogo o collaboratori.'}),
+  field('Testo',p.description,set('description'),{name:'description',area:true,placeholder:'Racconta il lavoro in una o due righe',hint:'Didascalia piccola in fondo alla pagina. Se è vuoto non si vede.'}),
+  field('Ruolo',p.role,set('role'),{name:'role',area:true,placeholder:'Per esempio: 3D artist, motion design',hint:'Compare sotto la didascalia, in fondo alla pagina. Puoi andare a capo e aggiungere cliente, luogo o collaboratori.'}),
   h('h2',{},'Immagine in home'),
   h('div',{class:'coverbox','data-field':'cover'},
    p.cover?h('img',{src:src(p.cover.poster??p.cover.src),alt:'Immagine attuale in home'}):h('span',{class:'empty'},'Nessuna immagine'),
