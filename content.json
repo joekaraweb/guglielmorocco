@@ -828,11 +828,11 @@
    "description": "Music video for Anetha’s “Free Britney” (Mama Told Ya): from a pink mansion at night down into an underwater dream and an explosion of acid-green slime. Technical art by Alessandro Gazzillo.",
    "cover": {
     "type": "image",
-    "src": "media/anetha-free-britney-01-9987d59b.webp",
+    "src": "media/anetha-free-britney-07-cc6898ef.webp",
     "w": 1280,
     "h": 592,
-    "thumb": "media/t/anetha-free-britney-01-9987d59b.webp",
-    "mid": "media/m/anetha-free-britney-01-9987d59b.webp"
+    "thumb": "media/t/anetha-free-britney-07-cc6898ef.webp",
+    "mid": "media/m/anetha-free-britney-07-cc6898ef.webp"
    },
    "tags": [
     "motion-designer"
@@ -866,6 +866,12 @@
     {
      "type": "image",
      "src": "media/anetha-free-britney-04-af341678.webp",
+     "w": 1280,
+     "h": 592
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-07-cc6898ef.webp",
      "w": 1280,
      "h": 592
     },
