@@ -962,6 +962,58 @@
    }
   },
   {
+   "slug": "object-worlds",
+   "title": "Object Worlds",
+   "role": "Concept, art direction & AI imagery",
+   "year": "2027",
+   "description": "A self-initiated campaign for the Teenage Engineering OP-1 synthesizer, told in five visual languages: knolling, inflatable, macro, miniatures and x-ray.",
+   "cover": {
+    "type": "image",
+    "src": "media/object-worlds-op1-01-35d8dd06.webp",
+    "w": 1600,
+    "h": 2000,
+    "thumb": "media/t/object-worlds-op1-01-35d8dd06.webp",
+    "mid": "media/m/object-worlds-op1-01-35d8dd06.webp"
+   },
+   "tags": [],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/object-worlds-op1-01-35d8dd06.webp",
+     "w": 1600,
+     "h": 2000
+    },
+    {
+     "type": "image",
+     "src": "media/object-worlds-op1-02-db4966be.webp",
+     "w": 1600,
+     "h": 2000
+    },
+    {
+     "type": "image",
+     "src": "media/object-worlds-op1-03-49ac3efd.webp",
+     "w": 1600,
+     "h": 2000
+    },
+    {
+     "type": "image",
+     "src": "media/object-worlds-op1-04-df5751cd.webp",
+     "w": 1600,
+     "h": 2000
+    },
+    {
+     "type": "image",
+     "src": "media/object-worlds-op1-05-c5f23957.webp",
+     "w": 1600,
+     "h": 2000
+    }
+   ],
+   "it": {
+    "description": "Progetto personale: una campagna per il sintetizzatore OP-1 di Teenage Engineering, raccontata in cinque linguaggi visivi diversi: knolling, gonfiabile, macro, miniature e raggi X.",
+    "role": "Concept, art direction e immagini con l’IA"
+   }
+  },
+  {
    "slug": "perfume-01",
    "title": "Perfume_01",
    "role": "3D, rendering & animation",
