@@ -509,9 +509,9 @@
   {
    "slug": "evernote",
    "title": "Evernote",
-   "role": "Concept, art direction, 3D & animation",
+   "role": "Concept, art direction, illustration & animation (Illustrator, After Effects), 3D version made with AI",
    "year": "2026",
-   "description": "A short animated film about getting things done, told through a character, his desk and his travels.",
+   "description": "A short animated film about getting things done, told through a character, his desk and his travels. First made in 2D with Illustrator and After Effects, then remade in 3D with AI.",
    "cover": {
     "type": "video",
     "src": "media/loop-evernote.mp4",
@@ -596,8 +596,8 @@
     }
    ],
    "it": {
-    "description": "Un breve film animato su come portare a termine le cose, raccontato da un personaggio, la sua scrivania e i suoi viaggi.",
-    "role": "Concept, art direction, 3D e animazione"
+    "description": "Un breve film animato su come portare a termine le cose, raccontato da un personaggio, la sua scrivania e i suoi viaggi. Nato in 2D con Illustrator e After Effects, poi rifatto in 3D con l’IA.",
+    "role": "Concept, art direction, illustrazione e animazione (Illustrator, After Effects), versione 3D realizzata con l’IA"
    }
   },
   {
