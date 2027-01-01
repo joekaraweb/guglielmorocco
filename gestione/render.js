@@ -3,7 +3,7 @@
 import {widths,sizes} from '../theme/wall.js';
 export const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lines=s=>esc(s).replace(/\r?\n/g,'<br>');
-const v='32';
+const v='33';
 
 // Testi fissi: in content.json si salva solo ciò che cambia.
 export const labels={name:'Guglielmo Rocco',work:'Work',about:'About',contact:'Contact',next:'Next project',all:'Show all',one:'project',many:'projects',pick:'Pick a project',privacy:'Privacy',en:'EN',it:'IT'};
@@ -46,15 +46,16 @@ Contact form. If you write to me, the form sends your name, your email address a
 # Who else handles the data
 Web3Forms (web3forms.com) delivers the access emails and the contact form messages to my inbox. When it does, it also receives your IP address.
 GitHub Pages, by GitHub, Inc., hosts the site and may keep technical logs, including IP addresses, for security.
-Both are based in the United States. The transfer relies on the safeguards they offer under EU law, such as the Standard Contractual Clauses.
+YouTube, by Google, shows the music videos on some project pages, in its privacy-enhanced mode. Opening those pages connects your browser to YouTube, which receives your IP address. If you play a video, YouTube may store cookies or similar data on your device, under its own privacy policy.
+All three are based in the United States. The transfer relies on the safeguards they offer under EU law, such as the Standard Contractual Clauses.
 
 # Cookies and storage
-This site uses no cookies, no analytics, no advertising and no tracking pixels. Fonts and videos are served from this site. Your browser keeps a few technical notes on your device: that you already typed the password, so it is not asked again, and which home page layout you saw last. You can delete them by clearing your browser data for this site.
+This site sets no cookies of its own and uses no analytics, no advertising and no tracking pixels. Fonts and most videos are served from this site; the YouTube videos work as described above. Your browser keeps a few technical notes on your device: that you already typed the password, so it is not asked again, and which home page layout you saw last. You can delete them by clearing your browser data for this site.
 
 # Your rights
 You can ask to see, correct or delete your data, or object to its use, by writing to me through the Contact page. You can also file a complaint with the Italian data protection authority, the Garante per la protezione dei dati personali (garanteprivacy.it).
 
-Last updated: 29 December 2026.`;
+Last updated: 1 January 2027.`;
 // Italiano: ogni oggetto di content.json può avere "it" con la versione italiana dei suoi testi.
 // Un testo senza traduzione resta in inglese; menu, modulo, password e privacy hanno già il loro testo italiano.
 export const itLabels={name:'Guglielmo Rocco',work:'Lavori',about:'Chi sono',contact:'Contatti',next:'Progetto successivo',all:'Mostra tutti',one:'progetto',many:'progetti',pick:'Scegli un progetto',privacy:'Privacy',en:'EN',it:'IT'};
@@ -71,15 +72,16 @@ Il modulo di contatto. Se mi scrivi, il modulo invia il tuo nome, la tua email e
 # Chi altro tratta i dati
 Web3Forms (web3forms.com) recapita alla mia casella le email di accesso e i messaggi del modulo. Nel farlo riceve anche il tuo indirizzo IP.
 GitHub Pages, di GitHub, Inc., ospita il sito e può conservare registri tecnici, compresi gli indirizzi IP, per sicurezza.
-Entrambi hanno sede negli Stati Uniti. Il trasferimento si basa sulle garanzie previste dal diritto europeo, come le clausole contrattuali standard.
+YouTube, di Google, mostra i video musicali in alcune pagine dei progetti, in modalità privacy avanzata. Quando apri quelle pagine il tuo browser si collega a YouTube, che riceve il tuo indirizzo IP. Se fai partire un video, YouTube può salvare cookie o dati simili sul tuo dispositivo, secondo la sua informativa.
+Tutti e tre hanno sede negli Stati Uniti. Il trasferimento si basa sulle garanzie previste dal diritto europeo, come le clausole contrattuali standard.
 
 # Cookie e memoria del browser
-Questo sito non usa cookie, statistiche, pubblicità né pixel di tracciamento. Font e video arrivano da questo sito. Il tuo browser conserva sul dispositivo poche note tecniche: che hai già scritto la password, così non la chiede di nuovo, quale versione della home hai visto l’ultima volta e la lingua che hai scelto. Puoi cancellarle eliminando i dati del browser per questo sito.
+Questo sito non imposta cookie propri e non usa statistiche, pubblicità né pixel di tracciamento. Font e quasi tutti i video arrivano da questo sito; per i video di YouTube vale quanto scritto sopra. Il tuo browser conserva sul dispositivo poche note tecniche: che hai già scritto la password, così non la chiede di nuovo, quale versione della home hai visto l’ultima volta e la lingua che hai scelto. Puoi cancellarle eliminando i dati del browser per questo sito.
 
 # I tuoi diritti
 Puoi chiedere di vedere, correggere o cancellare i tuoi dati, oppure opporti al loro uso, scrivendomi dalla pagina Contatti. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).
 
-Ultimo aggiornamento: 29 dicembre 2026.`;
+Ultimo aggiornamento: 1 gennaio 2027.`;
 const en={labels,formParts,gateParts,privacy:privacyDefault}, it={labels:itLabels,formParts:itFormParts,gateParts:itGateParts,privacy:itPrivacy};
 export const defaults=content=>content.lang==='it'?it:en;
 export const privacyText=content=>content.site.privacy??defaults(content).privacy;
@@ -227,7 +229,12 @@ ${look('flow',`<p class="line">${flow}</p>`)}
 </div>`});
 }
 
+// Video di YouTube: accetta il link in ogni forma (watch, youtu.be, embed, shorts) e tiene solo il codice del video.
+export const youtubeId=u=>String(u??'').trim().match(/^https:\/\/(?:(?:www\.|m\.)?youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})(?![\w-])/)?.[1]??'';
+// Modalità senza cookie di YouTube: niente cookie finché chi guarda non fa partire il video.
+const youtube=(b,alt)=>{const id=youtubeId(b.src);return id&&`<div class="media yt"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&amp;playsinline=1" title="${esc(alt)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;};
 function figure(b,i,style,{alt,first,lazy}){
+ if(b.type==='youtube'){const el=youtube(b,alt);return el?`<figure class="tile" data-b="${i}" style="${style}">${el}${caption(b)}</figure>`:'';}
  const el=b.type==='video'
   ?`<video class="media" controls ${first?'autoplay muted loop ':''}playsinline preload="metadata"${fit(b.poster,'p',b.src,'webp')?` poster="${esc(b.poster)}"`:''} src="${esc(b.src)}" aria-label="${esc(alt)}"></video>`
   :`<img class="media" src="${esc(b.src)}" alt="${esc(b.caption||alt)}"${lazy?' loading="lazy" decoding="async"':''}>`;

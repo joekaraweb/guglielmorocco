@@ -754,6 +754,140 @@
    }
   },
   {
+   "slug": "rezz-orbit",
+   "title": "REZZ – Orbit",
+   "role": "Direction, 3D & animation",
+   "year": "2020",
+   "description": "Official music video for REZZ’s “Orbit”: a journey through deep space, from a lone spaceship and a black hole to a glowing planet where REZZ waits.",
+   "cover": {
+    "type": "image",
+    "src": "media/rezz-orbit-03-f8f933a9.webp",
+    "w": 1280,
+    "h": 580,
+    "thumb": "media/t/rezz-orbit-03-f8f933a9.webp",
+    "mid": "media/m/rezz-orbit-03-f8f933a9.webp"
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "youtube",
+     "src": "https://www.youtube.com/watch?v=HZZLJCSL4Bw",
+     "w": 16,
+     "h": 9,
+     "wide": true
+    },
+    {
+     "type": "image",
+     "src": "media/rezz-orbit-01-cfd408d9.webp",
+     "w": 1280,
+     "h": 580
+    },
+    {
+     "type": "image",
+     "src": "media/rezz-orbit-02-942c216d.webp",
+     "w": 1280,
+     "h": 580
+    },
+    {
+     "type": "image",
+     "src": "media/rezz-orbit-03-f8f933a9.webp",
+     "w": 1280,
+     "h": 580
+    },
+    {
+     "type": "image",
+     "src": "media/rezz-orbit-04-84336768.webp",
+     "w": 1280,
+     "h": 580
+    },
+    {
+     "type": "image",
+     "src": "media/rezz-orbit-05-c21cca0e.webp",
+     "w": 1280,
+     "h": 580
+    },
+    {
+     "type": "image",
+     "src": "media/rezz-orbit-06-a1e40a2c.webp",
+     "w": 1280,
+     "h": 580
+    }
+   ],
+   "it": {
+    "role": "Regia, 3D e animazione",
+    "description": "Video ufficiale di “Orbit” di REZZ: un viaggio nello spazio profondo, da un’astronave solitaria e un buco nero fino a un pianeta luminoso dove ad aspettarci c’è REZZ."
+   }
+  },
+  {
+   "slug": "anetha-free-britney",
+   "title": "Anetha – Free Britney",
+   "role": "Concept, 3D & animation",
+   "year": "2021",
+   "description": "Music video for Anetha’s “Free Britney” (Mama Told Ya): from a pink mansion at night down into an underwater dream and an explosion of acid-green slime. Technical art by Alessandro Gazzillo.",
+   "cover": {
+    "type": "image",
+    "src": "media/anetha-free-britney-01-9987d59b.webp",
+    "w": 1280,
+    "h": 592,
+    "thumb": "media/t/anetha-free-britney-01-9987d59b.webp",
+    "mid": "media/m/anetha-free-britney-01-9987d59b.webp"
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "youtube",
+     "src": "https://www.youtube.com/watch?v=t6TJlKHAgwo",
+     "w": 16,
+     "h": 9,
+     "wide": true
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-01-9987d59b.webp",
+     "w": 1280,
+     "h": 592
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-02-d311d060.webp",
+     "w": 1280,
+     "h": 592
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-03-0abd8bb4.webp",
+     "w": 1280,
+     "h": 592
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-04-af341678.webp",
+     "w": 1280,
+     "h": 592
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-05-69582e54.webp",
+     "w": 1280,
+     "h": 592
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-06-6e2bf9f5.webp",
+     "w": 1280,
+     "h": 592
+    }
+   ],
+   "it": {
+    "role": "Concept, 3D e animazione",
+    "description": "Videoclip di “Free Britney” di Anetha (Mama Told Ya): da una villa rosa nella notte si scivola in un sogno sott’acqua, fino a un’esplosione di slime verde acido. Technical art di Alessandro Gazzillo."
+   }
+  },
+  {
    "slug": "ai-fashion-shootings",
    "title": "AI Fashion Shootings",
    "role": "Concept, art direction & AI imagery",

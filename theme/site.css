@@ -43,6 +43,7 @@ nav a:hover,nav a[aria-current]{color:var(--ink)}
 .tile{--share:var(--l);--n:var(--ln);display:block;width:calc((100% - var(--gap)*(var(--n) - 1))*var(--share) - .05px);position:relative;transition:opacity .45s var(--ease)}
 .tile[hidden]{display:none}
 .tile .media{display:block;width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;background:#0c0c0c}
+.tile .yt{position:relative;overflow:hidden}.tile .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .media,.portrait img{border-radius:var(--r)}
 .title{display:block;margin-top:10px;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
 @media (hover:hover){

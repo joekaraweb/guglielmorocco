@@ -1,6 +1,6 @@
 import config from './config.js';
 import {connect} from './github.js';
-import {renderPage,visible,formPart,formKey,captionAt,captionAlign,labels,statement,aboutText,safeLink,gateParts,gateText,gateKeys,privacyDefault,localize,itLabels,itFormParts,itGateParts,itPrivacy} from './render.js';
+import {renderPage,visible,formPart,formKey,captionAt,captionAlign,labels,statement,aboutText,safeLink,youtubeId,gateParts,gateText,gateKeys,privacyDefault,localize,itLabels,itFormParts,itGateParts,itPrivacy} from './render.js';
 import {hashPassword,newSalt,derive,seal,newToken,tokenHash} from '../theme/gate.js';
 import {slugify,merge3,changes,problems,same} from './model.js';
 import {prepare,still} from './media.js';
@@ -347,13 +347,14 @@ function blocks(owner,slug){
   h('div',{class:'row'},
    button('Aggiungi foto o video',async()=>add(await pickFiles(ACCEPT,true)),'main'),
    button('Aggiungi testo',()=>{change(l=>l.push({type:'text',text:''}));focusField('block-'+(list.length-1));}),
+   inProject&&button('Aggiungi video YouTube',()=>{change(l=>l.push({type:'youtube',src:'',w:16,h:9,wide:true}));focusField('block-'+(list.length-1));}),
    !inProject&&button('Aggiungi elenco (CV)',()=>{change(l=>l.push({type:'cv',title:'',rows:[{year:'',text:''}]}));focusField('block-'+(list.length-1));})));
  box.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();box.classList.add('drop');}});
  box.addEventListener('dragleave',e=>{if(!box.contains(e.relatedTarget))box.classList.remove('drop');});
  box.addEventListener('drop',e=>{box.classList.remove('drop');if(e.dataTransfer.files.length){e.preventDefault();add([...e.dataTransfer.files]);}});
  return box;
 }
-const thumb=b=>b.type==='video'?h('video',{src:src(b.src),preload:'metadata',muted:true}):h('img',{src:src(b.src),alt:'',loading:'lazy',draggable:false});
+const thumb=b=>b.type==='youtube'?h('img',{src:youtubeId(b.src)?`https://i.ytimg.com/vi/${youtubeId(b.src)}/hqdefault.jpg`:'',alt:'',loading:'lazy',draggable:false}):b.type==='video'?h('video',{src:src(b.src),preload:'metadata',muted:true}):h('img',{src:src(b.src),alt:'',loading:'lazy',draggable:false});
 const kept=['caption','captionLink','captionAt','captionAlign','size','wide'];
 // Elenco del CV: un titolo e righe con anno, voce e link facoltativo.
 function cvRows(b,i,change){
@@ -372,19 +373,20 @@ function cvRows(b,i,change){
   h('div',{class:'row'},button('Aggiungi riga',()=>change(l=>{(l[i].rows??=[]).push({year:'',text:''});})))];
 }
 function blockRow(b,i,count,change,slug){
- const names={image:'Foto',video:'Video',text:'Testo',cv:'Elenco'}, media=b.type==='image'||b.type==='video', inProject=S.view.kind==='project', portrait=!inProject&&!i&&b.type==='image';
+ const names={image:'Foto',video:'Video',youtube:'Video YouTube',text:'Testo',cv:'Elenco'}, media=b.type==='image'||b.type==='video', yt=b.type==='youtube', inProject=S.view.kind==='project', portrait=!inProject&&!i&&b.type==='image';
  const put=(k,v,name)=>change(l=>{if(v)l[i][k]=v;else delete l[i][k];},name);
  const replace=async()=>{const [m]=await prepareAll(await pickFiles(ACCEPT),slug);if(m)change(l=>{const t=l[i], old=Object.fromEntries(kept.filter(k=>t[k]).map(k=>[k,t[k]]));for(const k of Object.keys(t))delete t[k];Object.assign(t,m,old);});};
  const place=(k,label,normal,options)=>h('select',{'aria-label':label,onchange:e=>put(k,e.target.value,k+i)},[['',normal],...Object.entries(options)].map(([v,t])=>h('option',{value:v,selected:(b[k]??'')===v},t)));
  // Accanto al ritratto la didascalia parte dal centro, nelle altre foto da sinistra.
  const {[portrait?'center':'left']:normal,...sides}=captionAlign, size=b.size??100;
  return h('div',{class:'block '+b.type,'data-field':'block-'+i},
-  media&&thumb(b),
+  (media||yt)&&thumb(b),
   h('div',{class:'body'},
    b.type==='cv'?cvRows(b,i,change):b.type==='text'?[
     h('textarea',{value:b.text,rows:2,'aria-label':'Testo',placeholder:'Scrivi qui',oninput:e=>{grow(e.target);change(l=>{l[i].text=e.target.value;},'text-'+i);}}),
     check('Titoletto',!!b.heading,v=>{const l=(inProject?project(slug):S.content[S.view.kind]).blocks;if(v)l[i].heading=true;else delete l[i].heading;})]
    :[
+    yt&&h('input',{value:b.src??'',type:'url','aria-label':'Link del video YouTube',placeholder:'Link YouTube, per esempio https://www.youtube.com/watch?v=…',class:b.src&&!youtubeId(b.src)?'bad':'',oninput:e=>{const v=e.target.value.trim();e.target.classList.toggle('bad',!!v&&!youtubeId(v));change(l=>{l[i].src=v;},'yt-'+i);}}),
     h('input',{value:b.caption??'','aria-label':'Didascalia',placeholder:'Didascalia (facoltativa)',oninput:e=>{e.target.nextSibling.hidden=!e.target.value;put('caption',e.target.value,'caption-'+i);}}),
     h('div',{class:'place',hidden:!b.caption},place('captionAt','Posizione della didascalia',b.type==='video'?'Sotto il video':'Sotto la foto',captionAt),place('captionAlign','Allineamento della didascalia',normal,sides),
      h('input',{value:b.captionLink??'',type:'url','aria-label':'Link della didascalia',placeholder:'Link https:// (facoltativo)',class:b.captionLink&&!safeLink(b.captionLink)?'bad':'',oninput:e=>{const v=e.target.value.trim();e.target.classList.toggle('bad',!!v&&!safeLink(v));put('captionLink',v,'caption-link-'+i);}})),

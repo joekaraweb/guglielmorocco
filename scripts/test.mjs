@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {renderSite,renderPage,visible as visible2,localize} from '../gestione/render.js';
+import {renderSite,renderPage,visible as visible2,localize,youtubeId} from '../gestione/render.js';
 import {rows} from '../theme/wall.js';
 import {send} from '../theme/contact.js';
 import {keepStart} from '../theme/start.js';
@@ -67,7 +67,7 @@ test('la home ha ogni progetto una volta, nell’ordine scelto, e le righe non p
 test('ogni foto, filmato e testo del progetto compare nella sua pagina',()=>{
  const c=fresh(),p=project(c,'tnf');
  Object.assign(p,{role:'Set design',description:'Riga uno\nRiga due'});p.blocks.splice(2,0,{type:'text',text:'Titoletto',heading:true},{type:'text',text:'Racconto'});
- for(const q of c.projects){const h=renderPage(c,q.slug);for(const b of q.blocks)if(b.src)assert.ok(h.includes(b.src),q.slug);}
+ for(const q of c.projects){const h=renderPage(c,q.slug);for(const b of q.blocks)if(b.src)assert.ok(h.includes(b.type==='youtube'?'youtube-nocookie.com/embed/'+youtubeId(b.src):b.src),q.slug);}
  const h=renderPage(c,'tnf');
  for(const t of ['Set design','Riga uno<br>Riga due','>Titoletto</h2>','>Racconto</p>'])assert.ok(h.includes(t),t);
 });
@@ -550,4 +550,19 @@ test('in italiano menu, modulo e schermata della password hanno già il loro tes
  assert.match(home,/>Lavori<\/a>/);assert.doesNotMatch(home,/>Works</);
  assert.match(contact,/>Invia<\/button>/);assert.match(home,/Il proprietario riceve/);
  assert.match(renderPage(it,'privacy'),/Chi è il titolare/);
+});
+test('video di YouTube in un progetto: riproduttore senza cookie finché non parte, link di ogni forma',async()=>{
+ const {youtubeId}=await import('../gestione/render.js');
+ assert.equal(youtubeId('https://www.youtube.com/watch?v=HZZLJCSL4Bw'),'HZZLJCSL4Bw');
+ assert.equal(youtubeId('https://youtu.be/t6TJlKHAgwo?si=x'),'t6TJlKHAgwo');
+ assert.equal(youtubeId('https://www.youtube.com/watch?list=RD&v=t6TJlKHAgwo&t=3'),'t6TJlKHAgwo');
+ assert.equal(youtubeId('https://example.com/watch?v=HZZLJCSL4Bw'),'');
+ assert.equal(youtubeId('ciao'),'');
+ const c=fresh(), p=project(c,'tnf');
+ p.blocks.unshift({type:'youtube',src:'https://www.youtube.com/watch?v=HZZLJCSL4Bw',w:16,h:9,wide:true});
+ const html=renderPage(c,'tnf');
+ assert.match(html,/<iframe[^>]+src="https:\/\/www\.youtube-nocookie\.com\/embed\/HZZLJCSL4Bw\?[^"]*"[^>]*allowfullscreen/);
+ assert.match(html,/class="media yt"/);
+ p.blocks[0].src='https://example.com/x';
+ assert.ok(!renderPage(c,'tnf').includes('<iframe'),'un link che non è YouTube non diventa un riproduttore');
 });
