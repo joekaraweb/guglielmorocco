@@ -538,6 +538,152 @@
    }
   },
   {
+   "slug": "tosca-teatro-alla-scala",
+   "title": "Tosca — Teatro alla Scala",
+   "role": "3D model and renders of the triduo, the gilded altar machine of the Te Deum, with its technical drawings, and design sketches of the scenes.",
+   "year": "2019",
+   "description": "Puccini’s Tosca opened the 2019/20 season of Teatro alla Scala on 7 December 2019, conducted by Riccardo Chailly and directed by Davide Livermore, with sets by Giò Forma and Anna Netrebko in the title role. In the Te Deum that closes Act I, the church of Sant’Andrea della Valle is dominated by the triduo: a towering baroque altar machine in gilded wood, crowned by a cross inside a burst of golden rays.",
+   "cover": {
+    "type": "image",
+    "src": "media/tosca-teatro-alla-scala-03-f07e7ce6.webp",
+    "w": 1152,
+    "h": 1800,
+    "thumb": "media/t/tosca-teatro-alla-scala-03-f07e7ce6.webp",
+    "mid": "media/m/tosca-teatro-alla-scala-03-f07e7ce6.webp"
+   },
+   "tags": [
+    "live-experiences"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-01-a75752c5.webp",
+     "w": 800,
+     "h": 525,
+     "caption": "Ph. Brescia e Amisano © Teatro alla Scala"
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-02-a49acb41.webp",
+     "w": 800,
+     "h": 525,
+     "caption": "Ph. Brescia e Amisano © Teatro alla Scala"
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-03-f07e7ce6.webp",
+     "w": 1152,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-04-c7966ada.webp",
+     "w": 1709,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-05-790f4b0f.webp",
+     "w": 1800,
+     "h": 1781
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-06-7b48e67f.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-07-f8e02124.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-08-d1b9e323.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-09-87209031.webp",
+     "w": 1152,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-10-3f25ef3b.webp",
+     "w": 1726,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-11-5f3fdfc6.webp",
+     "w": 1726,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-12-9f66686a.webp",
+     "w": 1800,
+     "h": 1272
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-13-cabf8c0b.webp",
+     "w": 1273,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-14-a278c62e.webp",
+     "w": 1800,
+     "h": 1272
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-15-a01b17bf.webp",
+     "w": 1800,
+     "h": 1272
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-16-bc05d66e.webp",
+     "w": 1800,
+     "h": 1272
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-17-1e42e0b1.webp",
+     "w": 1800,
+     "h": 1272
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-18-fe1da223.webp",
+     "w": 1800,
+     "h": 1272
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-19-e56d184d.webp",
+     "w": 1800,
+     "h": 1272
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-20-dd30e8f7.webp",
+     "w": 1800,
+     "h": 1272
+    }
+   ],
+   "it": {
+    "description": "Tosca di Puccini ha aperto la stagione 2019/20 del Teatro alla Scala il 7 dicembre 2019, diretta da Riccardo Chailly con la regia di Davide Livermore. Le scene sono di Giò Forma e Tosca è Anna Netrebko. Nel Te Deum che chiude il primo atto, la chiesa di Sant’Andrea della Valle è dominata dal triduo: un’enorme macchina d’altare barocca in legno dorato, con in cima una croce dentro una raggiera d’oro.",
+    "role": "Modello 3D e render del triduo, la macchina d’altare dorata del Te Deum, con i suoi disegni tecnici, e bozzetti delle scene."
+   }
+  },
+  {
    "slug": "unum-but-not-today",
    "title": "UNUM - but not today -",
    "role": "Made with AI",
