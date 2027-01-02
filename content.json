@@ -204,6 +204,108 @@
  },
  "projects": [
   {
+   "slug": "tzn-tour-2023",
+   "title": "Tiziano Ferro — TZN Tour 2023",
+   "role": "Real-time content in Depence for the curved LED wall (Lo Stadio, Il Conforto, Stop! Dimentica). I rebuilt the two physical light pods of the stage in the 3D scene and duplicated them as virtual instances, rendered through a camera projection matched to the audience point of view: a forced perspective that extends the rig on screen. The virtual fixtures replicate the pan/tilt, movements and light cues of the real ones.",
+   "year": "2023",
+   "description": "Stadium tour with Giò Forma, built around a giant curved LED wall that folds like a sheet of paper. The videos on the wall extend the real lights on stage, next to photos of the show at San Siro.",
+   "cover": {
+    "type": "image",
+    "src": "media/tzn-tour-2023-01-cdf8730b.webp",
+    "w": 1800,
+    "h": 1132,
+    "thumb": "media/t/tzn-tour-2023-01-cdf8730b.webp",
+    "mid": "media/m/tzn-tour-2023-01-cdf8730b.webp"
+   },
+   "tags": [
+    "live-experiences"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-01-cdf8730b.webp",
+     "w": 1800,
+     "h": 1132
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-02-9d0b29d6.webp",
+     "w": 1800,
+     "h": 532
+    },
+    {
+     "type": "video",
+     "src": "media/tzn-tour-2023-03-9303f91e.mp4",
+     "w": 1920,
+     "h": 568,
+     "poster": "media/p/tzn-tour-2023-03-9303f91e.webp"
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-04-7ca9d335.webp",
+     "w": 1800,
+     "h": 1338,
+     "caption": "Ph. Claudio Santucci"
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-05-e03bb96a.webp",
+     "w": 1800,
+     "h": 1070
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-06-59e9716e.webp",
+     "w": 1800,
+     "h": 532
+    },
+    {
+     "type": "video",
+     "src": "media/tzn-tour-2023-07-1ad80e00.mp4",
+     "w": 1920,
+     "h": 568,
+     "poster": "media/p/tzn-tour-2023-07-1ad80e00.webp"
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-08-642dd8af.webp",
+     "w": 1800,
+     "h": 1338,
+     "caption": "Ph. Claudio Santucci"
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-09-1269db02.webp",
+     "w": 1800,
+     "h": 1426
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-10-7d352156.webp",
+     "w": 1800,
+     "h": 500
+    },
+    {
+     "type": "video",
+     "src": "media/tzn-tour-2023-11-91bf701f.mp4",
+     "w": 1920,
+     "h": 532,
+     "poster": "media/p/tzn-tour-2023-11-91bf701f.webp"
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-12-01dffd68.webp",
+     "w": 2400,
+     "h": 456,
+     "caption": "Ph. Sound&Lite"
+    }
+   ],
+   "it": {
+    "description": "Tour negli stadi con Giò Forma, costruito attorno a un enorme ledwall curvo che si piega come un foglio di carta. I video sul ledwall allungano le luci vere del palco, accanto alle foto dello show a San Siro.",
+    "role": "Contenuti real-time in Depence per il ledwall curvo (Lo Stadio, Il Conforto, Stop! Dimentica). Ho ricostruito nella scena 3D i due pod di luci fisici del palco e li ho duplicati in più istanze virtuali, renderizzate con una camera projection allineata al punto di vista del pubblico: una prospettiva forzata che prolunga il rig sullo schermo. Le luci virtuali replicano pan/tilt, spostamenti e cue di luce di quelle reali."
+   }
+  },
+  {
    "slug": "unum-but-not-today",
    "title": "UNUM - but not today -",
    "role": "Made with AI",
