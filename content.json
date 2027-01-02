@@ -415,6 +415,129 @@
    }
   },
   {
+   "slug": "attila-teatro-alla-scala",
+   "title": "Attila — Teatro alla Scala",
+   "role": "3D model of the bridge, renders and design sketches of the scenes it appears in, and the previz animation of its movements on stage.",
+   "year": "2018",
+   "description": "Verdi’s Attila opened the 2018/19 season of Teatro alla Scala in Milan on 7 December 2018, conducted by Riccardo Chailly and directed by Davide Livermore, with sets by Giò Forma. The story is moved to a twentieth-century city destroyed by war. On stage stands a bombed bridge, half stone arches and half steel trusses. Livermore first wanted it to collapse; after the Morandi bridge disaster in Genoa he changed the scene, and the bridge splits open, leaving a gap.",
+   "cover": {
+    "type": "image",
+    "src": "media/attila-teatro-alla-scala-03-79837fd5.webp",
+    "w": 1800,
+    "h": 1012,
+    "thumb": "media/t/attila-teatro-alla-scala-03-79837fd5.webp",
+    "mid": "media/m/attila-teatro-alla-scala-03-79837fd5.webp"
+   },
+   "tags": [
+    "live-experiences"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-01-f10df9ad.webp",
+     "w": 809,
+     "h": 1200,
+     "caption": "Ph. Brescia e Amisano © Teatro alla Scala"
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-02-70583434.webp",
+     "w": 969,
+     "h": 1200,
+     "caption": "Ph. Brescia e Amisano © Teatro alla Scala"
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-03-79837fd5.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-04-1f84d3a7.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-05-7bce5833.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-06-f73fcc6c.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-07-87a568b8.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-08-df6029d2.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-09-c8c74085.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-10-286674f2.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-11-753ee23f.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-12-c0c1f867.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-13-4916c566.webp",
+     "w": 1280,
+     "h": 720
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-14-c7cc6125.webp",
+     "w": 1800,
+     "h": 1004
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-15-b291b420.webp",
+     "w": 1800,
+     "h": 967
+    },
+    {
+     "type": "video",
+     "src": "media/attila-teatro-alla-scala-16-6b3b59b1.mp4",
+     "w": 1280,
+     "h": 720,
+     "poster": "media/p/attila-teatro-alla-scala-16-6b3b59b1.webp"
+    }
+   ],
+   "it": {
+    "description": "Attila di Verdi ha aperto la stagione 2018/19 del Teatro alla Scala il 7 dicembre 2018, diretto da Riccardo Chailly con la regia di Davide Livermore. Le scene sono di Giò Forma. La storia è spostata in una città del Novecento distrutta dalla guerra. In scena c’è un ponte bombardato, metà arcate di pietra e metà travature in ferro. Livermore all’inizio voleva farlo crollare; dopo il crollo del ponte Morandi a Genova ha cambiato la scena, e il ponte si apre lasciando un vuoto.",
+    "role": "Modello 3D del ponte, render e bozzetti delle scene in cui compare, e l’animazione previz dei suoi movimenti sul palco."
+   }
+  },
+  {
    "slug": "unum-but-not-today",
    "title": "UNUM - but not today -",
    "role": "Made with AI",
