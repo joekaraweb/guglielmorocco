@@ -211,11 +211,11 @@
    "description": "Stadium tour with Giò Forma, built around a giant curved LED wall that folds like a sheet of paper. The videos on the wall extend the real lights on stage, next to photos of the show at San Siro.",
    "cover": {
     "type": "image",
-    "src": "media/tzn-tour-2023-01-cdf8730b.webp",
+    "src": "media/tzn-tour-2023-04-7ca9d335.webp",
     "w": 1800,
-    "h": 1132,
-    "thumb": "media/t/tzn-tour-2023-01-cdf8730b.webp",
-    "mid": "media/m/tzn-tour-2023-01-cdf8730b.webp"
+    "h": 1338,
+    "thumb": "media/t/tzn-tour-2023-04-7ca9d335.webp",
+    "mid": "media/m/tzn-tour-2023-04-7ca9d335.webp"
    },
    "tags": [
     "live-experiences"
@@ -303,6 +303,97 @@
    "it": {
     "description": "Tour negli stadi con Giò Forma, costruito attorno a un enorme ledwall curvo che si piega come un foglio di carta. I video sul ledwall allungano le luci vere del palco, accanto alle foto dello show a San Siro.",
     "role": "Contenuti real-time in Depence per il ledwall curvo (Lo Stadio, Il Conforto, Stop! Dimentica). Ho ricostruito nella scena 3D i due pod di luci fisici del palco e li ho duplicati in più istanze virtuali, renderizzate con una camera projection allineata al punto di vista del pubblico: una prospettiva forzata che prolunga il rig sullo schermo. Le luci virtuali replicano pan/tilt, spostamenti e cue di luce di quelle reali."
+   }
+  },
+  {
+   "slug": "rebotl-timberland",
+   "title": "ReBOTL — Timberland",
+   "role": "3D model of the robot, assembled from iconic design pieces such as the Panton Chair. I then followed the construction and the on-site installation in Piazza XXV Aprile for Milan Design Week.",
+   "year": "2019",
+   "description": "RoBOTL, the sustainability superhero: a six-metre robot designed by Giò Forma for Timberland in Piazza XXV Aprile, Milan, during Design Week 2019. Its name comes from Timberland’s ReBOTL footwear collection, and its body is made of around 8,000 recycled plastic bottles and production scraps from the design industry, recovered with the association Re Mida. Next to it, a Precious Plastic recycling station turned the plastic brought by visitors into keychains and small objects.",
+   "cover": {
+    "type": "image",
+    "src": "media/rebotl-timberland-05-1b851e73.webp",
+    "w": 1800,
+    "h": 1200,
+    "thumb": "media/t/rebotl-timberland-05-1b851e73.webp",
+    "mid": "media/m/rebotl-timberland-05-1b851e73.webp"
+   },
+   "tags": [
+    "branded-environments"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-01-8b28392b.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-02-8459977c.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-03-61b45477.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "video",
+     "src": "media/rebotl-timberland-04-9bdc9097.mp4",
+     "w": 1920,
+     "h": 1080,
+     "poster": "media/p/rebotl-timberland-04-9bdc9097.webp"
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-05-1b851e73.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-06-25462eb4.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-07-2fcf8ba1.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-08-0e9e784a.webp",
+     "w": 1350,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-09-2e54c876.webp",
+     "w": 1350,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-10-aecb8527.webp",
+     "w": 1012,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-11-6353815c.webp",
+     "w": 1012,
+     "h": 1800
+    }
+   ],
+   "it": {
+    "description": "RoBOTL, il supereroe della sostenibilità: un robot alto sei metri progettato da Giò Forma per Timberland in piazza XXV Aprile a Milano, durante la Design Week 2019. Il nome viene dalla collezione di scarpe ReBOTL di Timberland e il corpo è fatto di circa 8.000 bottiglie di plastica riciclata e scarti di produzione dell’industria del design, recuperati con l’associazione Re Mida. Accanto, una stazione di riciclo Precious Plastic trasformava la plastica portata dai visitatori in portachiavi e piccoli oggetti.",
+    "role": "Modello 3D del robot, composto con pezzi iconici del design come la Panton Chair. Poi ho seguito la costruzione e il montaggio dell’installazione in piazza XXV Aprile per la Design Week di Milano."
    }
   },
   {
