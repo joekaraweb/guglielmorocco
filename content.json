@@ -2062,6 +2062,116 @@
    }
   },
   {
+   "slug": "cremonini-portico-san-luca",
+   "title": "Cesare Cremonini — Portico di San Luca",
+   "role": "3D model of the portico, renders, and the previz and programming of the light show on the arches in Depence.",
+   "year": "2023",
+   "description": "In June 2023, for the first Bologna Portici Festival, Cesare Cremonini gave his city a gift: the lights of his stage show lit up the 666 arches of the Portico di San Luca, from the Arco del Meloncello all the way up to the Basilica on the hill. The project was made with Intesa Sanpaolo, in collaboration with the City of Bologna.",
+   "cover": {
+    "type": "video",
+    "src": "media/cremonini-portico-san-luca-07-fc4314a0.mp4",
+    "poster": "media/p/cremonini-portico-san-luca-07-fc4314a0.webp",
+    "w": 1920,
+    "h": 1080,
+    "thumb": "media/t/cremonini-portico-san-luca-07-fc4314a0.webp",
+    "mid": "media/m/cremonini-portico-san-luca-07-fc4314a0.webp",
+    "sm": "media/s/cremonini-portico-san-luca-07-fc4314a0.mp4"
+   },
+   "tags": [
+    "live-experiences"
+   ],
+   "blocks": [
+    {
+     "type": "youtube",
+     "src": "https://www.youtube.com/watch?v=GJtiInbZgV4",
+     "w": 16,
+     "h": 9,
+     "wide": true,
+     "caption": "Video 12Porte"
+    },
+    {
+     "type": "image",
+     "src": "media/cremonini-portico-san-luca-01-b09e92c2.webp",
+     "w": 1800,
+     "h": 950
+    },
+    {
+     "type": "image",
+     "src": "media/cremonini-portico-san-luca-02-0d360940.webp",
+     "w": 1800,
+     "h": 950
+    },
+    {
+     "type": "image",
+     "src": "media/cremonini-portico-san-luca-03-e5e76843.webp",
+     "w": 1800,
+     "h": 950
+    },
+    {
+     "type": "image",
+     "src": "media/cremonini-portico-san-luca-04-6c065626.webp",
+     "w": 1800,
+     "h": 950
+    },
+    {
+     "type": "image",
+     "src": "media/cremonini-portico-san-luca-05-cf4c4aea.webp",
+     "w": 1800,
+     "h": 950
+    },
+    {
+     "type": "video",
+     "src": "media/cremonini-portico-san-luca-06-eb7860ff.mp4",
+     "w": 1920,
+     "h": 1080,
+     "poster": "media/p/cremonini-portico-san-luca-06-eb7860ff.webp"
+    },
+    {
+     "type": "video",
+     "src": "media/cremonini-portico-san-luca-07-fc4314a0.mp4",
+     "w": 1920,
+     "h": 1080,
+     "poster": "media/p/cremonini-portico-san-luca-07-fc4314a0.webp"
+    },
+    {
+     "type": "video",
+     "src": "media/cremonini-portico-san-luca-08-7589cf10.mp4",
+     "w": 1920,
+     "h": 1080,
+     "poster": "media/p/cremonini-portico-san-luca-08-7589cf10.webp"
+    },
+    {
+     "type": "video",
+     "src": "media/cremonini-portico-san-luca-09-7203b2b0.mp4",
+     "w": 1920,
+     "h": 1080,
+     "poster": "media/p/cremonini-portico-san-luca-09-7203b2b0.webp"
+    },
+    {
+     "type": "image",
+     "src": "media/cremonini-portico-san-luca-10-8084c5f8.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/cremonini-portico-san-luca-11-5c5ebed5.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/cremonini-portico-san-luca-12-4da29b02.webp",
+     "w": 1800,
+     "h": 1012
+    }
+   ],
+   "it": {
+    "description": "Nel giugno 2023, per il primo Bologna Portici Festival, Cesare Cremonini ha fatto un regalo alla sua città: le luci del suo palco hanno acceso i 666 archi del portico di San Luca, dall’Arco del Meloncello fino alla Basilica sul colle. Il progetto è nato con Intesa Sanpaolo, in collaborazione con il Comune di Bologna.",
+    "role": "Modello 3D del portico, render, previsualizzazione e programmazione in Depence dello show di luci sugli archi."
+   }
+  },
+  {
    "slug": "m",
    "title": "A2G",
    "role": "Concept, art direction & 3D",
