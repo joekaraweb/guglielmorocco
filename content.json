@@ -204,444 +204,6 @@
  },
  "projects": [
   {
-   "slug": "tzn-tour-2023",
-   "title": "Tiziano Ferro — TZN Tour 2023",
-   "role": "Real-time content in Depence for the curved LED wall (Lo Stadio, Il Conforto, Stop! Dimentica). I rebuilt the two physical light pods of the stage in the 3D scene and duplicated them as virtual instances, rendered through a camera projection matched to the audience point of view: a forced perspective that extends the rig on screen. The virtual fixtures replicate the pan/tilt, movements and light cues of the real ones.",
-   "year": "2023",
-   "description": "Stadium tour with Giò Forma, built around a giant curved LED wall that folds like a sheet of paper. The videos on the wall extend the real lights on stage, next to photos of the show at San Siro.",
-   "cover": {
-    "type": "image",
-    "src": "media/tzn-tour-2023-15-2bda5de2.webp",
-    "w": 935,
-    "h": 702,
-    "thumb": "media/t/tzn-tour-2023-15-2bda5de2.webp",
-    "mid": "media/m/tzn-tour-2023-15-2bda5de2.webp"
-   },
-   "tags": [
-    "live-experiences"
-   ],
-   "blocks": [
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-02-9d0b29d6.webp",
-     "w": 1800,
-     "h": 532
-    },
-    {
-     "type": "video",
-     "src": "media/tzn-tour-2023-03-9303f91e.mp4",
-     "w": 1920,
-     "h": 568,
-     "poster": "media/p/tzn-tour-2023-03-9303f91e.webp"
-    },
-    {
-     "type": "video",
-     "src": "media/tzn-tour-2023-14-60f52d4c.mp4",
-     "w": 1080,
-     "h": 810,
-     "poster": "media/p/tzn-tour-2023-14-60f52d4c.webp"
-    },
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-05-e03bb96a.webp",
-     "w": 1800,
-     "h": 1070
-    },
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-06-59e9716e.webp",
-     "w": 1800,
-     "h": 532
-    },
-    {
-     "type": "video",
-     "src": "media/tzn-tour-2023-07-1ad80e00.mp4",
-     "w": 1920,
-     "h": 568,
-     "poster": "media/p/tzn-tour-2023-07-1ad80e00.webp"
-    },
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-15-2bda5de2.webp",
-     "w": 935,
-     "h": 702
-    },
-    {
-     "type": "video",
-     "src": "media/tzn-tour-2023-16-8699a0d2.mp4",
-     "w": 1080,
-     "h": 810,
-     "poster": "media/p/tzn-tour-2023-16-8699a0d2.webp"
-    },
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-09-1269db02.webp",
-     "w": 1800,
-     "h": 1426
-    },
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-10-7d352156.webp",
-     "w": 1800,
-     "h": 500
-    },
-    {
-     "type": "video",
-     "src": "media/tzn-tour-2023-11-91bf701f.mp4",
-     "w": 1920,
-     "h": 532,
-     "poster": "media/p/tzn-tour-2023-11-91bf701f.webp"
-    },
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-17-1d0c32a3.webp",
-     "w": 1342,
-     "h": 1065
-    },
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-18-87ec35f6.webp",
-     "w": 1440,
-     "h": 1080
-    },
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-19-5606b984.webp",
-     "w": 1800,
-     "h": 802
-    },
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-20-d611bbdc.webp",
-     "w": 1800,
-     "h": 600,
-     "caption": "Ph. Sound&Lite"
-    }
-   ],
-   "it": {
-    "description": "Tour negli stadi con Giò Forma, costruito attorno a un enorme ledwall curvo che si piega come un foglio di carta. I video sul ledwall allungano le luci vere del palco, accanto alle foto dello show a San Siro.",
-    "role": "Contenuti real-time in Depence per il ledwall curvo (Lo Stadio, Il Conforto, Stop! Dimentica). Ho ricostruito nella scena 3D i due pod di luci fisici del palco e li ho duplicati in più istanze virtuali, renderizzate con una camera projection allineata al punto di vista del pubblico: una prospettiva forzata che prolunga il rig sullo schermo. Le luci virtuali replicano pan/tilt, spostamenti e cue di luce di quelle reali."
-   }
-  },
-  {
-   "slug": "rebotl-timberland",
-   "title": "ReBOTL — Timberland",
-   "role": "3D model of the robot, assembled from iconic design pieces such as the Panton Chair. I then followed the construction and the on-site installation in Piazza XXV Aprile for Milan Design Week.",
-   "year": "2019",
-   "description": "RoBOTL, the sustainability superhero: a six-metre robot designed by Giò Forma for Timberland in Piazza XXV Aprile, Milan, during Design Week 2019. Its name comes from Timberland’s ReBOTL footwear collection, and its body is made of around 8,000 recycled plastic bottles and production scraps from the design industry, recovered with the association Re Mida. Next to it, a Precious Plastic recycling station turned the plastic brought by visitors into keychains and small objects.",
-   "cover": {
-    "type": "image",
-    "src": "media/rebotl-timberland-05-1b851e73.webp",
-    "w": 1800,
-    "h": 1200,
-    "thumb": "media/t/rebotl-timberland-05-1b851e73.webp",
-    "mid": "media/m/rebotl-timberland-05-1b851e73.webp"
-   },
-   "tags": [
-    "branded-environments"
-   ],
-   "blocks": [
-    {
-     "type": "image",
-     "src": "media/rebotl-timberland-05-1b851e73.webp",
-     "w": 1800,
-     "h": 1200
-    },
-    {
-     "type": "image",
-     "src": "media/rebotl-timberland-06-25462eb4.webp",
-     "w": 1800,
-     "h": 1200
-    },
-    {
-     "type": "image",
-     "src": "media/rebotl-timberland-07-2fcf8ba1.webp",
-     "w": 1800,
-     "h": 1200
-    },
-    {
-     "type": "image",
-     "src": "media/rebotl-timberland-08-0e9e784a.webp",
-     "w": 1350,
-     "h": 1800
-    },
-    {
-     "type": "image",
-     "src": "media/rebotl-timberland-09-2e54c876.webp",
-     "w": 1350,
-     "h": 1800
-    },
-    {
-     "type": "image",
-     "src": "media/rebotl-timberland-10-aecb8527.webp",
-     "w": 1012,
-     "h": 1800
-    },
-    {
-     "type": "image",
-     "src": "media/rebotl-timberland-11-6353815c.webp",
-     "w": 1012,
-     "h": 1800
-    },
-    {
-     "type": "image",
-     "src": "media/rebotl-timberland-01-8b28392b.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/rebotl-timberland-02-8459977c.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/rebotl-timberland-03-61b45477.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "video",
-     "src": "media/rebotl-timberland-04-9bdc9097.mp4",
-     "w": 1920,
-     "h": 1080,
-     "poster": "media/p/rebotl-timberland-04-9bdc9097.webp"
-    }
-   ],
-   "it": {
-    "description": "RoBOTL, il supereroe della sostenibilità: un robot alto sei metri progettato da Giò Forma per Timberland in piazza XXV Aprile a Milano, durante la Design Week 2019. Il nome viene dalla collezione di scarpe ReBOTL di Timberland e il corpo è fatto di circa 8.000 bottiglie di plastica riciclata e scarti di produzione dell’industria del design, recuperati con l’associazione Re Mida. Accanto, una stazione di riciclo Precious Plastic trasformava la plastica portata dai visitatori in portachiavi e piccoli oggetti.",
-    "role": "Modello 3D del robot, composto con pezzi iconici del design come la Panton Chair. Poi ho seguito la costruzione e il montaggio dell’installazione in piazza XXV Aprile per la Design Week di Milano."
-   }
-  },
-  {
-   "slug": "attila-teatro-alla-scala",
-   "title": "Attila — Teatro alla Scala",
-   "role": "3D model of the bridge, renders and design sketches of the scenes it appears in, and the previz animation of its movements on stage.",
-   "year": "2018",
-   "description": "Verdi’s Attila opened the 2018/19 season of Teatro alla Scala in Milan on 7 December 2018, conducted by Riccardo Chailly and directed by Davide Livermore, with sets by Giò Forma. The story is moved to a twentieth-century city destroyed by war. On stage stands a bombed bridge, half stone arches and half steel trusses. Livermore first wanted it to collapse; after the Morandi bridge disaster in Genoa he changed the scene, and the bridge splits open, leaving a gap.",
-   "cover": {
-    "type": "image",
-    "src": "media/attila-teatro-alla-scala-09-c8c74085.webp",
-    "w": 1800,
-    "h": 1012,
-    "thumb": "media/t/attila-teatro-alla-scala-09-c8c74085.webp",
-    "mid": "media/m/attila-teatro-alla-scala-09-c8c74085.webp"
-   },
-   "tags": [
-    "live-experiences"
-   ],
-   "blocks": [
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-01-f10df9ad.webp",
-     "w": 809,
-     "h": 1200,
-     "caption": "Ph. Brescia e Amisano © Teatro alla Scala"
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-02-70583434.webp",
-     "w": 969,
-     "h": 1200,
-     "caption": "Ph. Brescia e Amisano © Teatro alla Scala"
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-03-79837fd5.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-04-1f84d3a7.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-05-7bce5833.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-06-f73fcc6c.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-07-87a568b8.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-08-df6029d2.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-09-c8c74085.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-10-286674f2.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-11-753ee23f.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-12-c0c1f867.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-13-4916c566.webp",
-     "w": 1280,
-     "h": 720
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-14-c7cc6125.webp",
-     "w": 1800,
-     "h": 1004
-    },
-    {
-     "type": "image",
-     "src": "media/attila-teatro-alla-scala-15-b291b420.webp",
-     "w": 1800,
-     "h": 967
-    },
-    {
-     "type": "video",
-     "src": "media/attila-teatro-alla-scala-16-6b3b59b1.mp4",
-     "w": 1280,
-     "h": 720,
-     "poster": "media/p/attila-teatro-alla-scala-16-6b3b59b1.webp"
-    }
-   ],
-   "it": {
-    "description": "Attila di Verdi ha aperto la stagione 2018/19 del Teatro alla Scala il 7 dicembre 2018, diretto da Riccardo Chailly con la regia di Davide Livermore. Le scene sono di Giò Forma. La storia è spostata in una città del Novecento distrutta dalla guerra. In scena c’è un ponte bombardato, metà arcate di pietra e metà travature in ferro. Livermore all’inizio voleva farlo crollare; dopo il crollo del ponte Morandi a Genova ha cambiato la scena, e il ponte si apre lasciando un vuoto.",
-    "role": "Modello 3D del ponte, render e bozzetti delle scene in cui compare, e l’animazione previz dei suoi movimenti sul palco."
-   }
-  },
-  {
-   "slug": "tosca-teatro-alla-scala",
-   "title": "Tosca — Teatro alla Scala",
-   "role": "3D model and renders of the triduo, the gilded altar machine of the Te Deum, with its technical drawings, and design sketches of the scenes.",
-   "year": "2019",
-   "description": "Puccini’s Tosca opened the 2019/20 season of Teatro alla Scala on 7 December 2019, conducted by Riccardo Chailly and directed by Davide Livermore, with sets by Giò Forma and Anna Netrebko in the title role. In the Te Deum that closes Act I, the church of Sant’Andrea della Valle is dominated by the triduo: a towering baroque altar machine in gilded wood, crowned by a cross inside a burst of golden rays.",
-   "cover": {
-    "type": "image",
-    "src": "media/tosca-teatro-alla-scala-03-f07e7ce6.webp",
-    "w": 1152,
-    "h": 1800,
-    "thumb": "media/t/tosca-teatro-alla-scala-03-f07e7ce6.webp",
-    "mid": "media/m/tosca-teatro-alla-scala-03-f07e7ce6.webp"
-   },
-   "tags": [
-    "live-experiences"
-   ],
-   "blocks": [
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-01-a75752c5.webp",
-     "w": 800,
-     "h": 525,
-     "caption": "Ph. Brescia e Amisano © Teatro alla Scala"
-    },
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-02-a49acb41.webp",
-     "w": 800,
-     "h": 525,
-     "caption": "Ph. Brescia e Amisano © Teatro alla Scala"
-    },
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-03-f07e7ce6.webp",
-     "w": 1152,
-     "h": 1800
-    },
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-04-c7966ada.webp",
-     "w": 1709,
-     "h": 1800
-    },
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-05-790f4b0f.webp",
-     "w": 1800,
-     "h": 1781
-    },
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-06-7b48e67f.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-07-f8e02124.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-08-d1b9e323.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-09-87209031.webp",
-     "w": 1152,
-     "h": 1800
-    },
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-10-3f25ef3b.webp",
-     "w": 1726,
-     "h": 1800
-    },
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-11-5f3fdfc6.webp",
-     "w": 1726,
-     "h": 1800
-    },
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-12-9f66686a.webp",
-     "w": 1800,
-     "h": 1272
-    },
-    {
-     "type": "image",
-     "src": "media/tosca-teatro-alla-scala-13-cabf8c0b.webp",
-     "w": 1273,
-     "h": 1800
-    }
-   ],
-   "it": {
-    "description": "Tosca di Puccini ha aperto la stagione 2019/20 del Teatro alla Scala il 7 dicembre 2019, diretta da Riccardo Chailly con la regia di Davide Livermore. Le scene sono di Giò Forma e Tosca è Anna Netrebko. Nel Te Deum che chiude il primo atto, la chiesa di Sant’Andrea della Valle è dominata dal triduo: un’enorme macchina d’altare barocca in legno dorato, con in cima una croce dentro una raggiera d’oro.",
-    "role": "Modello 3D e render del triduo, la macchina d’altare dorata del Te Deum, con i suoi disegni tecnici, e bozzetti delle scene."
-   }
-  },
-  {
    "slug": "unum-but-not-today",
    "title": "UNUM - but not today -",
    "role": "Made with AI",
@@ -1192,146 +754,6 @@
    }
   },
   {
-   "slug": "rezz-orbit",
-   "title": "REZZ – Orbit",
-   "role": "Direction, 3D & animation",
-   "year": "2020",
-   "description": "Official music video for REZZ’s “Orbit”: a journey through deep space, from a lone spaceship and a black hole to a glowing planet where REZZ waits.",
-   "cover": {
-    "type": "image",
-    "src": "media/rezz-orbit-03-f8f933a9.webp",
-    "w": 1280,
-    "h": 580,
-    "thumb": "media/t/rezz-orbit-03-f8f933a9.webp",
-    "mid": "media/m/rezz-orbit-03-f8f933a9.webp"
-   },
-   "tags": [
-    "motion-designer"
-   ],
-   "blocks": [
-    {
-     "type": "youtube",
-     "src": "https://www.youtube.com/watch?v=HZZLJCSL4Bw",
-     "w": 16,
-     "h": 9,
-     "wide": true
-    },
-    {
-     "type": "image",
-     "src": "media/rezz-orbit-01-cfd408d9.webp",
-     "w": 1280,
-     "h": 580
-    },
-    {
-     "type": "image",
-     "src": "media/rezz-orbit-02-942c216d.webp",
-     "w": 1280,
-     "h": 580
-    },
-    {
-     "type": "image",
-     "src": "media/rezz-orbit-03-f8f933a9.webp",
-     "w": 1280,
-     "h": 580
-    },
-    {
-     "type": "image",
-     "src": "media/rezz-orbit-04-84336768.webp",
-     "w": 1280,
-     "h": 580
-    },
-    {
-     "type": "image",
-     "src": "media/rezz-orbit-05-c21cca0e.webp",
-     "w": 1280,
-     "h": 580
-    },
-    {
-     "type": "image",
-     "src": "media/rezz-orbit-06-a1e40a2c.webp",
-     "w": 1280,
-     "h": 580
-    }
-   ],
-   "it": {
-    "role": "Regia, 3D e animazione",
-    "description": "Video ufficiale di “Orbit” di REZZ: un viaggio nello spazio profondo, da un’astronave solitaria e un buco nero fino a un pianeta luminoso dove ad aspettarci c’è REZZ."
-   }
-  },
-  {
-   "slug": "anetha-free-britney",
-   "title": "Anetha – Free Britney",
-   "role": "Concept, 3D & animation",
-   "year": "2021",
-   "description": "Music video for Anetha’s “Free Britney” (Mama Told Ya): from a pink mansion at night down into an underwater dream and an explosion of acid-green slime. Technical art by Alessandro Gazzillo.",
-   "cover": {
-    "type": "image",
-    "src": "media/anetha-free-britney-07-cc6898ef.webp",
-    "w": 1280,
-    "h": 592,
-    "thumb": "media/t/anetha-free-britney-07-cc6898ef.webp",
-    "mid": "media/m/anetha-free-britney-07-cc6898ef.webp"
-   },
-   "tags": [
-    "motion-designer"
-   ],
-   "blocks": [
-    {
-     "type": "youtube",
-     "src": "https://www.youtube.com/watch?v=t6TJlKHAgwo",
-     "w": 16,
-     "h": 9,
-     "wide": true
-    },
-    {
-     "type": "image",
-     "src": "media/anetha-free-britney-01-9987d59b.webp",
-     "w": 1280,
-     "h": 592
-    },
-    {
-     "type": "image",
-     "src": "media/anetha-free-britney-02-d311d060.webp",
-     "w": 1280,
-     "h": 592
-    },
-    {
-     "type": "image",
-     "src": "media/anetha-free-britney-03-0abd8bb4.webp",
-     "w": 1280,
-     "h": 592
-    },
-    {
-     "type": "image",
-     "src": "media/anetha-free-britney-04-af341678.webp",
-     "w": 1280,
-     "h": 592
-    },
-    {
-     "type": "image",
-     "src": "media/anetha-free-britney-07-cc6898ef.webp",
-     "w": 1280,
-     "h": 592
-    },
-    {
-     "type": "image",
-     "src": "media/anetha-free-britney-05-69582e54.webp",
-     "w": 1280,
-     "h": 592
-    },
-    {
-     "type": "image",
-     "src": "media/anetha-free-britney-06-6e2bf9f5.webp",
-     "w": 1280,
-     "h": 592
-    }
-   ],
-   "it": {
-    "role": "Concept, 3D e animazione",
-    "description": "Videoclip di “Free Britney” di Anetha (Mama Told Ya): da una villa rosa nella notte si scivola in un sogno sott’acqua, fino a un’esplosione di slime verde acido. Technical art di Alessandro Gazzillo."
-   }
-  },
-  {
    "slug": "ai-fashion-shootings",
    "title": "AI Fashion Shootings",
    "role": "Concept, art direction & AI imagery",
@@ -1536,58 +958,6 @@
    ],
    "it": {
     "description": "Editoriali di moda costruiti interamente con l’IA generativa, dal casting al set.",
-    "role": "Concept, art direction e immagini con l’IA"
-   }
-  },
-  {
-   "slug": "object-worlds",
-   "title": "Object Worlds",
-   "role": "Concept, art direction & AI imagery",
-   "year": "2027",
-   "description": "A self-initiated campaign for the Teenage Engineering OP-1 synthesizer, told in five visual languages: knolling, inflatable, macro, miniatures and x-ray.",
-   "cover": {
-    "type": "image",
-    "src": "media/object-worlds-op1-01-35d8dd06.webp",
-    "w": 1600,
-    "h": 2000,
-    "thumb": "media/t/object-worlds-op1-01-35d8dd06.webp",
-    "mid": "media/m/object-worlds-op1-01-35d8dd06.webp"
-   },
-   "tags": [],
-   "blocks": [
-    {
-     "type": "image",
-     "src": "media/object-worlds-op1-01-35d8dd06.webp",
-     "w": 1600,
-     "h": 2000
-    },
-    {
-     "type": "image",
-     "src": "media/object-worlds-op1-02-db4966be.webp",
-     "w": 1600,
-     "h": 2000
-    },
-    {
-     "type": "image",
-     "src": "media/object-worlds-op1-03-49ac3efd.webp",
-     "w": 1600,
-     "h": 2000
-    },
-    {
-     "type": "image",
-     "src": "media/object-worlds-op1-04-df5751cd.webp",
-     "w": 1600,
-     "h": 2000
-    },
-    {
-     "type": "image",
-     "src": "media/object-worlds-op1-05-c5f23957.webp",
-     "w": 1600,
-     "h": 2000
-    }
-   ],
-   "it": {
-    "description": "Progetto personale: una campagna per il sintetizzatore OP-1 di Teenage Engineering, raccontata in cinque linguaggi visivi diversi: knolling, gonfiabile, macro, miniature e raggi X.",
     "role": "Concept, art direction e immagini con l’IA"
    }
   },
@@ -2059,6 +1429,636 @@
    "it": {
     "description": "Un sistema di sedute modulari ispirato ai tasti della tastiera, dall’idea agli esplosi e ai dettagli costruttivi in scala 1:5.",
     "role": "Progetto, 3D, tavole tecniche e immagini con l’IA"
+   }
+  },
+  {
+   "slug": "tzn-tour-2023",
+   "title": "Tiziano Ferro — TZN Tour 2023",
+   "role": "Real-time content in Depence for the curved LED wall (Lo Stadio, Il Conforto, Stop! Dimentica). I rebuilt the two physical light pods of the stage in the 3D scene and duplicated them as virtual instances, rendered through a camera projection matched to the audience point of view: a forced perspective that extends the rig on screen. The virtual fixtures replicate the pan/tilt, movements and light cues of the real ones.",
+   "year": "2023",
+   "description": "Stadium tour with Giò Forma, built around a giant curved LED wall that folds like a sheet of paper. The videos on the wall extend the real lights on stage, next to photos of the show at San Siro.",
+   "cover": {
+    "type": "image",
+    "src": "media/tzn-tour-2023-15-2bda5de2.webp",
+    "w": 935,
+    "h": 702,
+    "thumb": "media/t/tzn-tour-2023-15-2bda5de2.webp",
+    "mid": "media/m/tzn-tour-2023-15-2bda5de2.webp"
+   },
+   "tags": [
+    "live-experiences"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-02-9d0b29d6.webp",
+     "w": 1800,
+     "h": 532
+    },
+    {
+     "type": "video",
+     "src": "media/tzn-tour-2023-03-9303f91e.mp4",
+     "w": 1920,
+     "h": 568,
+     "poster": "media/p/tzn-tour-2023-03-9303f91e.webp"
+    },
+    {
+     "type": "video",
+     "src": "media/tzn-tour-2023-14-60f52d4c.mp4",
+     "w": 1080,
+     "h": 810,
+     "poster": "media/p/tzn-tour-2023-14-60f52d4c.webp"
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-05-e03bb96a.webp",
+     "w": 1800,
+     "h": 1070
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-06-59e9716e.webp",
+     "w": 1800,
+     "h": 532
+    },
+    {
+     "type": "video",
+     "src": "media/tzn-tour-2023-07-1ad80e00.mp4",
+     "w": 1920,
+     "h": 568,
+     "poster": "media/p/tzn-tour-2023-07-1ad80e00.webp"
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-15-2bda5de2.webp",
+     "w": 935,
+     "h": 702
+    },
+    {
+     "type": "video",
+     "src": "media/tzn-tour-2023-16-8699a0d2.mp4",
+     "w": 1080,
+     "h": 810,
+     "poster": "media/p/tzn-tour-2023-16-8699a0d2.webp"
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-09-1269db02.webp",
+     "w": 1800,
+     "h": 1426
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-10-7d352156.webp",
+     "w": 1800,
+     "h": 500
+    },
+    {
+     "type": "video",
+     "src": "media/tzn-tour-2023-11-91bf701f.mp4",
+     "w": 1920,
+     "h": 532,
+     "poster": "media/p/tzn-tour-2023-11-91bf701f.webp"
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-17-1d0c32a3.webp",
+     "w": 1342,
+     "h": 1065
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-18-87ec35f6.webp",
+     "w": 1440,
+     "h": 1080
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-19-5606b984.webp",
+     "w": 1800,
+     "h": 802
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-20-d611bbdc.webp",
+     "w": 1800,
+     "h": 600,
+     "caption": "Ph. Sound&Lite"
+    }
+   ],
+   "it": {
+    "description": "Tour negli stadi con Giò Forma, costruito attorno a un enorme ledwall curvo che si piega come un foglio di carta. I video sul ledwall allungano le luci vere del palco, accanto alle foto dello show a San Siro.",
+    "role": "Contenuti real-time in Depence per il ledwall curvo (Lo Stadio, Il Conforto, Stop! Dimentica). Ho ricostruito nella scena 3D i due pod di luci fisici del palco e li ho duplicati in più istanze virtuali, renderizzate con una camera projection allineata al punto di vista del pubblico: una prospettiva forzata che prolunga il rig sullo schermo. Le luci virtuali replicano pan/tilt, spostamenti e cue di luce di quelle reali."
+   }
+  },
+  {
+   "slug": "rebotl-timberland",
+   "title": "ReBOTL — Timberland",
+   "role": "3D model of the robot, assembled from iconic design pieces such as the Panton Chair. I then followed the construction and the on-site installation in Piazza XXV Aprile for Milan Design Week.",
+   "year": "2019",
+   "description": "RoBOTL, the sustainability superhero: a six-metre robot designed by Giò Forma for Timberland in Piazza XXV Aprile, Milan, during Design Week 2019. Its name comes from Timberland’s ReBOTL footwear collection, and its body is made of around 8,000 recycled plastic bottles and production scraps from the design industry, recovered with the association Re Mida. Next to it, a Precious Plastic recycling station turned the plastic brought by visitors into keychains and small objects.",
+   "cover": {
+    "type": "image",
+    "src": "media/rebotl-timberland-05-1b851e73.webp",
+    "w": 1800,
+    "h": 1200,
+    "thumb": "media/t/rebotl-timberland-05-1b851e73.webp",
+    "mid": "media/m/rebotl-timberland-05-1b851e73.webp"
+   },
+   "tags": [
+    "branded-environments"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-05-1b851e73.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-06-25462eb4.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-07-2fcf8ba1.webp",
+     "w": 1800,
+     "h": 1200
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-08-0e9e784a.webp",
+     "w": 1350,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-09-2e54c876.webp",
+     "w": 1350,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-10-aecb8527.webp",
+     "w": 1012,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-11-6353815c.webp",
+     "w": 1012,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-01-8b28392b.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-02-8459977c.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-03-61b45477.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "video",
+     "src": "media/rebotl-timberland-04-9bdc9097.mp4",
+     "w": 1920,
+     "h": 1080,
+     "poster": "media/p/rebotl-timberland-04-9bdc9097.webp"
+    }
+   ],
+   "it": {
+    "description": "RoBOTL, il supereroe della sostenibilità: un robot alto sei metri progettato da Giò Forma per Timberland in piazza XXV Aprile a Milano, durante la Design Week 2019. Il nome viene dalla collezione di scarpe ReBOTL di Timberland e il corpo è fatto di circa 8.000 bottiglie di plastica riciclata e scarti di produzione dell’industria del design, recuperati con l’associazione Re Mida. Accanto, una stazione di riciclo Precious Plastic trasformava la plastica portata dai visitatori in portachiavi e piccoli oggetti.",
+    "role": "Modello 3D del robot, composto con pezzi iconici del design come la Panton Chair. Poi ho seguito la costruzione e il montaggio dell’installazione in piazza XXV Aprile per la Design Week di Milano."
+   }
+  },
+  {
+   "slug": "attila-teatro-alla-scala",
+   "title": "Attila — Teatro alla Scala",
+   "role": "3D model of the bridge, renders and design sketches of the scenes it appears in, and the previz animation of its movements on stage.",
+   "year": "2018",
+   "description": "Verdi’s Attila opened the 2018/19 season of Teatro alla Scala in Milan on 7 December 2018, conducted by Riccardo Chailly and directed by Davide Livermore, with sets by Giò Forma. The story is moved to a twentieth-century city destroyed by war. On stage stands a bombed bridge, half stone arches and half steel trusses. Livermore first wanted it to collapse; after the Morandi bridge disaster in Genoa he changed the scene, and the bridge splits open, leaving a gap.",
+   "cover": {
+    "type": "image",
+    "src": "media/attila-teatro-alla-scala-09-c8c74085.webp",
+    "w": 1800,
+    "h": 1012,
+    "thumb": "media/t/attila-teatro-alla-scala-09-c8c74085.webp",
+    "mid": "media/m/attila-teatro-alla-scala-09-c8c74085.webp"
+   },
+   "tags": [
+    "live-experiences"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-01-f10df9ad.webp",
+     "w": 809,
+     "h": 1200,
+     "caption": "Ph. Brescia e Amisano © Teatro alla Scala"
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-02-70583434.webp",
+     "w": 969,
+     "h": 1200,
+     "caption": "Ph. Brescia e Amisano © Teatro alla Scala"
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-03-79837fd5.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-04-1f84d3a7.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-05-7bce5833.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-06-f73fcc6c.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-07-87a568b8.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-08-df6029d2.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-09-c8c74085.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-10-286674f2.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-11-753ee23f.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-12-c0c1f867.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-13-4916c566.webp",
+     "w": 1280,
+     "h": 720
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-14-c7cc6125.webp",
+     "w": 1800,
+     "h": 1004
+    },
+    {
+     "type": "image",
+     "src": "media/attila-teatro-alla-scala-15-b291b420.webp",
+     "w": 1800,
+     "h": 967
+    },
+    {
+     "type": "video",
+     "src": "media/attila-teatro-alla-scala-16-6b3b59b1.mp4",
+     "w": 1280,
+     "h": 720,
+     "poster": "media/p/attila-teatro-alla-scala-16-6b3b59b1.webp"
+    }
+   ],
+   "it": {
+    "description": "Attila di Verdi ha aperto la stagione 2018/19 del Teatro alla Scala il 7 dicembre 2018, diretto da Riccardo Chailly con la regia di Davide Livermore. Le scene sono di Giò Forma. La storia è spostata in una città del Novecento distrutta dalla guerra. In scena c’è un ponte bombardato, metà arcate di pietra e metà travature in ferro. Livermore all’inizio voleva farlo crollare; dopo il crollo del ponte Morandi a Genova ha cambiato la scena, e il ponte si apre lasciando un vuoto.",
+    "role": "Modello 3D del ponte, render e bozzetti delle scene in cui compare, e l’animazione previz dei suoi movimenti sul palco."
+   }
+  },
+  {
+   "slug": "tosca-teatro-alla-scala",
+   "title": "Tosca — Teatro alla Scala",
+   "role": "3D model and renders of the triduo, the gilded altar machine of the Te Deum, with its technical drawings, and design sketches of the scenes.",
+   "year": "2019",
+   "description": "Puccini’s Tosca opened the 2019/20 season of Teatro alla Scala on 7 December 2019, conducted by Riccardo Chailly and directed by Davide Livermore, with sets by Giò Forma and Anna Netrebko in the title role. In the Te Deum that closes Act I, the church of Sant’Andrea della Valle is dominated by the triduo: a towering baroque altar machine in gilded wood, crowned by a cross inside a burst of golden rays.",
+   "cover": {
+    "type": "image",
+    "src": "media/tosca-teatro-alla-scala-03-f07e7ce6.webp",
+    "w": 1152,
+    "h": 1800,
+    "thumb": "media/t/tosca-teatro-alla-scala-03-f07e7ce6.webp",
+    "mid": "media/m/tosca-teatro-alla-scala-03-f07e7ce6.webp"
+   },
+   "tags": [
+    "live-experiences"
+   ],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-01-a75752c5.webp",
+     "w": 800,
+     "h": 525,
+     "caption": "Ph. Brescia e Amisano © Teatro alla Scala"
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-02-a49acb41.webp",
+     "w": 800,
+     "h": 525,
+     "caption": "Ph. Brescia e Amisano © Teatro alla Scala"
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-03-f07e7ce6.webp",
+     "w": 1152,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-04-c7966ada.webp",
+     "w": 1709,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-05-790f4b0f.webp",
+     "w": 1800,
+     "h": 1781
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-06-7b48e67f.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-07-f8e02124.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-08-d1b9e323.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-09-87209031.webp",
+     "w": 1152,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-10-3f25ef3b.webp",
+     "w": 1726,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-11-5f3fdfc6.webp",
+     "w": 1726,
+     "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-12-9f66686a.webp",
+     "w": 1800,
+     "h": 1272
+    },
+    {
+     "type": "image",
+     "src": "media/tosca-teatro-alla-scala-13-cabf8c0b.webp",
+     "w": 1273,
+     "h": 1800
+    }
+   ],
+   "it": {
+    "description": "Tosca di Puccini ha aperto la stagione 2019/20 del Teatro alla Scala il 7 dicembre 2019, diretta da Riccardo Chailly con la regia di Davide Livermore. Le scene sono di Giò Forma e Tosca è Anna Netrebko. Nel Te Deum che chiude il primo atto, la chiesa di Sant’Andrea della Valle è dominata dal triduo: un’enorme macchina d’altare barocca in legno dorato, con in cima una croce dentro una raggiera d’oro.",
+    "role": "Modello 3D e render del triduo, la macchina d’altare dorata del Te Deum, con i suoi disegni tecnici, e bozzetti delle scene."
+   }
+  },
+  {
+   "slug": "rezz-orbit",
+   "title": "REZZ – Orbit",
+   "role": "Direction, 3D & animation",
+   "year": "2020",
+   "description": "Official music video for REZZ’s “Orbit”: a journey through deep space, from a lone spaceship and a black hole to a glowing planet where REZZ waits.",
+   "cover": {
+    "type": "image",
+    "src": "media/rezz-orbit-03-f8f933a9.webp",
+    "w": 1280,
+    "h": 580,
+    "thumb": "media/t/rezz-orbit-03-f8f933a9.webp",
+    "mid": "media/m/rezz-orbit-03-f8f933a9.webp"
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "youtube",
+     "src": "https://www.youtube.com/watch?v=HZZLJCSL4Bw",
+     "w": 16,
+     "h": 9,
+     "wide": true
+    },
+    {
+     "type": "image",
+     "src": "media/rezz-orbit-01-cfd408d9.webp",
+     "w": 1280,
+     "h": 580
+    },
+    {
+     "type": "image",
+     "src": "media/rezz-orbit-02-942c216d.webp",
+     "w": 1280,
+     "h": 580
+    },
+    {
+     "type": "image",
+     "src": "media/rezz-orbit-03-f8f933a9.webp",
+     "w": 1280,
+     "h": 580
+    },
+    {
+     "type": "image",
+     "src": "media/rezz-orbit-04-84336768.webp",
+     "w": 1280,
+     "h": 580
+    },
+    {
+     "type": "image",
+     "src": "media/rezz-orbit-05-c21cca0e.webp",
+     "w": 1280,
+     "h": 580
+    },
+    {
+     "type": "image",
+     "src": "media/rezz-orbit-06-a1e40a2c.webp",
+     "w": 1280,
+     "h": 580
+    }
+   ],
+   "it": {
+    "role": "Regia, 3D e animazione",
+    "description": "Video ufficiale di “Orbit” di REZZ: un viaggio nello spazio profondo, da un’astronave solitaria e un buco nero fino a un pianeta luminoso dove ad aspettarci c’è REZZ."
+   }
+  },
+  {
+   "slug": "anetha-free-britney",
+   "title": "Anetha – Free Britney",
+   "role": "Concept, 3D & animation",
+   "year": "2021",
+   "description": "Music video for Anetha’s “Free Britney” (Mama Told Ya): from a pink mansion at night down into an underwater dream and an explosion of acid-green slime. Technical art by Alessandro Gazzillo.",
+   "cover": {
+    "type": "image",
+    "src": "media/anetha-free-britney-07-cc6898ef.webp",
+    "w": 1280,
+    "h": 592,
+    "thumb": "media/t/anetha-free-britney-07-cc6898ef.webp",
+    "mid": "media/m/anetha-free-britney-07-cc6898ef.webp"
+   },
+   "tags": [
+    "motion-designer"
+   ],
+   "blocks": [
+    {
+     "type": "youtube",
+     "src": "https://www.youtube.com/watch?v=t6TJlKHAgwo",
+     "w": 16,
+     "h": 9,
+     "wide": true
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-01-9987d59b.webp",
+     "w": 1280,
+     "h": 592
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-02-d311d060.webp",
+     "w": 1280,
+     "h": 592
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-03-0abd8bb4.webp",
+     "w": 1280,
+     "h": 592
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-04-af341678.webp",
+     "w": 1280,
+     "h": 592
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-07-cc6898ef.webp",
+     "w": 1280,
+     "h": 592
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-05-69582e54.webp",
+     "w": 1280,
+     "h": 592
+    },
+    {
+     "type": "image",
+     "src": "media/anetha-free-britney-06-6e2bf9f5.webp",
+     "w": 1280,
+     "h": 592
+    }
+   ],
+   "it": {
+    "role": "Concept, 3D e animazione",
+    "description": "Videoclip di “Free Britney” di Anetha (Mama Told Ya): da una villa rosa nella notte si scivola in un sogno sott’acqua, fino a un’esplosione di slime verde acido. Technical art di Alessandro Gazzillo."
+   }
+  },
+  {
+   "slug": "object-worlds",
+   "title": "Object Worlds",
+   "role": "Concept, art direction & AI imagery",
+   "year": "2027",
+   "description": "A self-initiated campaign for the Teenage Engineering OP-1 synthesizer, told in five visual languages: knolling, inflatable, macro, miniatures and x-ray.",
+   "cover": {
+    "type": "image",
+    "src": "media/object-worlds-op1-01-35d8dd06.webp",
+    "w": 1600,
+    "h": 2000,
+    "thumb": "media/t/object-worlds-op1-01-35d8dd06.webp",
+    "mid": "media/m/object-worlds-op1-01-35d8dd06.webp"
+   },
+   "tags": [],
+   "blocks": [
+    {
+     "type": "image",
+     "src": "media/object-worlds-op1-01-35d8dd06.webp",
+     "w": 1600,
+     "h": 2000
+    },
+    {
+     "type": "image",
+     "src": "media/object-worlds-op1-02-db4966be.webp",
+     "w": 1600,
+     "h": 2000
+    },
+    {
+     "type": "image",
+     "src": "media/object-worlds-op1-03-49ac3efd.webp",
+     "w": 1600,
+     "h": 2000
+    },
+    {
+     "type": "image",
+     "src": "media/object-worlds-op1-04-df5751cd.webp",
+     "w": 1600,
+     "h": 2000
+    },
+    {
+     "type": "image",
+     "src": "media/object-worlds-op1-05-c5f23957.webp",
+     "w": 1600,
+     "h": 2000
+    }
+   ],
+   "it": {
+    "description": "Progetto personale: una campagna per il sintetizzatore OP-1 di Teenage Engineering, raccontata in cinque linguaggi visivi diversi: knolling, gonfiabile, macro, miniature e raggi X.",
+    "role": "Concept, art direction e immagini con l’IA"
    }
   },
   {

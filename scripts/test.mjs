@@ -2,7 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {renderSite,renderPage,visible as visible2,localize,youtubeId} from '../gestione/render.js';
+import {renderSite,renderPage,visible as visible2,localize,youtubeId,homeMix} from '../gestione/render.js';
+// Le versioni della home sospese il 2 gennaio 2027 (ruota, regia, titoli in riga): il codice resta e si prova ancora.
+const allLooks=c=>homeMix(c,['spot','ring','desk','flow']);
 import {rows} from '../theme/wall.js';
 import {send} from '../theme/contact.js';
 import {keepStart} from '../theme/start.js';
@@ -354,22 +356,15 @@ test('il testo dell’avviso dice chi, quando, con cosa e da dove',()=>{
  assert.equal(notice('back','Agenzia X',{...info,from:''})['Arrivato da'],'link diretto o app');
  assert.equal(notice('wrong','',info).subject,'Qualcuno ha provato una password sbagliata');
 });
-test('la home alterna quattro versioni, ognuna con tutti i lavori; Work è la stessa pagina',()=>{
+test('la home mostra solo il Riflettore, le preview animate, con tutti i lavori; Work è la stessa pagina',()=>{
  const c=fresh(), html=renderPage(c,'home'), list=visible2(c), site=renderSite(c);
  assert.equal(site.get('index.html'),html);assert.equal(site.get('work.html'),html);
+ // Dal 2 gennaio 2027 Guglielmo tiene solo questa: niente più rotazione tra ruota, regia e titoli in riga.
  const looks=[...html.matchAll(/<section class="look ([a-z]+)" data-look="\1">/g)].map(m=>m[1]);
- assert.deepEqual(looks,['spot','ring','desk','flow']);
- for(const look of looks){
-  const part=html.split(`data-look="${look}">`)[1].split('</section>')[0];
-  for(const p of list)assert.ok(part.includes(`href="${p.slug}"`),look+' '+p.slug);
- }
- // Ogni visita sceglie la versione dopo quella dell'ultima volta, prima che la pagina compaia.
- const pick=html.match(/<script>(try\{var L=.*?)<\/script>/)?.[1];assert.ok(pick&&html.indexOf(pick)<html.indexOf('</head>'));
- const run=stored=>{const store=stored===undefined?{}:{look:String(stored)},doc={documentElement:{dataset:{}}};new Function('localStorage','document','Math',pick)(store,doc,{random:()=>0,floor:Math.floor});return [doc.documentElement.dataset.look,store.look];};
- assert.deepEqual(run(),['spot','0']);assert.deepEqual(run(0),['ring','1']);assert.deepEqual(run(3),['spot','0']);assert.deepEqual(run('x'),['spot','0']);
- // Al centro della ruota: quanti lavori e l'invito, che si cambiano dal pannello.
- assert.ok(html.includes(`${list.length} projects`)&&html.includes('Pick a project'));
- c.site.labels={many:'works',pick:'Choose'};const own=renderPage(c,'home');assert.ok(own.includes(`${list.length} works`)&&own.includes('>Choose<'));
+ assert.deepEqual(looks,['spot']);
+ const part=html.split('data-look="spot">')[1].split('</section>')[0];
+ for(const p of list)assert.ok(part.includes(`href="${p.slug}"`),p.slug);
+ assert.ok(!/localStorage\.look/.test(html),'la home non deve più ricordare quale versione si è vista');
  assert.match(html,/<a href="\.\/" aria-current="page">/);
  assert.ok(!html.includes('class="statement"'));
 });
@@ -405,7 +400,7 @@ test('in home il tipo di lavoro può avere un nome suo, senza cambiare la frase'
  assert.ok(renderPage(c,'v2').includes(`<a href="#w-${p.slug}"><span>${p.title}</span><span class="kind">Motion Design</span>`));
  const html=renderPage(c,'home');
  assert.ok(html.includes(`<span class="cap"><span>${p.title}</span><span class="kind">Motion Design</span>`));
- assert.ok(html.includes(`data-t="${p.title}" data-k="Motion Design"`));
+ assert.ok(allLooks(c).includes(`data-t="${p.title}" data-k="Motion Design"`));
  assert.ok(renderPage(c,'v1').includes(`>${w.text}</a>`));
 });
 test('il link personale di Guglielmo riconosce i suoi dispositivi, nei file c’è solo la sua impronta',async()=>{
@@ -450,7 +445,7 @@ test('la ruota si gira col dito: avanti e indietro con un movimento circolare, p
  assert.ok(Math.abs(coast(-300,-12,10)+12)<.01,'girata indietro, continua indietro');
 });
 test('in home la ruota ha un quadrante da toccare, che non fa scorrere la pagina, e la copertina toccata si ingrandisce',()=>{
- const html=renderPage(fresh(),'home');
+ const html=allLooks(fresh());
  assert.match(html,/<div class="dial"><div class="wheel">/);
  const css=readFileSync(new URL('../theme/site.css',import.meta.url),'utf8');
  const dial=css.match(/\.dial\{([^}]*)\}/)?.[1]??'';
@@ -467,11 +462,11 @@ test('home leggera: ruota, regia e titoli usano le copertine piccole, ma solo se
  assert.equal(variant('t','media/cover-hd-uy.jpg','webp'),'media/t/cover-hd-uy.webp');
  const c=fresh(), vid=c.projects.find(p=>p.cover.type==='video'), pic=c.projects.find(p=>p.cover.type==='image');
  vid.cover.thumb=variant('t',vid.cover.poster,'webp');pic.cover.thumb=variant('t',pic.cover.src,'webp');
- const html=renderPage(c,'home'), ring=html.split('class="wheel"')[1].split('</div>')[0], bank=html.split('class="bank"')[1].split('</div>')[0], line=html.split('class="line"')[1].split('</p>')[0];
+ const html=allLooks(c), ring=html.split('class="wheel"')[1].split('</div>')[0], bank=html.split('class="bank"')[1].split('</div>')[0], line=html.split('class="line"')[1].split('</p>')[0];
  for(const part of [ring,bank,line]){assert.ok(part.includes(vid.cover.thumb)&&part.includes(pic.cover.thumb),'manca la copertina piccola');assert.ok(!part.includes(`src="${vid.cover.poster}"`));}
  // Copertina cambiata dal pannello: la piccola vecchia non vale più, si usa l'originale.
  pic.cover.src='media/nuova.webp';
- const again=renderPage(c,'home');
+ const again=allLooks(c);
  assert.ok(!again.includes(pic.cover.thumb)&&again.includes('src="media/nuova.webp"'));
 });
 test('i video delle copertine hanno la versione da telefono e un\'anteprima leggera; i video dei progetti un fotogramma',async()=>{

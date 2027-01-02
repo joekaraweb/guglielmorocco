@@ -50,7 +50,7 @@ YouTube, by Google, shows the music videos on some project pages, in its privacy
 All three are based in the United States. The transfer relies on the safeguards they offer under EU law, such as the Standard Contractual Clauses.
 
 # Cookies and storage
-This site sets no cookies of its own and uses no analytics, no advertising and no tracking pixels. Fonts and most videos are served from this site; the YouTube videos work as described above. Your browser keeps a few technical notes on your device: that you already typed the password, so it is not asked again, and which home page layout you saw last. You can delete them by clearing your browser data for this site.
+This site sets no cookies of its own and uses no analytics, no advertising and no tracking pixels. Fonts and most videos are served from this site; the YouTube videos work as described above. Your browser keeps a few technical notes on your device: that you already typed the password, so it is not asked again. You can delete them by clearing your browser data for this site.
 
 # Your rights
 You can ask to see, correct or delete your data, or object to its use, by writing to me through the Contact page. You can also file a complaint with the Italian data protection authority, the Garante per la protezione dei dati personali (garanteprivacy.it).
@@ -76,7 +76,7 @@ YouTube, di Google, mostra i video musicali in alcune pagine dei progetti, in mo
 Tutti e tre hanno sede negli Stati Uniti. Il trasferimento si basa sulle garanzie previste dal diritto europeo, come le clausole contrattuali standard.
 
 # Cookie e memoria del browser
-Questo sito non imposta cookie propri e non usa statistiche, pubblicità né pixel di tracciamento. Font e quasi tutti i video arrivano da questo sito; per i video di YouTube vale quanto scritto sopra. Il tuo browser conserva sul dispositivo poche note tecniche: che hai già scritto la password, così non la chiede di nuovo, quale versione della home hai visto l’ultima volta e la lingua che hai scelto. Puoi cancellarle eliminando i dati del browser per questo sito.
+Questo sito non imposta cookie propri e non usa statistiche, pubblicità né pixel di tracciamento. Font e quasi tutti i video arrivano da questo sito; per i video di YouTube vale quanto scritto sopra. Il tuo browser conserva sul dispositivo poche note tecniche: che hai già scritto la password, così non la chiede di nuovo, e la lingua che hai scelto. Puoi cancellarle eliminando i dati del browser per questo sito.
 
 # I tuoi diritti
 Puoi chiedere di vedere, correggere o cancellare i tuoi dati, oppure opporti al loro uso, scrivendomi dalla pagina Contatti. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).
@@ -206,11 +206,13 @@ ${works}
 </div>`});
 }
 
-// Home a rotazione (scelta da Guglielmo il 24 dicembre 2026): a ogni visita compare la versione dopo quella dell'ultima volta.
+// Home (scelta da Guglielmo il 24 dicembre 2026, ridotta il 2 gennaio 2027): resta solo spot, le preview animate.
 // spot: tutto spento, si accende il lavoro sotto il mouse. ring: copertine in cerchio. desk: schermo grande e provini. flow: titoli in riga.
-export const looks=['spot','ring','desk','flow'];
+// Le altre versioni sono sospese: per rimetterle a rotazione basta riaggiungerle qui, es. ['spot','ring','desk','flow'].
+export const looks=['spot'];
 const pickLook=`<script>try{var L=${JSON.stringify(looks)},s=+localStorage.look,i=s>=0&&s<L.length?(s+1)%L.length:Math.floor(Math.random()*L.length);localStorage.look=String(i);document.documentElement.dataset.look=L[i]}catch(e){}</script>\n`;
-function homeMix(content){
+// homeMix(content, ['spot','ring','desk','flow']) rende anche le versioni sospese (le usano le prove).
+export function homeMix(content,ids=looks){
  const list=visible(content), kind=kindOf(content), n=list.length;
  const img=p=>still(p.cover)?`<img class="media" src="${esc(thumb(p.cover))}" alt="" loading="lazy" decoding="async">`:'<span class="media"></span>';
  const vid=p=>p.cover?.type==='video'?` data-v="${esc(p.cover.src)}"`:'';
@@ -221,11 +223,14 @@ function homeMix(content){
  const desk=list.map((p,i)=>`<a href="${esc(p.slug)}"${info(p)}${vid(p)}${i?'':' class="on"'} aria-label="${esc(p.title)}">${img(p)}</a>`).join('');
  const flow=list.map(p=>`<a href="${esc(p.slug)}"${vid(p)}><span class="t">${esc(p.title)}</span><span class="pill" style="--ar:${Math.min(1.8,Math.max(.7,ratio(p.cover))).toFixed(3)}">${img(p)}</span></a>`).join(' ');
  const first=list[0];
- return shell(content,{title:content.site.name,description:content.home.description,active:'work',cls:'home3',head:pickLook,main:`<div class="mix">
-${look('spot',`<div class="spots">\n${spot}\n</div>`)}
-${look('ring',`<div class="dial"><div class="wheel">${ring}</div></div><p class="hub"><span class="t">${esc(`${n} ${label(content,n===1?'one':'many')}`)}</span><span class="kind">${esc(label(content,'pick'))}</span></p>`)}
-${look('desk',first?`<div class="monitor"><a class="screen" href="${esc(first.slug)}">${coverMedia(first.cover,first.title,true)}</a><p class="meta"><span class="t">${esc(first.title)}</span><span class="kind">${esc(kind(first))}</span></p></div><div class="bank">${desk}</div>`:'')}
-${look('flow',`<p class="line">${flow}</p>`)}
+ const parts={
+  spot:()=>`<div class="spots">\n${spot}\n</div>`,
+  ring:()=>`<div class="dial"><div class="wheel">${ring}</div></div><p class="hub"><span class="t">${esc(`${n} ${label(content,n===1?'one':'many')}`)}</span><span class="kind">${esc(label(content,'pick'))}</span></p>`,
+  desk:()=>first?`<div class="monitor"><a class="screen" href="${esc(first.slug)}">${coverMedia(first.cover,first.title,true)}</a><p class="meta"><span class="t">${esc(first.title)}</span><span class="kind">${esc(kind(first))}</span></p></div><div class="bank">${desk}</div>`:'',
+  flow:()=>`<p class="line">${flow}</p>`,
+ };
+ return shell(content,{title:content.site.name,description:content.home.description,active:'work',cls:'home3',head:ids.length>1?pickLook:'',main:`<div class="mix">
+${ids.map(id=>look(id,parts[id]())).join('\n')}
 </div>`});
 }
 
