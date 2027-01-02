@@ -211,22 +211,16 @@
    "description": "Stadium tour with Giò Forma, built around a giant curved LED wall that folds like a sheet of paper. The videos on the wall extend the real lights on stage, next to photos of the show at San Siro.",
    "cover": {
     "type": "image",
-    "src": "media/tzn-tour-2023-13-f7e7f71a.webp",
-    "w": 1800,
-    "h": 574,
-    "thumb": "media/t/tzn-tour-2023-13-f7e7f71a.webp",
-    "mid": "media/m/tzn-tour-2023-13-f7e7f71a.webp"
+    "src": "media/tzn-tour-2023-15-2bda5de2.webp",
+    "w": 935,
+    "h": 702,
+    "thumb": "media/t/tzn-tour-2023-15-2bda5de2.webp",
+    "mid": "media/m/tzn-tour-2023-15-2bda5de2.webp"
    },
    "tags": [
     "live-experiences"
    ],
    "blocks": [
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-01-cdf8730b.webp",
-     "w": 1800,
-     "h": 1132
-    },
     {
      "type": "image",
      "src": "media/tzn-tour-2023-02-9d0b29d6.webp",
@@ -239,13 +233,6 @@
      "w": 1920,
      "h": 568,
      "poster": "media/p/tzn-tour-2023-03-9303f91e.webp"
-    },
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-04-7ca9d335.webp",
-     "w": 1800,
-     "h": 1338,
-     "caption": "Ph. Claudio Santucci"
     },
     {
      "type": "video",
@@ -272,13 +259,6 @@
      "w": 1920,
      "h": 568,
      "poster": "media/p/tzn-tour-2023-07-1ad80e00.webp"
-    },
-    {
-     "type": "image",
-     "src": "media/tzn-tour-2023-08-642dd8af.webp",
-     "w": 1800,
-     "h": 1338,
-     "caption": "Ph. Claudio Santucci"
     },
     {
      "type": "image",
@@ -326,9 +306,15 @@
     },
     {
      "type": "image",
-     "src": "media/tzn-tour-2023-12-01dffd68.webp",
-     "w": 2400,
-     "h": 456,
+     "src": "media/tzn-tour-2023-19-5606b984.webp",
+     "w": 1800,
+     "h": 802
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-20-d611bbdc.webp",
+     "w": 1800,
+     "h": 600,
      "caption": "Ph. Sound&Lite"
     }
    ],
