@@ -343,31 +343,6 @@
    "blocks": [
     {
      "type": "image",
-     "src": "media/rebotl-timberland-01-8b28392b.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/rebotl-timberland-02-8459977c.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "image",
-     "src": "media/rebotl-timberland-03-61b45477.webp",
-     "w": 1800,
-     "h": 1012
-    },
-    {
-     "type": "video",
-     "src": "media/rebotl-timberland-04-9bdc9097.mp4",
-     "w": 1920,
-     "h": 1080,
-     "poster": "media/p/rebotl-timberland-04-9bdc9097.webp"
-    },
-    {
-     "type": "image",
      "src": "media/rebotl-timberland-05-1b851e73.webp",
      "w": 1800,
      "h": 1200
@@ -407,6 +382,31 @@
      "src": "media/rebotl-timberland-11-6353815c.webp",
      "w": 1012,
      "h": 1800
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-01-8b28392b.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-02-8459977c.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "image",
+     "src": "media/rebotl-timberland-03-61b45477.webp",
+     "w": 1800,
+     "h": 1012
+    },
+    {
+     "type": "video",
+     "src": "media/rebotl-timberland-04-9bdc9097.mp4",
+     "w": 1920,
+     "h": 1080,
+     "poster": "media/p/rebotl-timberland-04-9bdc9097.webp"
     }
    ],
    "it": {
