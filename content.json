@@ -2944,7 +2944,7 @@
    "title": "Cookies & Cream",
    "role": "3D, rendering & animation",
    "year": "2023",
-   "description": "A pop film for the Cookies & Cream packaging: sweets, marshmallows and glossy colours around the box.",
+   "description": "Cookies N’ Cream is the track by Guè with ANNA and Sfera Ebbasta, from the album Madreperla (2023). I made the 3D and the animation of the Cookies & Cream pack that opens the music video as its intro, and some of the clips inside the video: sweets, marshmallows and glossy colours around the box.",
    "cover": {
     "type": "video",
     "src": "media/cover-hd-v.mp4",
@@ -2959,6 +2959,13 @@
     "motion-designer"
    ],
    "blocks": [
+    {
+     "type": "youtube",
+     "src": "https://www.youtube.com/watch?v=z_D_SP5YGh0",
+     "w": 16,
+     "h": 9,
+     "wide": true
+    },
     {
      "type": "video",
      "src": "media/v-HYzgx-f4vUF.mp4",
@@ -2995,7 +3002,7 @@
     }
    ],
    "it": {
-    "description": "Un film pop per la confezione Cookies & Cream: dolcetti, marshmallow e colori lucidi attorno alla scatola.",
+    "description": "Cookies N’ Cream è il brano di Guè con ANNA e Sfera Ebbasta, dall’album Madreperla (2023). Ho fatto il 3D e l’animazione della confezione Cookies & Cream che apre il video come introduzione, e alcune clip all’interno del video: dolcetti, marshmallow e colori lucidi attorno alla scatola.",
     "role": "3D, render e animazione"
    }
   }
