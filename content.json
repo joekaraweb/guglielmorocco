@@ -248,6 +248,13 @@
      "caption": "Ph. Claudio Santucci"
     },
     {
+     "type": "video",
+     "src": "media/tzn-tour-2023-14-60f52d4c.mp4",
+     "w": 1080,
+     "h": 810,
+     "poster": "media/p/tzn-tour-2023-14-60f52d4c.webp"
+    },
+    {
      "type": "image",
      "src": "media/tzn-tour-2023-05-e03bb96a.webp",
      "w": 1800,
@@ -275,6 +282,19 @@
     },
     {
      "type": "image",
+     "src": "media/tzn-tour-2023-15-2bda5de2.webp",
+     "w": 935,
+     "h": 702
+    },
+    {
+     "type": "video",
+     "src": "media/tzn-tour-2023-16-8699a0d2.mp4",
+     "w": 1080,
+     "h": 810,
+     "poster": "media/p/tzn-tour-2023-16-8699a0d2.webp"
+    },
+    {
+     "type": "image",
      "src": "media/tzn-tour-2023-09-1269db02.webp",
      "w": 1800,
      "h": 1426
@@ -291,6 +311,18 @@
      "w": 1920,
      "h": 532,
      "poster": "media/p/tzn-tour-2023-11-91bf701f.webp"
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-17-1d0c32a3.webp",
+     "w": 1342,
+     "h": 1065
+    },
+    {
+     "type": "image",
+     "src": "media/tzn-tour-2023-18-87ec35f6.webp",
+     "w": 1440,
+     "h": 1080
     },
     {
      "type": "image",
@@ -2264,61 +2296,6 @@
    ],
    "it": {
     "description": "La presentazione di un’auto in un cortile storico, con luce blu fredda sulla pietra bagnata.",
-    "role": "3D e render"
-   }
-  },
-  {
-   "slug": "lv",
-   "title": "LV",
-   "role": "3D & rendering",
-   "year": "2026",
-   "description": "A gala dinner inside a palace, with golden arches and long tables.",
-   "cover": {
-    "type": "image",
-    "src": "media/a1681a6f-7459-4bdb-8eea-cb0e4f862f1d.webp",
-    "w": 1672,
-    "h": 941,
-    "thumb": "media/t/a1681a6f-7459-4bdb-8eea-cb0e4f862f1d.webp",
-    "mid": "media/m/a1681a6f-7459-4bdb-8eea-cb0e4f862f1d.webp"
-   },
-   "tags": [
-    "live-experiences",
-    "branded-environments"
-   ],
-   "blocks": [
-    {
-     "type": "image",
-     "src": "media/a32c4562-ba62-4c75-8ff7-d31ad5958b98.webp",
-     "w": 1672,
-     "h": 941
-    },
-    {
-     "type": "image",
-     "src": "media/a1681a6f-7459-4bdb-8eea-cb0e4f862f1d.webp",
-     "w": 1672,
-     "h": 941
-    },
-    {
-     "type": "image",
-     "src": "media/daf4eebf-27b9-4508-8006-22a16eec39b3.webp",
-     "w": 1672,
-     "h": 941
-    },
-    {
-     "type": "image",
-     "src": "media/ea15cd6b-cde5-4fae-a3b1-d3a96759130d.webp",
-     "w": 1672,
-     "h": 941
-    },
-    {
-     "type": "image",
-     "src": "media/74ed2848-e5c9-4e46-ab64-5fea2f5d8063.webp",
-     "w": 1672,
-     "h": 941
-    }
-   ],
-   "it": {
-    "description": "Una cena di gala in un palazzo, con archi dorati e lunghe tavolate.",
     "role": "3D e render"
    }
   },

@@ -180,11 +180,11 @@ test('modifiche a progetti diversi si uniscono da sole',()=>{
  assert.equal(r.content.home.description,'bio nuova');
 });
 test('ordine, aggiunte ed eliminazioni si uniscono',()=>{
- const mine=fresh(),theirs=fresh();
+ const mine=fresh(),theirs=fresh(),gone=original.projects[5].slug;
  mine.projects.reverse();
- theirs.projects=theirs.projects.filter(p=>p.slug!=='lv');theirs.projects.push({slug:'x',title:'X',year:'',cover:null,description:'',blocks:[]});
+ theirs.projects=theirs.projects.filter(p=>p.slug!==gone);theirs.projects.push({slug:'x',title:'X',year:'',cover:null,description:'',blocks:[]});
  const slugs=merge3(original,mine,theirs).content.projects.map(p=>p.slug);
- assert.equal(slugs[0],original.projects.at(-1).slug);assert.ok(!slugs.includes('lv'));assert.ok(slugs.includes('x'));assert.equal(slugs.length,original.projects.length);
+ assert.equal(slugs[0],original.projects.at(-1).slug);assert.ok(!slugs.includes(gone));assert.ok(slugs.includes('x'));assert.equal(slugs.length,original.projects.length);
 });
 test('la stessa voce cambiata da entrambi è un conflitto',()=>{
  const mine=fresh(),theirs=fresh();
